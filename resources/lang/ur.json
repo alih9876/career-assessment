@@ -1,0 +1,13 @@
+{
+    "The name field is required": "نام کا فیلڈ درکار ہے",
+    "The father name field is required": "والد کے نام کا فیلڈ درکار ہے",
+    "The age field is required": "عمر کا فیلڈ درکار ہے",
+    "The gender field is required": "صنفی فیلڈ درکار ہے",
+    "The grade field is required": "گریڈ فیلڈ درکار ہے",
+    "The phone number field is required": "فون نمبر کی فیلڈ درکار ہے",
+    "The city field is required": "شہر کی فیلڈ درکار ہے",
+    "Invalid gender value. It must be either Male Or Female": "غلط صنفی قدر۔ یہ یا تو مرد ہو یا عورت",
+    "Registration UnSuccessful": "رجسٹریشن ناکام",
+    "Registration Successful. Please Check Your WhatsApp For Your UserID and Password and test and payment details": "رجسٹریشن کامیاب۔ براہ کرم اپنے یوزر آئی ڈی اور پاس ورڈ اور ٹیسٹ اور ادائیگی کی تفصیلات کے لیے اپنا واٹس ایپ چیک کریں۔",
+    "The phone number must start with + sign": "فون نمبر کا آغاز + نشان سے ہونا چاہیے"
+}
