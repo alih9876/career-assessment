@@ -53,6 +53,16 @@ class UserController extends Controller
                 return response(['status'=>0,'error' => __('Invalid gender value. It must be either Male Or Female',[],$lang)],500);
             }
 
+            if(isset($request->email)){
+            $check_existing_user = User::where('name',$request->name)->where('email',$request->email)->where('phone',$request->phone)->first();
+            }
+            else{
+            $check_existing_user = User::where('name',$request->name)->where('phone',$request->phone)->first();   
+            }
+
+            if( $check_existing_user){
+                return response(['status'=>0,'error' => __('User With Given Name Already Exists.',[],$lang)],500); 
+            }
             $random_password = rand(100000,999999);
             $updated_password=Hash::make($random_password);
 
