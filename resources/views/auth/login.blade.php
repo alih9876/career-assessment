@@ -74,7 +74,7 @@
                             </div>
                         </div>
                         <div class="col-md-6 text-center "
-                            style="background-size: cover;background-image: url({{asset('assets/images/login-page.jpg')}}">
+                            style="background-size: cover;background-image: url({{asset('assets/images/logi-page.jpg')}}">
                             {{-- <div class="pr-3 auth-right">
                                 @if (Route::has('register'))
                                 <a href="{{ route('register') }}"
