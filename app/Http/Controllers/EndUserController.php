@@ -82,39 +82,15 @@ Password:  ".$random_password."";
 
             $response_one = send_whatsapp_message($request->phone,$messages_body_one);
             if($lang == 'en'){
-                $payment_instruction = SiteConfig::where('name','payment_instructions_en')->first();
-                $test_instruction = SiteConfig::where('name','test_guidelines_en')->first();
-                if($payment_instruction){
-                    $pay_instruction = $payment_instruction['value'];
-                }
-                else{
-                    $pay_instruction = null;  
-                }
+                $pay_instruction =settings('payment_instructions_en');
+                $te_instruction =settings('test_guidelines_en');
 
-                if($test_instruction){
-                    $te_instruction = $test_instruction['value'];
-                }
-                else{
-                    $te_instruction = null;  
-                }
-
+             
             }
             else{
-                $payment_instruction = SiteConfig::where('name','payment_instructions_ur')->first(); 
-                $test_instruction = SiteConfig::where('name','test_guidelines_ur')->first();
-                if($payment_instruction){
-                    $pay_instruction = $payment_instruction['value'];
-                }
-                else{
-                    $pay_instruction = null;
-                }
-
-                if($test_instruction){
-                    $te_instruction = $test_instruction['value'];
-                }
-                else{
-                    $te_instruction = null;  
-                }
+                $pay_instruction =settings('payment_instructions_ur');
+                $te_instruction =settings('test_guidelines_ur');
+           
             }
             if($pay_instruction != null){
                 $response_two = send_whatsapp_message($request->phone,$pay_instruction);
@@ -150,6 +126,51 @@ Password:  ".$random_password."";
         }
      
 
+    }
+
+
+
+
+    public function userLoginApi(Request $request )
+    {
+        try {
+            $lang = get_lang($request);
+            $messages = [
+                'userid.required' => __('The userID Field Is Required',[],$lang),
+                'password.required' => __('The Password Field Is Required',[],$lang),
+            ];
+            $validator = Validator::make($request->all(), [
+                'userid' => 'required|string|max:255',
+                'password' => 'required|string|max:255',
+            ],$messages);
+
+            if($validator->fails()){
+                return response(['status'=>0,'error' => $validator->errors()],500);
+            }
+            // $user=Auth::guard('api');
+            // dd($user);
+            $givenUserID = $request->userid;
+            $givenPassword = $request->password;
+            // $updated_password=Hash::make($givenPassword);
+            $uCHeckUserID = EndUser::where('user_name' ,$givenUserID)->first();
+            if($uCHeckUserID){
+                $hashed_password = $uCHeckUserID->password;     
+                if (Hash::check($givenPassword, $hashed_password)) {
+                    $accessToken= $uCHeckUserID->createToken('Carrier')->plainTextToken;
+                    // dd($accessToken);
+                    return response(['status' => 1,'data'=>$uCHeckUserID,'token'=>$accessToken]);
+                
+                }
+                else{
+                    return response(['status' => 0,'message'=>__('Credentials are not correct',[],$lang)]); 
+                }
+            }
+            else{
+                return response(['status' => 0,'message'=>__('Credentials are not correct',[],$lang)]); 
+            }
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
     }
 
 }

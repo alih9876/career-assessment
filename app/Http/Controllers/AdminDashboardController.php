@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\EndUser;
 use App\Models\SiteConfig;
+use App\Models\Quiz;
+use App\Models\QuizQuestion;
 use Carbon\Carbon;
 // use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -14,7 +16,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\App;
 use Datatables;
-
+use Illuminate\Http\Request;
 
 class AdminDashboardController extends Controller
 {
@@ -68,10 +70,11 @@ class AdminDashboardController extends Controller
     public function index(){
         $site_config_settings = SiteConfig::all();
         $users = EndUser::orderBy('id','desc')->limit(10)->get();  
+        $settings = SiteConfig::orderBy('id','desc')->limit(10)->get();  
         // $bookings = Booking::orderBy('id','desc')->limit(10)->get();
     
   
-        return view('admin.dashboard',compact('site_config_settings','users'));
+        return view('admin.dashboard',compact('site_config_settings','users','settings'));
     }
 
 
@@ -102,12 +105,58 @@ class AdminDashboardController extends Controller
 
 
 
+    public function destroysetting(Request $request)
+    {
+        $site = SiteConfig::find($request->id);    
+        if($site){
+             if($site->delete()){
+                
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Setting Deleted Successfully!'
+                ]);
+             } 
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'something went wrong'
+            ]);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'user not found'
+        ]);
+    }
+
+
+
+
+
     public function showuser($id)
     {
         $user = EndUser::find($id);
         $site_config_settings = SiteConfig::all();
         return view('admin.users.show',compact('user','site_config_settings'));
     }
+
+
+    public function showsetting($id)
+    {
+        $setting = SiteConfig::find($id);
+        $site_config_settings = SiteConfig::all();
+        return view('admin.settings.show',compact('setting','site_config_settings'));
+    }
+
+
+
+    public function showQuizQuestion($id)
+    {
+        $quiz_q = QuizQuestion::find($id);
+        $site_config_settings = SiteConfig::all();
+        return view('admin.quiz_question.show',compact('quiz_q','site_config_settings'));
+    }
+
 
 
 function showAllUsers($number = 25){
@@ -118,6 +167,39 @@ function showAllUsers($number = 25){
     $site_config_settings = SiteConfig::all();
     return view('admin.users.showAll',compact('users','slug','baseUrl','site_config_settings'));
 }
+
+
+
+function showAllSettings($number = 10){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $settings = SiteConfig::all();
+    $settings = SiteConfig::paginate($number);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.settings.showAll',compact('settings','slug','baseUrl','site_config_settings'));
+}
+
+
+
+function showAllQuizes($number = 10){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $quizes = Quiz::paginate($number);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.quiz.showAll',compact('quizes','slug','baseUrl','site_config_settings'));
+}
+
+
+
+function showAllQuizQuestions($quiz_id = null){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $quiz_questions = QuizQuestion::where('quiz_id',$quiz_id)->paginate(10);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.quiz_question.showAll',compact('quiz_questions','quiz_id','slug','baseUrl','site_config_settings'));
+}
+
+
 
 
 public function ajaxListUser($id = null){
@@ -166,13 +248,24 @@ public function ajaxListUser($id = null){
     })
 
 
-    ->addColumn('action', function(EndUser $user){         
+    ->addColumn('action', function(EndUser $user){  
+        if($user->is_paid){       
                 return '<div style="color:white"> 
                             <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
                             <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
                             <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
                              
                         <div>';
+        }
+        else{
+            return '<div style="color:white"> 
+            <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
+            <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
+            <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
+            <a href="'.route('admin.user.assign.credit',$user->id).'" class="badge badge-primary">Assign Credit</a>
+             
+                <div>';
+        }
     
     })
 
@@ -183,7 +276,125 @@ public function ajaxListUser($id = null){
 
     
     ->make(true);
+
 }
+
+
+
+public function ajaxListSettings($id = null){
+        $setting = SiteConfig::orderBy('id','desc');
+        return Datatables::of($setting)
+        ->addColumn('name', function(SiteConfig $setting){
+            return '<div style="color:white">
+            <a href="'.route('admin.setting.show',$setting->id).'">'.$setting->name.'</a>
+            <div>
+            ';
+        })
+        ->addColumn('type', function(SiteConfig $setting){
+            return '<div style="color:black">
+            '.$setting->type.'
+            <div>
+            ';
+        })
+        ->addColumn('description', function(SiteConfig $setting){
+            return '<div style="color:black">
+            '.$setting->description.'
+            <div>
+            ';
+        })
+        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
+    
+        ->addColumn('action', function(SiteConfig $setting){  
+                if($setting->name == 'test_guidelines_ur' || $setting->name == 'test_guidelines_en' || $setting->name == 'payment_instructions_ur'
+                || $setting->name == 'payment_instructions_en' || $setting->name == 'test_guidelines_audio' || $setting->name == 'test_guidelines_video'){       
+                    return '<div style="color:white"> 
+                                <a href="'.route('admin.setting.show',$setting->id).'" class="badge badge-primary">View</a>
+                                <a href="'.route('admin.setting.edit.show',$setting->id).'" class="badge badge-primary">Edit</a>
+                            <div>';
+                }
+                else{
+                    return '<div style="color:white"> 
+                    <a href="'.route('admin.setting.show',$setting->id).'" class="badge badge-primary">View</a>
+                    <a href="'.route('admin.setting.edit.show',$setting->id).'" class="badge badge-primary">Edit</a>
+                
+                <div>';  
+                }
+        
+        })
+    
+      
+        ->rawColumns(['action','name','type','description'])
+    
+        
+        ->make(true);
+    }
+    
+
+
+    public function ajaxListQuizes($id = null){
+        $quiz = Quiz::orderBy('id','desc');
+        return Datatables::of($quiz)
+        ->addColumn('title', function(Quiz $quiz){
+            return '<div style="color:white">
+            <a href="'.route('admin.quiz.show_all_questions',$quiz->id).'">'.$quiz->title.'</a>
+            <div>
+            ';
+        })
+        ->addColumn('type', function(Quiz $quiz){
+            return '<div style="color:black">
+            '.$quiz->type.'
+            <div>
+            ';
+        })
+        ->addColumn('accepted_percentage', function(Quiz $quiz){
+            return '<div style="color:black">
+            '.$quiz->accepted_percentage.'
+            <div>
+            ';
+        })
+        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
+    
+        ->addColumn('action', function(Quiz $quiz){  
+            return '<div style="color:white"> 
+            <a href="'.route('admin.quiz.show_all_questions',$quiz->id).'" class="badge badge-primary">View Questions</a>
+            <a href="'.route('admin.quiz.edit.show',$quiz->id).'" class="badge badge-primary">Edit</a>
+        
+        <div>';  
+        })
+    
+        ->rawColumns(['action','title','type','accepted_percentage'])
+    
+        
+        ->make(true);
+    }
+
+
+
+    
+    public function ajaxListQuizQuestions($quiz_id = null){
+        // $quiz = Quiz::orderBy('id','desc');
+        $quiz = QuizQuestion::where('quiz_id',$quiz_id)->orderBy('id','desc');
+        return Datatables::of($quiz)
+        ->addColumn('question', function(QuizQuestion $quiz){
+            return '<div style="color:black">
+                '.$quiz->question.'
+            <div>
+            ';
+        })
+        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
+    
+        ->addColumn('action', function(QuizQuestion $quiz){  
+            return '<div style="color:white"> 
+            <a href="'.route('admin.quiz_question.show',$quiz->id).'" class="badge badge-primary">View</a>
+         
+        <div>';  
+        })
+    
+        ->rawColumns(['action','question'])
+    
+        
+        ->make(true);
+    }
 
 
 
@@ -196,12 +407,47 @@ $site_config_settings = SiteConfig::all();
 }
 
 
+
+
+public function assignCredit($user_id){
+    $user = EndUser::find($user_id);
+$site_config_settings = SiteConfig::all();
+$quizes = Quiz::all();
+    return view('admin.users.assign_credit',compact('user','quizes','user_id','site_config_settings'));
+}
+
+
+
+
+
+
+public function showEditSetting($id){
+   
+    $setting = SiteConfig::find($id);
+$site_config_settings = SiteConfig::all();
+    return view('admin.settings.edit',compact('setting','site_config_settings'));
+}
+
+
+
+public function showEditQuiz($id){
+   
+    $quiz = Quiz::find($id);
+$site_config_settings = SiteConfig::all();
+    return view('admin.quiz.edit',compact('quiz','site_config_settings'));
+}
+
+
+
 public function showAddUser(){
   
     $site_config_settings = SiteConfig::all();
     return view('admin.users.add',compact('site_config_settings'));
     // return view('admin.category.add');
 }
+
+
+
 
 public function createUser(Request $request){
         
@@ -210,6 +456,34 @@ public function createUser(Request $request){
     $lang = App::getLocale();
   
   
+    $messages = [
+        'name.required' => __('The name field is required',[],$lang),
+        'father_name.required' => __('The father name field is required',[],$lang),
+        'age.required' => __('The age field is required',[],$lang),
+        'gender.required' => __('The gender field is required',[],$lang),
+        'grade.required' => __('The grade field is required',[],$lang),
+        'phone.required' => __('The phone number field is required',[],$lang),
+        'phone.regex' => __('The phone number must start with + sign',[],$lang),
+        // 'digits_between' => __('The phone number must be between 10 and 11 digits.',[],$lang),
+        // 'digits' => __("the phone number must be 12 digits",[],$lang),
+        'city.required' => __('The city field is required',[],$lang),
+    ];
+    $validator = Validator::make($request->all(), [
+        'name' => 'required|string|max:255',
+        'father_name' => 'required|string|max:255',
+        'age' => 'required|numeric',
+        'gender' => 'required|string|max:255',
+        'grade' => 'required|string|max:255',
+        'phone' => 'required|string|regex:/^\+[1-9][0-9]*$/',
+        'city' => 'required|string|max:255',
+    ],$messages);
+
+    if($validator->fails()){
+        return redirect('/admin/new/user')->with('message', $validator->errors());
+        // return response(['status'=>0,'error' => $validator->errors()],500);
+    }
+
+
     $new_name = $request->name;
     $new_phone = $request->phone;
     $new_email = $request->email;
@@ -249,39 +523,16 @@ Password:  ".$random_password."";
          $response_one = send_whatsapp_message($request->phone,$messages_body_one);
       
          if($lang == 'en'){
-            $payment_instruction = SiteConfig::where('name','payment_instructions_en')->first();
-            $test_instruction = SiteConfig::where('name','test_guidelines_en')->first();
-            if($payment_instruction){
-                $pay_instruction = $payment_instruction['value'];
-            }
-            else{
-                $pay_instruction = null;  
-            }
-
-            if($test_instruction){
-                $te_instruction = $test_instruction['value'];
-            }
-            else{
-                $te_instruction = null;  
-            }
+            $pay_instruction =settings('payment_instructions_en');
+            $te_instruction =settings('test_guidelines_en');
+         
 
         }
         else{
-            $payment_instruction = SiteConfig::where('name','payment_instructions_ur')->first(); 
-            $test_instruction = SiteConfig::where('name','test_guidelines_ur')->first();
-            if($payment_instruction){
-                $pay_instruction = $payment_instruction['value'];
-            }
-            else{
-                $pay_instruction = null;
-            }
+            $pay_instruction =settings('payment_instructions_ur');
+            $te_instruction =settings('test_guidelines_ur');
 
-            if($test_instruction){
-                $te_instruction = $test_instruction['value'];
-            }
-            else{
-                $te_instruction = null;  
-            }
+        
         }
         if($pay_instruction != null){
             $response_two = send_whatsapp_message($request->phone,$pay_instruction);
@@ -319,8 +570,16 @@ Password:  ".$random_password."";
 }
 
 
+
+
+
+
+
+
+
 public function updateUser(Request $request, $id)
 {
+    $lang = App::getLocale();
     $user = EndUser::find($id);
     $old_name = $user->name;
     $old_phone = $user->phone;
@@ -367,6 +626,89 @@ public function updateUser(Request $request, $id)
     
 
 }
+
+
+
+
+
+public function updateSetting(Request $request, $id)
+{
+    $lang = App::getLocale();
+    $messages = [
+        'value_file.mimes' => __('The file field must be mp3,wav,mp4,mpg',[],$lang),
+        'value_file.max' => __('The file field must be less than 10mb',[],$lang),
+    ];
+
+    $validator = Validator::make($request->all(), [
+        'value_file' => 'nullable|mimes:mp3,wav,mp4,mpg|max:10048',
+    ]);
+    if($validator->fails()){
+        return redirect('/admin/edit/setting/'.$id)->with('message', $validator->errors());
+        // return response(['status'=>0,'error' => $validator->errors()],422);
+    }
+
+    $setting = SiteConfig::find($id);
+    $date = \Carbon\Carbon::now()->toDateTimeString();
+    $type = $setting->type;
+    $value = null;
+    if( $type == 'text' || $type == 'Text'){
+        $value = $request->value_text;
+    }
+    else if( $type == 'audio' || $type == 'Audio' || $type == 'video' || $type == 'Video'){
+        if($request->hasFile('value_file')){
+            $media_file =  storeMedia($request,'value_file');
+            // Delete previous image from folder
+            $filepath = $setting->value;
+            deleteMedia($filepath); // Calling delete function
+            $value  = $media_file;
+        }
+    }
+    if($value){
+        $setting->value = $value;
+        $setting->update();
+    }
+   
+  
+    return redirect('/admin/show/settings');
+     
+
+}
+
+
+
+
+public function updateQuiz(Request $request, $id)
+{
+    $lang = App::getLocale();
+    $messages = [
+        'type.required' => __('The type field is required',[],$lang),
+        'percentage.required' => __('The percentage field is required',[],$lang),
+        'percentage.numeric' => __('The percentage field must be numeric',[],$lang),
+    ];
+
+    $validator = Validator::make($request->all(), [
+        'type' => 'required|string|max:255',
+        'percentage' => 'required|numeric',
+    ]);
+    if($validator->fails()){
+        return redirect('/admin/edit/quiz/'.$id)->with('message', $validator->errors());
+        // return response(['status'=>0,'error' => $validator->errors()],422);
+    }
+
+    $quiz = Quiz::find($id);
+    $date = \Carbon\Carbon::now()->toDateTimeString();
+    $type = $request->type;
+    $percentage = $request->percentage;
+    $quiz->type = $type;
+    $quiz->accepted_percentage = $percentage;
+    $quiz->update();
+  
+    return redirect('/admin/show/quizes');
+     
+}
+
+
+
 
 
     function logout(Request $request)

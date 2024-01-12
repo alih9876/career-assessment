@@ -43,4 +43,11 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+
+    public function quiz_credits()
+    {
+        return $this->hasMany(QuizCredit::class,'created_by');
+    }
+
 }

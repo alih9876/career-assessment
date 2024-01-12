@@ -40,7 +40,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-
+        'api' => [
+            'driver' => 'sanctum',
+            'provider' => 'end_users',
+            'hash' => false,
+        ],
         'admin' => [
             'driver' => 'session',
             'provider' => 'admin',
@@ -74,7 +78,11 @@ return [
             'driver' => 'eloquent',
             'model' => App\Models\Admin::class,
         ],
-
+        'end_users' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\EndUser::class,
+                ]
+    
         // 'users' => [
         //     'driver' => 'database',
         //     'table' => 'users',

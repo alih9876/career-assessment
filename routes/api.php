@@ -15,8 +15,17 @@ use App\Http\Controllers\EndUserController;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
+
+
+
 
 Route::post('signup', [EndUserController::class, 'userSignupApi'])->name('signup');
+
+Route::post('login', [EndUserController::class, 'userLoginApi'])->name('login');
+
+
+
+

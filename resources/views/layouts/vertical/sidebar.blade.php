@@ -50,6 +50,54 @@
 
 
 
+                    <li class="Ul_li--hover">
+                        <a class="has-arrow" href="#">
+                            <i class="fa fa-question text-20 mr-2 text-muted"></i>
+                            <span class="item-name  text-muted">Quizes</span>
+                        </a>
+                        <ul class="mm-collapse">
+                            <li class="item-name">
+                                <a class="" href="{{ route('admin.quiz.show.all') }}">
+                                    <i class="i-Circular-Point  mr-2 text-muted"></i>
+                                    <span class=" text-muted">Show</span>
+                                </a>
+                            </li>
+                        
+
+                       
+                        </ul>
+                    </li>
+
+                    
+
+                    <li class="Ul_li--hover">
+                        <a class="has-arrow" href="#">
+                            <i class="fa fa-cog text-20 mr-2 text-muted"></i>
+                            <span class="item-name  text-muted">Site Config</span>
+                        </a>
+                        <ul class="mm-collapse">
+                            <li class="item-name">
+                                <a class="" href="{{ route('admin.setting.show.all') }}">
+                                    <i class="i-Circular-Point  mr-2 text-muted"></i>
+                                    <span class=" text-muted">Show</span>
+                                </a>
+                            </li>
+                        
+
+                       
+                        </ul>
+                    </li>
+
+
+
+
+
+                 
+
+
+
+
+
                     {{-- <li class="item-name">
                         <a class="" href="{{ route('admin.booking.payments') }}">
                             <i class="i-Circular-Point  mr-2 text-muted"></i>

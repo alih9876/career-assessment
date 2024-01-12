@@ -69,9 +69,9 @@
                                                 <a href="{{route('admin.user.show',$user->id)}}" class="text-success mr-2">
                                                     <i class="nav-icon fa fa-eye font-weight-bold"></i>
                                                 </a>
-                                                <a data-id="{{$user->id}}" href="#" class="text-danger mr-2 delete-user">
+                                                {{-- <a data-id="{{$user->id}}" href="#" class="text-danger mr-2 delete-user">
                                                     <i class="nav-icon i-Close-Window font-weight-bold"></i>
-                                                </a>
+                                                </a> --}}
                                             </td>
                                         </tr>
                                         @endforeach
@@ -90,6 +90,73 @@
             </div>
 
          
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card o-hidden mb-4">
+                        <div class="card-header">
+                            <h3 class="w-100 float-left card-title m-0">Site Config</h3>
+                 
+
+                        </div>
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered text-center">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Name</th>
+                                            <th scope="col">Type</th>
+                                            <th scope="col">Description</th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php
+                                            $i = 0;
+                                        @endphp
+                                         @foreach ($settings as $setting)
+                                        <tr>
+                                            <th scope="row">{{++$i}}</th>
+                                            <td>{{$setting->name}}</td>
+                                            <td>{{$setting->type}}</td>
+                                            <td>{{$setting->description}}</td>
+                                            <td>
+                                                <a href="{{route('admin.setting.show',$setting->id)}}" class="text-success mr-2">
+                                                    <i class="nav-icon fa fa-eye font-weight-bold"></i>
+                                                </a>
+                                                @if($setting->name == 'test_guidelines_ur' || $setting->name == 'test_guidelines_en' || $setting->name == 'payment_instructions_ur'
+                                                || $setting->name == 'payment_instructions_en' || $setting->name == 'test_guidelines_audio' || $setting->name == 'test_guidelines_video')  
+                                              
+                                                @else
+                                                {{-- <a data-id="{{$setting->id}}" href="#" class="text-danger mr-2 delete-setting">
+                                                    <i class="nav-icon i-Close-Window font-weight-bold"></i>
+                                                </a> --}}
+                                                @endif
+                                                
+                                            </td>
+                                        </tr>
+                                        @endforeach
+                                      
+                                     
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end of col-->
+
+         
+                <!-- end of col-->
+            </div>
+
+
+
 
 
             <!-- <div class="row">
@@ -347,6 +414,49 @@
                             });
                 })
             });
+
+
+
+
+
+            $('body').on('click','.delete-setting',function(){
+                let _self = $(this);
+                swal({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then(function(){
+
+                        swal(
+                            'Deleted!',
+                            'Setting has been deleted.',
+                            'success'
+                        )
+                        let data = {
+                            'id' : _self.data('id'),
+                            "_token": $('meta[name="csrf-token"]').attr('content'),
+                        }
+                        $.ajax({
+                            type: 'delete',
+                            url:'{{ route("admin.setting.delete") }}',
+                            data: data,
+                            headers:
+                            {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success:function(data) {
+                                $("#msg").html(data.msg);
+                            }
+                            }).always(function (data) {
+                                $('#category_datatable').DataTable().draw(false);
+                            });
+                })
+            });
+
         });
      </script>
 

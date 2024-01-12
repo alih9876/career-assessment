@@ -2,6 +2,25 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Twilio\Rest\Client;
+use Illuminate\Support\Facades\File; 
+use Illuminate\Support\Str;
+use App\Models\SiteConfig;
+use Illuminate\Http\Request;
+use Intervention\Image\Facades\Image as Image; //to use Intervention/image  see this docomentation http://image.intervention.io/getting_started/installation
+
+
+function settings($key)
+{
+
+	static $settings;
+	if(is_null($settings))
+	{
+		$settings = Cache::remember('config', 24*60, function() {
+			return SiteConfig::all()->pluck('value', 'name')->toArray();
+		});
+	}
+	return (is_array($key)) ? array_only($settings, $key) : (isset($settings[$key]) ? $settings[$key] : '');
+}
 
 
 function get_lang($request){
@@ -13,8 +32,42 @@ function get_lang($request){
     return $lang;
 }
 
+function deleteMedia($filepath){
+        
+                  
+    File::delete($filepath);
+        
+}
 
 
+function storeMedia(Request $request,$filename){
+        
+    if($request->hasFile($filename)) {          
+       
+        // Get filename with extension            
+        $filenameWithExt = $request->file($filename)->getClientOriginalName();
+   
+        
+        // Get just filename
+        $fileOriginalname = pathinfo($filenameWithExt, PATHINFO_FILENAME);            
+        // Get just ext
+        $extension = $request->file($filename)->getClientOriginalExtension();
+        //Filename to store
+        $stringWithoutSpaces = str_replace(' ', '', $fileOriginalname);
+        $fileNameToStore = $stringWithoutSpaces. time().'.'.$extension;    
+        // dd( $fileNameToStore);                  
+        // Upload Image
+    
+        $file = request()->file($filename);
+        //$file->store('/', ['disk' => 'uploaded_files']);
+
+        
+        $request->file($filename)->move(public_path("/uploaded_media_files"), $fileNameToStore);
+
+        return 'uploaded_media_files/'.$fileNameToStore;
+        
+    }
+}
 
 function send_whatsapp_message($to_phone,$message_body){
    

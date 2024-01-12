@@ -33,7 +33,7 @@
 
                                     <div class="col-md-12 form-group mb-3">
                                         <label for="username">Name</label>
-                                        <input id="name" type="text" placeholder="Enter  name"
+                                        <input id="name" type="text" placeholder="Enter name"
                                             class="form-control @error('name') is-invalid @enderror"
                                             name="name" value="" required autocomplete="name"
                                             autofocus>
@@ -49,7 +49,7 @@
     
                                     <div class="col-md-12 form-group mb-3">
                                         <label for="username">Phone</label>
-                                        <input id="phone" type="text" placeholder="Enter  phone"
+                                        <input id="phone" type="text" placeholder="Enter phone"
                                             class="form-control @error('phone') is-invalid @enderror"
                                             name="phone" value="" required autocomplete="phone"
                                             autofocus>
@@ -64,7 +64,7 @@
     
                                     <div class="col-md-12 form-group mb-3">
                                         <label for="username">Father Name</label>
-                                        <input id="father_name" type="text" placeholder="Enter  father_name"
+                                        <input id="father_name" type="text" placeholder="Enter father name"
                                             class="form-control @error('father_name') is-invalid @enderror"
                                             name="father_name" value="" required autocomplete="father_name"
                                             autofocus>
@@ -80,7 +80,7 @@
     
                                     <div class="col-md-12 form-group mb-3">
                                         <label for="username">Age</label>
-                                        <input id="age" type="number" placeholder="Enter  age"
+                                        <input id="age" type="number" placeholder="Enter age"
                                             class="form-control @error('age') is-invalid @enderror"
                                             name="age" value="" required autocomplete="age"
                                             autofocus>
@@ -143,7 +143,7 @@
     
                                     <div class="col-md-12 form-group mb-3">
                                         <label for="username">City</label>
-                                        <input id="city" type="text" placeholder="Enter  city"
+                                        <input id="city" type="text" placeholder="Enter city"
                                             class="form-control @error('city') is-invalid @enderror"
                                             name="city" value="" required autocomplete="city"
                                             autofocus>
@@ -160,7 +160,7 @@
     
                                     <div class="col-md-12 form-group mb-3">
                                         <label for="username">Email</label>
-                                        <input id="email" type="text" placeholder="Enter  email"
+                                        <input id="email" type="text" placeholder="Enter email"
                                             class="form-control @error('email') is-invalid @enderror"
                                             name="email" value="" autocomplete="email"
                                             autofocus>
@@ -179,7 +179,7 @@
                                
                                     <div class="col-md-12 form-group mb-3">
                                         <label for="username">Institute</label>
-                                        <input id="institute" type="text" placeholder="Enter  institute"
+                                        <input id="institute" type="text" placeholder="Enter institute"
                                             class="form-control @error('institute') is-invalid @enderror"
                                             name="institute" value="" autocomplete="institute"
                                             autofocus>

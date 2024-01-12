@@ -33,8 +33,31 @@ Route::get('/', function () {
     Route::get('/admin/show/users',[AdminDashboardController::class,'showAllUsers'])->name('admin.user.show.all');
     Route::get('/admin/user/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListUser'])->name('admin.ajax.list.user');
     Route::get('/admin/edit/user/{id}', [AdminDashboardController::class,'showEditUser'])->name('admin.user.edit.show');
+    Route::get('/admin/user/assign_credit/{id}', [AdminDashboardController::class,'assignCredit'])->name('admin.user.assign.credit');
+    Route::post('/admin/store/user/credit', [AdminDashboardController::class,'storeCredit'])->name('admin.user.store.credit');
     Route::post('/admin/store/user', [AdminDashboardController::class,'createUser'])->name('admin.user.add');
-    Route::post('/admin/updatee/user/{id}', [AdminDashboardController::class,'updateUser'])->name('admin.user.update');    
+    Route::post('/admin/updatee/user/{id}', [AdminDashboardController::class,'updateUser'])->name('admin.user.update');   
+    
+    
+
+    Route::get('/admin/show/settings',[AdminDashboardController::class,'showAllSettings'])->name('admin.setting.show.all');
+    Route::get('/admin/settings/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListSettings'])->name('admin.ajax.list.settings');
+    Route::get('/admin/show/setting/{id}',[AdminDashboardController::class,'showsetting'])->name('admin.setting.show');
+    Route::get('/admin/edit/setting/{id}', [AdminDashboardController::class,'showEditSetting'])->name('admin.setting.edit.show');
+    Route::delete('/admin/delete/setting',[AdminDashboardController::class,'destroysetting'])->name('admin.setting.delete');
+   
+    Route::post('/admin/updatee/setting/{id}', [AdminDashboardController::class,'updateSetting'])->name('admin.setting.update');  
+    
+    
+
+    Route::get('/admin/show/quizes',[AdminDashboardController::class,'showAllQuizes'])->name('admin.quiz.show.all');
+    Route::get('/admin/show/showAllQuestions/{id?}',[AdminDashboardController::class,'showAllQuizQuestions'])->name('admin.quiz.show_all_questions');
+    Route::get('/admin/quiz_questions/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListQuizQuestions'])->name('admin.ajax.list.quiz_questions');
+    Route::get('/admin/quizes/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListQuizes'])->name('admin.ajax.list.quiz');
+    Route::get('/admin/edit/quiz/{id}', [AdminDashboardController::class,'showEditQuiz'])->name('admin.quiz.edit.show');
+    Route::post('/admin/updatee/quiz/{id}', [AdminDashboardController::class,'updateQuiz'])->name('admin.quiz.update'); 
+    Route::get('/admin/show/quiz_question/{id}',[AdminDashboardController::class,'showQuizQuestion'])->name('admin.quiz_question.show'); 
+
 
 
 // Route::post('/loginn', 'AdminDashboardController@login')->name('loginn');

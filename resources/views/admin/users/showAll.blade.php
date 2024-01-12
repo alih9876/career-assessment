@@ -228,7 +228,7 @@
                                 $("#msg").html(data.msg);
                             }
                             }).always(function (data) {
-                                $('#category_datatable').DataTable().draw(false);
+                                $('#user_datatable').DataTable().draw(false);
                             });
                 })
             });

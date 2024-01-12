@@ -13,6 +13,7 @@ class SiteConfig extends Model
     protected $fillable = [
         'name',
         'value',
+        'type',
         'description',
     ];
 

@@ -10,5 +10,8 @@
     "Registration UnSuccessful": "رجسٹریشن ناکام",
     "Registration Successful. Please Check Your WhatsApp For Your UserID and Password and test and payment details": "رجسٹریشن کامیاب۔ براہ کرم اپنے یوزر آئی ڈی اور پاس ورڈ اور ٹیسٹ اور ادائیگی کی تفصیلات کے لیے اپنا واٹس ایپ چیک کریں۔",
     "The phone number must start with + sign": "فون نمبر کا آغاز + نشان سے ہونا چاہیے",
-    "User With Given Name Already Exists.": "دیئے گئے نام کے ساتھ صارف پہلے سے موجود ہے۔"
+    "User With Given Name Already Exists.": "دیئے گئے نام کے ساتھ صارف پہلے سے موجود ہے۔",
+    "The userID Field Is Required": "یوزر آئی ڈی فیلڈ درکار ہے",
+    "The Password Field Is Required": "پاس ورڈ فیلڈ درکار ہے",
+    "Credentials are not correct": "اسناد صحیح نہیں ہیں"
 }
