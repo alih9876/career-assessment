@@ -51,6 +51,8 @@ Route::get('/', function () {
     
 
     Route::get('/admin/show/quizes',[AdminDashboardController::class,'showAllQuizes'])->name('admin.quiz.show.all');
+    Route::get('/admin/show/quizes/credits',[AdminDashboardController::class,'showAllQuizCredits'])->name('admin.quiz.show.all_credits');
+    Route::get('/admin/quiz_credits/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListQuizCredits'])->name('admin.ajax.list.quiz_credits');
     Route::get('/admin/show/showAllQuestions/{id?}',[AdminDashboardController::class,'showAllQuizQuestions'])->name('admin.quiz.show_all_questions');
     Route::get('/admin/quiz_questions/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListQuizQuestions'])->name('admin.ajax.list.quiz_questions');
     Route::get('/admin/quizes/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListQuizes'])->name('admin.ajax.list.quiz');

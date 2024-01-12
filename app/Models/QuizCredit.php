@@ -12,7 +12,6 @@ class QuizCredit extends Model
     protected $fillable = [
         'quiz_id',
         'user_id',
-        'receipt_file',
         'used',
         'free',
         'option_c',
@@ -27,6 +26,20 @@ class QuizCredit extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+
+    public function user()
+    {
+        return $this->belongsTo(EndUser::class, 'user_id');
+    }
+
+
+
+    public function quiz()
+    {
+        return $this->belongsTo(Quiz::class, 'quiz_id');
+    }
+
 
 
 }

@@ -67,6 +67,25 @@
                        
                         </ul>
                     </li>
+                    
+                    <li class="Ul_li--hover">
+                        <a class="has-arrow" href="#">
+                            <i class="fa fa-question text-20 mr-2 text-muted"></i>
+                            <span class="item-name  text-muted">Quiz Credits</span>
+                        </a>
+                        <ul class="mm-collapse">
+                            <li class="item-name">
+                                <a class="" href="{{ route('admin.quiz.show.all_credits') }}">
+                                    <i class="i-Circular-Point  mr-2 text-muted"></i>
+                                    <span class=" text-muted">Show</span>
+                                </a>
+                            </li>
+                        
+
+                       
+                        </ul>
+                    </li>
+
 
                     
 

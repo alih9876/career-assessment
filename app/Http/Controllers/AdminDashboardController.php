@@ -8,6 +8,8 @@ use App\Models\EndUser;
 use App\Models\SiteConfig;
 use App\Models\Quiz;
 use App\Models\QuizQuestion;
+use App\Models\QuizCredit;
+use App\Models\Payment;
 use Carbon\Carbon;
 // use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -191,6 +193,17 @@ function showAllQuizes($number = 10){
 
 
 
+
+function showAllQuizCredits($number = 10){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $quiz_credits = QuizCredit::paginate($number);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.quiz_credit.showAll',compact('quiz_credits','slug','baseUrl','site_config_settings'));
+}
+
+
+
 function showAllQuizQuestions($quiz_id = null){
     $slug = 1;
     $baseUrl = URL::to('/');
@@ -249,23 +262,31 @@ public function ajaxListUser($id = null){
 
 
     ->addColumn('action', function(EndUser $user){  
-        if($user->is_paid){       
-                return '<div style="color:white"> 
-                            <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
-                            <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
-                            <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
+        return '<div style="color:white"> 
+        <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
+        <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
+        <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
+        <a href="'.route('admin.user.assign.credit',$user->id).'" class="badge badge-primary">Assign Credit</a>
+         
+            <div>';
+
+        // if($user->is_paid){       
+        //         return '<div style="color:white"> 
+        //                     <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
+        //                     <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
+        //                     <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
                              
-                        <div>';
-        }
-        else{
-            return '<div style="color:white"> 
-            <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
-            <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
-            <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
-            <a href="'.route('admin.user.assign.credit',$user->id).'" class="badge badge-primary">Assign Credit</a>
+        //                 <div>';
+        // }
+        // else{
+        //     return '<div style="color:white"> 
+        //     <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
+        //     <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
+        //     <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
+        //     <a href="'.route('admin.user.assign.credit',$user->id).'" class="badge badge-primary">Assign Credit</a>
              
-                <div>';
-        }
+        //         <div>';
+        // }
     
     })
 
@@ -371,6 +392,54 @@ public function ajaxListSettings($id = null){
 
 
     
+    public function ajaxListQuizCredits($id = null){
+        $quiz = QuizCredit::orderBy('id','desc');
+        return Datatables::of($quiz)
+        ->addColumn('user', function(QuizCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->user->name.'
+            <div>
+            ';
+        })
+        ->addColumn('quiz', function(QuizCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->quiz->title.'
+            <div>
+            ';
+        })
+        ->addColumn('used', function(QuizCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->used.'
+            <div>
+            ';
+        })
+        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
+    
+        ->addColumn('free', function(QuizCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->free.'
+            <div>
+            ';
+        })
+
+        ->addColumn('created_by', function(QuizCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->creator->name.'
+            <div>
+            ';
+        })
+
+    
+        ->rawColumns(['created_by','used','free','user','quiz'])
+    
+        
+        ->make(true);
+    }
+
+
+
+
+    
     public function ajaxListQuizQuestions($quiz_id = null){
         // $quiz = Quiz::orderBy('id','desc');
         $quiz = QuizQuestion::where('quiz_id',$quiz_id)->orderBy('id','desc');
@@ -447,7 +516,107 @@ public function showAddUser(){
 }
 
 
+public function storeCredit(Request $request){  
+    $lang = App::getLocale();
+    $free_credit = (int)$request->free_credit;
+    $end_user_id = (int)$request->end_user_id;
+ 
+  
+    if($free_credit == null || !$free_credit){
+        $messages = [
+            'value_file.required' => __('The Receipt file field is required',[],$lang),
+            'value_file.mimes' => __('The Receipt file field should be either doc,docx,png,jpeg or jpg',[],$lang),
+            'value_file.max' => __('The Receipt file field should be less than 6mb',[],$lang),
+            'amount.required' => __('The amount field is required',[],$lang),
+            'amount.numeric' => __('The amount field should be numeric',[],$lang),
+        ];
+        $validator = Validator::make($request->all(), [
+            'value_file' => 'required|mimes:doc,docx,png,jpeg,jpg|max:6048',
+            'amount' => 'required|numeric',
+        ],$messages);
+    
+        if($validator->fails()){
+            return redirect('/admin/user/assign_credit/'.$end_user_id)->with('message', $validator->errors());
+            // return response(['status'=>0,'error' => $validator->errors()],500);
+        }
+    
+    }
+    $selected_quiz = $request->selected_quiz;
+    if($selected_quiz == null || empty($selected_quiz)){
+        return redirect('/admin/user/assign_credit/'.$end_user_id)->with('message', 'Please Check At Least One Quiz!');
+    }
+    $total_amount = $request->amount;
+    if( $total_amount){
+        $updated_amount = (int)$total_amount;
+    }
+    else{
+        $updated_amount = null;
+    }
+    $created_by = Auth::id();
+    foreach ($selected_quiz as $key => $quiz_id) {
+        $credit = QuizCredit::create([
+            'quiz_id'  => (int)$quiz_id,
+            'user_id'  => $end_user_id,
+            'used' => 0,
+            'free'  => $free_credit,
+            'created_at'=>Carbon::now(),
+            'created_by'=>$created_by,
+        ]);
+    }
+    if($free_credit == null || !$free_credit){
+        $json_quizes = json_encode($selected_quiz);
+        if($request->hasFile('value_file')){
+            $media_file =  storeMedia($request,'value_file');
+            // Delete previous image from folder
+            // $filepath = $setting->value;
+            // deleteMedia($filepath); // Calling delete function
+            $value_path  = $media_file;
+       
+        }
+        else{
+            return redirect('/admin/user/assign_credit/'.$end_user_id)->with('message', 'The receipt file field is required!');  
+        }
+    
+        $payment = Payment::create([
+            'user_id'  => $end_user_id,
+            'quizes' => $json_quizes,
+            'receipt_file' => $value_path,
+            'total_amount' => $updated_amount,
+            'created_by'=>$created_by,
+            'created_at'=>Carbon::now(),
+        ]);
+    }
 
+    if($lang == 'en'){
+        $free_instruction =settings('free_credits_message_en');
+        $paid_instruction =settings('paid_credits_message_en');
+
+     
+    }
+    else{
+        $free_instruction =settings('free_credits_message_ur');
+        $paid_instruction =settings('paid_credits_message_ur');
+   
+    }
+    $check_user = EndUser::where('id',$end_user_id)->first();
+    $mobile_phone = $check_user->phone;
+    if($free_credit == null || !$free_credit){
+        if($paid_instruction != null){
+            $response_one = send_whatsapp_message($mobile_phone,$paid_instruction);
+        }
+    }
+    else{
+        if($free_instruction != null){
+            $response_two = send_whatsapp_message($mobile_phone,$free_instruction);
+        }
+    }
+    
+    $check_user->is_paid = 1;
+    $check_user->update();
+  
+    return redirect('/admin/show/users');   
+  
+}
 
 public function createUser(Request $request){
         

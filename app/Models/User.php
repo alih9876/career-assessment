@@ -50,4 +50,9 @@ class User extends Authenticatable
         return $this->hasMany(QuizCredit::class,'created_by');
     }
 
+    public function payments()
+    {
+        return $this->hasMany(Payment::class,'created_by');
+    }
+
 }

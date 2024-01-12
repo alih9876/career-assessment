@@ -26,26 +26,64 @@
                             <form  method="POST"  action= "/admin/store/user/credit"    enctype="multipart/form-data">
                             {{-- <form  method="post" role="form" id="add_new_user"  enctype="multipart/form-data"> --}}
                                 @csrf
-                                <div class="row">
+                        <div class="row">
                                     <input type="hidden" name="end_user_id" value="{{$user_id}}">
-                                    <label for="username"><b>Quizes:</b></label>
+                                    {{-- <label for="username"><b>Quizes:</b></label> --}}
                                 <?php foreach ($quizes as $key => $quiz) { ?>
                                     <div class="col-md-12 form-group mb-3">
                                             <input type="checkbox" id="{{$quiz->id}}" name="selected_quiz[]" value="{{$quiz->id}}">
                                             <label for="username">{{$quiz->title}}</label>
                                     </div>
                                 <?php } ?>
+                            
 
+                             
                                 <div class="col-md-12 form-group mb-3">
-                                    <input type="checkbox" id="1" name="selected_quiz[]" value="1">
-                                    <label for="username">Free Credit</label>
+                                    <br>
+                                    <input type="checkbox" id="1" name="free_credit" value="1">
+                                    <label for="username"><b>Free Credit</b></label>
                                 </div>
     
     
-                                
+                            <div class="col-md-12 form-group mb-3" id="receipt_box">
+                                <br>
+                                <label for="username"><b>Receipt File:</b></label>
+                                <div >
+                                    <input id="value_file" type="file"
+                                        class="form-control @error('value_file') is-invalid @enderror"
+                                        name="value_file" value=""
+                                        >
+
+                                    @error('value_file')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                    @enderror
+                                </div>
+                            </div>
     
                                  
     
+
+                            
+                            <div class="col-md-12 form-group mb-3" id="amount_box">
+                                <br>
+                                <label for="username"><b>Amount:</b></label>
+                                <div >
+                                    <input id="amount" type="number"
+                                        class="form-control @error('value_file') is-invalid @enderror"
+                                        name="amount" value=""
+                                        >
+
+                                    @error('amount')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                    @enderror
+                                </div>
+                            </div>
+
+
     
     
     
@@ -60,13 +98,15 @@
                               
                          
                            
-
+                             
                                 <div class="col-md-4 form-group mb-3">
                        
                                     <div class="col-md-12">
+                                        <br>
                                         <button type="submit" class="btn btn-primary" id="submit_btn">Submit</button>
                                     </div>
                                 </div>
+                        </div>
                             </form>
                         </div>
                 </div>
@@ -87,11 +127,44 @@
      {{-- <script src="{{ asset('assets/js/sweetalert.script.js')}}"></script> --}}
 
     <script>
-                 setTimeout(function(){
-        document.getElementById('flash-message').style.display = 'none';
+             setTimeout(function(){
+            $('#flash-message').css('display','none');
     }, 5000); // Hide after 5 seconds
+    
         $(document).ready(function() {
-             // add_new_user category
+            var response = $('input[name="free_credit"]').is(':checked');
+            if(response){
+                $('#value_file').val('');
+                    $('#amount').val('');
+                    $('#value_file').prop('required',false);
+                    $('#amount').prop('required',false);
+                    $('#receipt_box').css('display','none');
+                    $('#amount_box').css('display','none');
+            }
+            else{
+                    $('#value_file').prop('required',true);
+                    $('#amount').prop('required',true);
+                    $('#receipt_box').css('display','block');
+                    $('#amount_box').css('display','block');
+            }
+            $('input[name="free_credit"]').change(function () {
+                var isChecked = $(this).is(':checked');
+                if(isChecked){
+                    $('#value_file').val('');
+                    $('#amount').val('');
+                    $('#value_file').prop('required',false);
+                    $('#amount').prop('required',false);
+                    $('#receipt_box').css('display','none');
+                    $('#amount_box').css('display','none');
+                }
+                else{
+                    $('#value_file').prop('required',true);
+                    $('#amount').prop('required',true);
+                    $('#receipt_box').css('display','block');
+                    $('#amount_box').css('display','block');
+                }
+                  
+            });
        
       
         });

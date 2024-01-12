@@ -32,5 +32,18 @@ class EndUser extends Authenticatable
         'updated_at',
     ];
 
+    public function payments()
+    {
+        return $this->hasMany(Payment::class,'user_id');
+    }
+
+
+    public function quiz_credits()
+    {
+        return $this->hasMany(QuizCredit::class,'user_id');
+    }
+
+
+
 
 }
