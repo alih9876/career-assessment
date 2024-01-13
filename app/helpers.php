@@ -1,5 +1,6 @@
 <?php
 use App\Models\User;
+use App\Models\Quiz;
 use Illuminate\Support\Facades\Cache;
 use Twilio\Rest\Client;
 use Illuminate\Support\Facades\File; 
@@ -12,15 +13,30 @@ use Intervention\Image\Facades\Image as Image; //to use Intervention/image  see 
 function settings($key)
 {
 
-	static $settings;
-	if(is_null($settings))
-	{
-		$settings = Cache::remember('config', 24*60, function() {
-			return SiteConfig::all()->pluck('value', 'name')->toArray();
-		});
-	}
-	return (is_array($key)) ? array_only($settings, $key) : (isset($settings[$key]) ? $settings[$key] : '');
+$get_setting = SiteConfig::where('name',$key)->first();
+$value = $get_setting->value;
+return $value;
+	// static $settings;
+	// if(is_null($settings))
+	// {
+	// 	$settings = Cache::remember('config', 24*60, function() {
+	// 		return SiteConfig::all()->pluck('value', 'name')->toArray();
+	// 	});
+	// }
+	// return (is_array($key)) ? array_only($settings, $key) : (isset($settings[$key]) ? $settings[$key] : '');
 }
+
+
+
+function getQuizName($quiz_id)
+{
+
+$get_quiz = Quiz::where('id',$quiz_id)->first();
+$value = $get_quiz->title;
+return $value;
+
+}
+
 
 
 function get_lang($request){
@@ -33,6 +49,14 @@ function get_lang($request){
 }
 
 function deleteMedia($filepath){
+        
+                  
+    File::delete($filepath);
+        
+}
+
+
+function deleteImage($filepath){
         
                   
     File::delete($filepath);
@@ -68,6 +92,31 @@ function storeMedia(Request $request,$filename){
         
     }
 }
+
+
+
+function storeImage(Request $request,$filename){
+        
+    if($request->hasFile($filename)) {          
+               
+        $filenameWithExt = $request->file($filename)->getClientOriginalName();
+
+        $fileOriginalname = pathinfo($filenameWithExt, PATHINFO_FILENAME);            
+        // Get just ext
+        $extension = $request->file($filename)->getClientOriginalExtension();
+        //Filename to store
+        $stringWithoutSpaces = str_replace(' ', '', $fileOriginalname);
+        $fileNameToStore = $stringWithoutSpaces. time().'.'.$extension;    
+     
+        $file = request()->file($filename);
+        //$file->store('/', ['disk' => 'uploaded_files']);
+        $request->file($filename)->move(public_path("/images"), $fileNameToStore);
+
+        return 'images/'.$fileNameToStore;
+        
+    }
+}
+
 
 function send_whatsapp_message($to_phone,$message_body){
    

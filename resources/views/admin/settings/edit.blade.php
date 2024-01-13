@@ -45,6 +45,7 @@
 
 
                                 @if ($setting->type == 'Text' || $setting->type == 'text')
+                                
                                 <div id = "text_box" class="col-md-12 form-group mb-3">
                                     <label for="username">Value</label>
                                     <textarea class="form-control @error('value_text') is-invalid @enderror"
@@ -57,7 +58,9 @@
                                     </span>
                                     @enderror
                                 </div>
-                                @elseif($setting->type == 'Audio' || $setting->type == 'Video' || $setting->type == 'audio' || $setting->type == 'video')
+                                @elseif($setting->type == 'Audio' || $setting->type == 'Video'|| $setting->type == 'Image' || $setting->type == 'audio' || $setting->type == 'video' 
+                                || $setting->type == 'image')
+                                 
                                 <div id = "file_box" class="col-md-12 form-group mb-3">
                                     <label for="username">File</label>
                                     <input id="value_file" type="file"
@@ -77,15 +80,26 @@
                                             <source src="{{ asset($setting->value) }}" type="audio/mpeg">
                                             Your browser does not support the audio element.
                                         </audio>
-                                    @else
+                                    @elseif($setting->type == 'Video' || $setting->type == 'video')
                                     <br>
                                     <video width="360" height="120" controls>
                                         <source src="{{ asset($setting->value) }}" type="video/mp4">
                                         Your browser does not support the video element.
                                         </video>
+                                    @elseif($setting->type == 'Image' || $setting->type == 'image')
+                                        <br>
+                                        <div class="col-md-12 form-group mb-3">
+                                            <label for="username">Value</label>
+                                            <br>
+                                            <img class="pl-4" style="height:50px;width: 155px;" src="{{asset($setting->value)}}" alt="{{$setting->value}}">
+                                         
+                                        </div>
+                                    @else
+                                    
                                     @endif
                                 </div>
                                 @endif
+                            
                                     <div class="col-md-12">
                                         <button type="submit" class="btn btn-primary" >Update</button>
                                     </div>

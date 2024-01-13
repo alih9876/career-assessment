@@ -20,8 +20,6 @@
                     <div class="card-body">
                                 
                                 <div class="row">
-
-
                                 <div class="col-md-12 form-group mb-3">
                                     <label for="username">Question</label>
                                     <textarea class="form-control" name="question" id="question" cols="30" rows="2" readonly>{{$quiz_q->question}}</textarea>

@@ -72,11 +72,13 @@ class AdminDashboardController extends Controller
     public function index(){
         $site_config_settings = SiteConfig::all();
         $users = EndUser::orderBy('id','desc')->limit(10)->get();  
+        $payments = Payment::orderBy('id','desc')->limit(10)->get();  
+        $credits = QuizCredit::orderBy('id','desc')->limit(10)->get();  
         $settings = SiteConfig::orderBy('id','desc')->limit(10)->get();  
         // $bookings = Booking::orderBy('id','desc')->limit(10)->get();
     
   
-        return view('admin.dashboard',compact('site_config_settings','users','settings'));
+        return view('admin.dashboard',compact('site_config_settings','users','settings','payments','credits'));
     }
 
 
@@ -143,6 +145,17 @@ class AdminDashboardController extends Controller
     }
 
 
+
+    public function showPayment($id)
+    {
+        $payment = Payment::find($id);
+        $site_config_settings = SiteConfig::all();
+        return view('admin.payment.show',compact('payment','site_config_settings'));
+    }
+
+
+
+
     public function showsetting($id)
     {
         $setting = SiteConfig::find($id);
@@ -192,6 +205,15 @@ function showAllQuizes($number = 10){
 }
 
 
+function showAllPayments($number = 10){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $payments = Payment::paginate($number);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.payment.showAll',compact('payments','slug','baseUrl','site_config_settings'));
+}
+
+
 
 
 function showAllQuizCredits($number = 10){
@@ -210,6 +232,17 @@ function showAllQuizQuestions($quiz_id = null){
     $quiz_questions = QuizQuestion::where('quiz_id',$quiz_id)->paginate(10);
     $site_config_settings = SiteConfig::all();
     return view('admin.quiz_question.showAll',compact('quiz_questions','quiz_id','slug','baseUrl','site_config_settings'));
+}
+
+
+
+
+function viewUserCredit($user_id = null){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $user_credits = Payment::where('user_id',$user_id)->paginate(10);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.users.showAllCredits',compact('user_credits','user_id','slug','baseUrl','site_config_settings'));
 }
 
 
@@ -267,6 +300,7 @@ public function ajaxListUser($id = null){
         <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
         <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
         <a href="'.route('admin.user.assign.credit',$user->id).'" class="badge badge-primary">Assign Credit</a>
+        <a href="'.route('admin.user.view.credit',$user->id).'" class="badge badge-primary">View Credits</a>
          
             <div>';
 
@@ -391,6 +425,46 @@ public function ajaxListSettings($id = null){
 
 
 
+
+    public function ajaxListPayments($id = null){
+        $payment = Payment::orderBy('id','desc');
+        return Datatables::of($payment)
+        ->addColumn('user', function(Payment $payment){
+            return '<div style="color:white">
+            <a href="'.route('admin.user.show',$payment->user_id).'">'.$payment->user->name.'</a>
+            <div>
+            ';
+        })
+        ->addColumn('amount', function(Payment $payment){
+            return '<div style="color:black">
+            '.$payment->total_amount.'
+            <div>
+            ';
+        })
+        ->addColumn('created_by', function(Payment $payment){
+            return '<div style="color:black">
+            '.$payment->creator->name.'
+            <div>
+            ';
+        })
+        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
+        // <a href="'.route('admin.quiz.edit.show',$payment->id).'" class="badge badge-primary">Edit</a>
+        ->addColumn('action', function(Payment $payment){  
+            return '<div style="color:white"> 
+            <a href="'.route('admin.payment.show',$payment->id).'" class="badge badge-primary">View Detail</a>
+        <div>';  
+        })
+    
+        ->rawColumns(['action','user','amount','created_by'])
+    
+        
+        ->make(true);
+    }
+
+
+
+
+
     
     public function ajaxListQuizCredits($id = null){
         $quiz = QuizCredit::orderBy('id','desc');
@@ -408,18 +482,34 @@ public function ajaxListSettings($id = null){
             ';
         })
         ->addColumn('used', function(QuizCredit $quiz){
+            if($quiz->used){
             return '<div style="color:black">
-            '.$quiz->used.'
+            Yes
             <div>
             ';
+            }
+            else{
+                return '<div style="color:black">
+            No
+            <div>
+            ';  
+            }
         })
         // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
     
         ->addColumn('free', function(QuizCredit $quiz){
+            if($quiz->free){
             return '<div style="color:black">
-            '.$quiz->free.'
+            Yes
             <div>
             ';
+            }
+            else{
+                return '<div style="color:black">
+                No
+                <div>
+                ';  
+            }
         })
 
         ->addColumn('created_by', function(QuizCredit $quiz){
@@ -464,6 +554,65 @@ public function ajaxListSettings($id = null){
         
         ->make(true);
     }
+
+
+
+
+    public function ajaxListUserCredits($user_id = null){
+        // $quiz = Quiz::orderBy('id','desc');
+        $quiz = QuizCredit::where('user_id',$user_id)->orderBy('id','desc');
+        return Datatables::of($quiz)
+        ->addColumn('quiz', function(QuizCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->quiz->title.'
+            <div>
+            ';
+        })
+        ->addColumn('used', function(QuizCredit $quiz){
+            if($quiz->used){
+            return '<div style="color:black">
+            Yes
+            <div>
+            ';
+            }
+            else{
+                return '<div style="color:black">
+            No
+            <div>
+            ';  
+            }
+        })
+        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
+    
+        ->addColumn('free', function(QuizCredit $quiz){
+            if($quiz->free){
+            return '<div style="color:black">
+            Yes
+            <div>
+            ';
+            }
+            else{
+                return '<div style="color:black">
+                No
+                <div>
+                ';  
+            }
+        })
+
+        ->addColumn('created_by', function(QuizCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->creator->name.'
+            <div>
+            ';
+        })
+
+    
+        ->rawColumns(['created_by','used','free','quiz'])
+    
+        
+        ->make(true);
+    }
+
 
 
 
@@ -525,13 +674,13 @@ public function storeCredit(Request $request){
     if($free_credit == null || !$free_credit){
         $messages = [
             'value_file.required' => __('The Receipt file field is required',[],$lang),
-            'value_file.mimes' => __('The Receipt file field should be either doc,docx,png,jpeg or jpg',[],$lang),
+            'value_file.mimes' => __('The Receipt file field should be either png,jpeg or jpg',[],$lang),
             'value_file.max' => __('The Receipt file field should be less than 6mb',[],$lang),
             'amount.required' => __('The amount field is required',[],$lang),
             'amount.numeric' => __('The amount field should be numeric',[],$lang),
         ];
         $validator = Validator::make($request->all(), [
-            'value_file' => 'required|mimes:doc,docx,png,jpeg,jpg|max:6048',
+            'value_file' => 'required|mimes:png,jpeg,jpg|max:6048',
             'amount' => 'required|numeric',
         ],$messages);
     
@@ -804,12 +953,12 @@ public function updateSetting(Request $request, $id)
 {
     $lang = App::getLocale();
     $messages = [
-        'value_file.mimes' => __('The file field must be mp3,wav,mp4,mpg',[],$lang),
+        'value_file.mimes' => __('The file field must be mp3,wav,mp4,mpg,jpg,jpeg,png',[],$lang),
         'value_file.max' => __('The file field must be less than 10mb',[],$lang),
     ];
 
     $validator = Validator::make($request->all(), [
-        'value_file' => 'nullable|mimes:mp3,wav,mp4,mpg|max:10048',
+        'value_file' => 'nullable|mimes:mp3,wav,mp4,mpg,jpg,jpeg,png|max:10048',
     ]);
     if($validator->fails()){
         return redirect('/admin/edit/setting/'.$id)->with('message', $validator->errors());
@@ -829,6 +978,14 @@ public function updateSetting(Request $request, $id)
             // Delete previous image from folder
             $filepath = $setting->value;
             deleteMedia($filepath); // Calling delete function
+            $value  = $media_file;
+        }
+    }
+    else if($type == 'image' || $type == 'Image'){
+        if($request->hasFile('value_file')){
+            $media_file =  storeImage($request,'value_file');
+            $filepath = $setting->value;
+            deleteImage($filepath); // Calling delete function
             $value  = $media_file;
         }
     }

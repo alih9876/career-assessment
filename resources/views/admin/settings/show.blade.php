@@ -18,7 +18,7 @@
                     <div class="card text-left">
                         <div class="col-md-12 mb-3">
                     <div class="card-body">
-                            <div class="card-title mb-3">Setting Detail</div>        
+                            {{-- <div class="card-title mb-3">Setting Detail</div>         --}}
                                 <div class="row">
 
 
@@ -39,9 +39,7 @@
                                 @if ($setting->type == 'Text' || $setting->type == 'text')
                                 <div class="col-md-12 form-group mb-3">
                                     <label for="username">Value</label>
-                                    <textarea class="form-control" name="value" id="value" cols="30" rows="10" readonly>
-                                        {{$setting->value}}
-                                    </textarea>
+                                    <textarea class="form-control" name="value" id="value" cols="30" rows="10" readonly>{{$setting->value}}</textarea>
                                     @error('name')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
@@ -58,7 +56,7 @@
                                     </audio>
                                 </div>
                            
-                                @else
+                                @elseif($setting->type == 'Video' || $setting->type == 'video')
                                 <div class="col-md-12 form-group mb-3">
                                     <label for="username">Value</label>
                                     <br>
@@ -67,6 +65,15 @@
                                         Your browser does not support the video element.
                                         </video>
                                 </div>
+                                @elseif($setting->type == 'Image' || $setting->type == 'image')
+                                <div class="col-md-12 form-group mb-3">
+                                    <label for="username">Value</label>
+                                    <br>
+                                    <img class="pl-4" style="height:50px;width: 155px;" src="{{asset($setting->value)}}" alt="{{$setting->value}}">
+                                 
+                                </div>
+                                @else
+
                                 @endif
                                                     
                                 </div>

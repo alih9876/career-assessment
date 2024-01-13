@@ -5,7 +5,8 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <link rel="shortcut icon" href="{{ asset('images/d icon dinfoo.png') }}">
+        {{-- <link rel="shortcut icon" href="{{ asset('images/d icon dinfoo.png') }}"> --}}
+        <link rel="shortcut icon" href="{{ asset(settings('logo_image')) }}">
         <title>Carrier</title>
         <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,400i,600,700,800,900" rel="stylesheet">
         <link rel="stylesheet" href="{{asset('assets/styles/css/themes/lite-purple.min.css')}}">
@@ -19,7 +20,7 @@
                         <div class="col-md-6">
                             <div class="p-4">
                                 <div class="auth-logo text-center mb-4">
-                                    <img style="height:60px;width:200px" src="{{asset('images/carrier_logo.png')}}" alt="">
+                                    <img style="height:55px;width:195px" src="{{asset(settings('logo_image'))}}" alt="">
                                 </div>
                                 <h1 class="mb-3 text-18 text-center"><b>Sign In</b></h1>
                                 <form method="POST" action="{{ route('loginn') }}">

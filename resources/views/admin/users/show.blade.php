@@ -18,7 +18,7 @@
                     <div class="card text-left">
                         <div class="col-md-12 mb-3">
                     <div class="card-body">
-                            <div class="card-title mb-3">User Detail</div>
+                            {{-- <div class="card-title mb-3">User Detail</div> --}}
                             <form  method="POST"  action= "/admin/updatee/user/{{$user->id}}"    enctype="multipart/form-data">
                               
                                 <div class="row">

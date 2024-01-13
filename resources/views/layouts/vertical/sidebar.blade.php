@@ -1,7 +1,7 @@
 <!-- start sidebar -->
 <div class="sidebar-panel">
     <div class="gull-brand pr-3 text-center mt-4 mb-2 d-flex justify-content-center align-items-center">
-        <img class="pl-4" style="height:40px;width: 145px;" src="{{asset('images/carrier_logo.png')}}" alt="">
+        <img class="pl-4" style="height:30px;width: 135px;" src="{{asset(settings('logo_image'))}}" alt="">
         <!-- <span class=" item-name text-20 text-primary font-weight-700">GULL</span> -->
         <div class="sidebar-compact-switch ml-auto"><span></span></div>
 
@@ -85,6 +85,28 @@
                        
                         </ul>
                     </li>
+
+
+
+
+                    <li class="Ul_li--hover">
+                        <a class="has-arrow" href="#">
+                            <i class="fa fa-credit-card text-20 mr-2 text-muted"></i>
+                            <span class="item-name  text-muted">Payments</span>
+                        </a>
+                        <ul class="mm-collapse">
+                            <li class="item-name">
+                                <a class="" href="{{ route('admin.payment.show.all') }}">
+                                    <i class="i-Circular-Point  mr-2 text-muted"></i>
+                                    <span class=" text-muted">Show</span>
+                                </a>
+                            </li>
+                        
+
+                       
+                        </ul>
+                    </li>
+
 
 
                     

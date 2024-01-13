@@ -89,7 +89,145 @@
                 <!-- end of col-->
             </div>
 
+      
+            
+
+            
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card o-hidden mb-4">
+                        <div class="card-header">
+                            <h3 class="w-100 float-left card-title m-0">Payments</h3>
+                 
+
+                        </div>
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered text-center">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">User</th>
+                                            <th scope="col">Amount</th>
+                                            <th scope="col">Created By</th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php
+                                            $i = 0;
+                                        @endphp
+                                         @foreach ($payments as $payment)
+                                        <tr>
+                                            <th scope="row">{{++$i}}</th>
+                                            <td>{{$payment->user->name}}</td>
+                                            <td>{{$payment->total_amount}}</td>
+                                            <td>{{$payment->creator->name}}</td>
+                                            <td>
+                                                <a href="{{route('admin.payment.show',$payment->id)}}" class="text-success mr-2">
+                                                    <i class="nav-icon fa fa-eye font-weight-bold"></i>
+                                                </a>
+                                              
+                                              
+                                                
+                                            </td>
+                                        </tr>
+                                        @endforeach
+                                      
+                                     
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end of col-->
+
          
+                <!-- end of col-->
+            </div>
+
+
+
+
+
+
+
+            
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card o-hidden mb-4">
+                        <div class="card-header">
+                            <h3 class="w-100 float-left card-title m-0">Credits</h3>
+                 
+
+                        </div>
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered text-center">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th>User</th>
+                                            <th>Quiz</th>
+                                            <th>Used</th>
+                                            <th>Free</th>
+                                            <th>Created By</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php
+                                            $i = 0;
+                                        @endphp
+                                         @foreach ($credits as $credit)
+                                        <tr>
+                                            <th scope="row">{{++$i}}</th>
+                                            <td>{{$credit->user->name}}</td>
+                                            <td>{{$credit->quiz->title}}</td>
+                                            <td><?php
+                                                if( $credit->used){
+                                                    $ans = "Yes";
+                                                }
+                                                else{
+                                                    $ans =  "No";
+                                                }
+                                                ?>
+                                              {{$ans}}
+                                            </td>
+                                            <td>
+                                                <?php
+                                                if(  $credit->free){
+                                                    $ans = "Yes";
+                                                }
+                                                else{
+                                                    $ans = "No";
+                                                }
+                                                ?>
+                                            {{$ans}}
+                                            </td>
+                                            <td>{{$credit->creator->name}}</td>
+                                        
+                                        </tr>
+                                        @endforeach
+                                      
+                                     
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end of col-->
+
+         
+                <!-- end of col-->
+            </div>
+
 
 
 
