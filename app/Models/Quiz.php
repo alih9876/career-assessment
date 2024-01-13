@@ -13,6 +13,7 @@ class Quiz extends Model
         'title',
         'type',
         'accepted_percentage',
+        'allowed_time',
         'created_at',
         'updated_at'
     ];
@@ -26,4 +27,16 @@ class Quiz extends Model
     {
         return $this->hasMany(QuizCredit::class,'quiz_id');
     }
+
+    public function test_attempts()
+    {
+        return $this->hasMany(TestAttempt::class,'test_id');
+    }
+
+    public function test_submissions()
+    {
+        return $this->hasMany(TestSubmission::class,'test_id');
+    }
+
+
 }

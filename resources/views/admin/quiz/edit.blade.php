@@ -68,6 +68,23 @@
                                             @enderror
                                         </div>
 
+
+
+                                        <div class="col-md-12 form-group mb-3">
+                                            <label for="username">Allowed Time</label>
+                                            <input id="allowed_time" type="number" placeholder="Enter percentage"
+                                                class="form-control @error('allowed_time') is-invalid @enderror"
+                                                name="allowed_time" value="{{$quiz->allowed_time}}" required autocomplete="percentage"
+                                                autofocus>
+        
+                                            @error('allowed_time')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                            @enderror
+                                        </div>
+
+
                                     <div class="col-md-12">
                                         <button type="submit" class="btn btn-primary" >Update</button>
                                     </div>

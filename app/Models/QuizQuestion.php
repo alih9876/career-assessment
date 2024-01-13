@@ -27,4 +27,16 @@ class QuizQuestion extends Model
         return $this->belongsTo(Quiz::class,'quiz_id');
     }
 
+
+    public function test_attempts()
+    {
+        return $this->hasMany(TestAttempt::class,'question_id');
+    }
+
+
+    public function test_submissions()
+    {
+        return $this->hasMany(TestSubmission::class,'question_id');
+    }
+
 }

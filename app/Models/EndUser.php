@@ -37,6 +37,17 @@ class EndUser extends Authenticatable
         return $this->hasMany(Payment::class,'user_id');
     }
 
+    public function test_attempts()
+    {
+        return $this->hasMany(TestAttempt::class,'user_id');
+    }
+
+    public function test_submissions()
+    {
+        return $this->hasMany(TestSubmission::class,'user_id');
+    }
+
+
 
     public function quiz_credits()
     {

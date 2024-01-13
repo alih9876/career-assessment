@@ -407,6 +407,12 @@ public function ajaxListSettings($id = null){
             <div>
             ';
         })
+        ->addColumn('allowed_time', function(Quiz $quiz){
+            return '<div style="color:black">
+            '.$quiz->allowed_time.' min
+            <div>
+            ';
+        })
         // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
     
         ->addColumn('action', function(Quiz $quiz){  
@@ -417,7 +423,7 @@ public function ajaxListSettings($id = null){
         <div>';  
         })
     
-        ->rawColumns(['action','title','type','accepted_percentage'])
+        ->rawColumns(['action','title','type','accepted_percentage','allowed_time'])
     
         
         ->make(true);
@@ -1010,11 +1016,14 @@ public function updateQuiz(Request $request, $id)
         'type.required' => __('The type field is required',[],$lang),
         'percentage.required' => __('The percentage field is required',[],$lang),
         'percentage.numeric' => __('The percentage field must be numeric',[],$lang),
+        'allowed_time.required' => __('The Allowed Time field is required',[],$lang),
+        'allowed_time.numeric' => __('The Allowed Time field must be numeric',[],$lang),
     ];
 
     $validator = Validator::make($request->all(), [
         'type' => 'required|string|max:255',
         'percentage' => 'required|numeric',
+        'allowed_time' => 'required|numeric',
     ]);
     if($validator->fails()){
         return redirect('/admin/edit/quiz/'.$id)->with('message', $validator->errors());
@@ -1025,8 +1034,10 @@ public function updateQuiz(Request $request, $id)
     $date = \Carbon\Carbon::now()->toDateTimeString();
     $type = $request->type;
     $percentage = $request->percentage;
+    $time = $request->allowed_time;
     $quiz->type = $type;
     $quiz->accepted_percentage = $percentage;
+    $quiz->allowed_time = $time;
     $quiz->update();
   
     return redirect('/admin/show/quizes');

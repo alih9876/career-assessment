@@ -35,6 +35,7 @@
                                                         <th>Title</th>
                                                         <th>Type</th>
                                                         <th>Accepted Percentage</th>
+                                                        <th>Allowed Time</th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
@@ -175,6 +176,7 @@
                 { data: 'title', name: 'title' },
                 { data: 'type', name: 'type' },
                 { data: 'accepted_percentage', name: 'accepted_percentage' },
+                { data: 'allowed_time', name: 'allowed_time' },
                 { data: 'action', name: 'action' },
                 ],
     
