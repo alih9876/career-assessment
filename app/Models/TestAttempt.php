@@ -15,11 +15,13 @@ class TestAttempt extends Model
         'credit_id',
         'question_id',
         'start_time',
+        'current_time',
+        'end_time',
         'is_complete',
         'created_at',
         'updated_at'
     ];
-
+    
     public function test()
     {
         return $this->belongsTo(Quiz::class,'test_id');

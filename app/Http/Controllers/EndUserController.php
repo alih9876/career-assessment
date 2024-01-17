@@ -4,6 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\EndUser;
+use App\Models\Quiz;
+use App\Models\TestAttempt;
+use App\Models\TestSubmission;
+use App\Models\QuizCredit;
+use App\Models\QuizQuestion;
+use App\Models\QuestionOption;
 use App\Models\SiteConfig;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -173,4 +179,293 @@ Password:  ".$random_password."";
         }
     }
 
+
+    public function getTestLists(Request $request )
+    {
+try {
+        $lang = get_lang($request);
+        $allTests = Quiz::all();
+        $result_array = array();
+        $user_id = Auth::id();
+        if(!$allTests->isEmpty()){
+            foreach ($allTests as $key => $test) {
+                $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->latest()->first();
+                if($check_credit){
+                    if($check_credit->used){
+                        $is_used = "Yes";
+                    }
+                    else{
+                        $is_used = "No";
+                    }
+
+                    if($check_credit->free){
+                        $is_free = "Yes";
+                    }
+                    else{
+                        $is_free = "No";
+                    }
+                    $result_array[] =[
+                        'quiz_id' => $test->id,
+                        'quiz_title' => $test->title,
+                        'quiz_type' => $test->type,
+                        'accepted_percentage' => $test->accepted_percentage,
+                        'allowed_time(min)' => $test->allowed_time,
+                        'used' => $is_used,
+                        'free' => $is_free,
+                    ];
+                }
+             
+            }
+            return response(['status' => 1,'data'=>$result_array]);  
+        }
+        else{
+            return response(['status' => 1,'message'=>__('No Data Found',[],$lang),'data'=>$result_array]); 
+        }
+     
+} catch (\Throwable $th) {
+   
+    return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
 }
+     
+    }
+
+
+    public function startTest(Request $request)
+    {
+        try {
+            $lang = get_lang($request);
+            $messages = [
+                'test_id.required' => __('The Test_id field is required',[],$lang),
+                'test_id.numeric' => __('The Test_id field must be numeric',[],$lang),
+            ];
+            $validator = Validator::make($request->all(), [
+                'test_id' => 'required|numeric',
+            ],$messages);
+
+            if($validator->fails()){
+                return response(['status'=>0,'error' => $validator->errors()],500);
+            }
+        
+            $user_id = Auth::id();
+            $test_id = $request->test_id;
+        
+            $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
+            if($check_quiz == null){
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+            }
+          
+            $check_quiz_question = QuizQuestion::where('quiz_id',$test_id)->first();
+            if($check_quiz_question == null){
+                return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+            }
+
+            $check_attempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)->where('credit_id',$check_quiz->id)->first();
+            if($check_attempt){
+                return response(['status' => 0,'message'=>__('Test Already Started',[],$lang)]);  
+            }
+
+            $check_quiz_time = Quiz::where('id',$test_id)->first();
+            $allowed_time = $check_quiz_time->allowed_time;
+            if($allowed_time){
+            }
+            else{
+                $allowed_time = 30;
+            }
+            $start_time = time();
+            $test_duration = $allowed_time * 60;
+            $end_time = $start_time + $test_duration;
+            $question_id=$check_quiz_question->id;
+            // dd($test_duration);
+            $test = new TestAttempt;
+            $test->test_id = $test_id;
+            $test->user_id =  $user_id;
+            $test->credit_id =  $check_quiz->id;
+            $test->question_id =  $question_id;
+            $test->start_time =  $start_time;
+            $test->current_time =  $start_time;
+            $test->end_time =  $end_time;
+            $test->is_complete =  0;
+            $test->save();
+       
+            $result = $this->getTestQuestionLists($request);
+            // dd($result->original['data']);
+            return response(['status' => 1,'data'=> $result->original['data']]);  
+        
+        } catch (\Throwable $th) {
+   
+            dd($th);
+            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+        }
+    }
+
+
+    public function getTestQuestionLists(Request $request)
+    {
+        try {
+            $lang = get_lang($request);
+            $messages = [
+                'test_id.required' => __('The Test_id field is required',[],$lang),
+                'test_id.numeric' => __('The Test_id field must be numeric',[],$lang),
+            ];
+            $validator = Validator::make($request->all(), [
+                'test_id' => 'required|numeric',
+            ],$messages);
+            $data_array = array();
+            if($validator->fails()){
+                return response(['status'=>0,'error' => $validator->errors()],500);
+            }
+            $user_id = Auth::id();
+            $test_id = $request->test_id;
+            $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
+            if($check_quiz == null){
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+            }
+            $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
+            if( $check_quiz_questions->isEmpty()){
+                return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+            }
+            foreach ($check_quiz_questions as $key => $question) {
+                $check_question_options = QuestionOption::where('question_id',$question->id)->get();
+                $options_array = array();
+                if(!$check_question_options->isEmpty()){
+                    foreach ($check_question_options as $key => $option) {
+                        $options_array[] = [
+                            'label'=>$option->label,
+                            'type'=>$option->type,
+                            'value'=>$option->value,
+                        ];
+                    }
+                }
+                else{
+                    $options_array = array();
+                }
+                // dd($check_question_options);
+                $data_array[] = [
+                    'question_id'=>$question->id,
+                    'question_title'=>$question->question,
+                    'options'=>$options_array,
+                ];
+            }
+            return response(['status' => 1,'data'=>$data_array]);  
+        } catch (\Throwable $th) {
+            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+        }
+    }
+
+
+
+
+    public function submitQuestion(Request $request)
+    {
+        try {
+            $lang = get_lang($request);
+            $messages = [
+                'test_id.required' => __('The Test_id field is required',[],$lang),
+                'test_id.numeric' => __('The Test_id field must be numeric',[],$lang),
+                'question_id.required' => __('The Question_id field is required',[],$lang),
+                'question_id.numeric' => __('The Question_id field must be numeric',[],$lang),
+                'option_id.required' => __('The Option_id field is required',[],$lang),
+                'option_id.numeric' => __('The Option_id field must be numeric',[],$lang),
+            ];
+            $validator = Validator::make($request->all(), [
+                'test_id' => 'required|numeric',
+                'question_id' => 'required|numeric',
+                'option_id' => 'required|numeric',
+            ],$messages);
+
+            if($validator->fails()){
+                return response(['status'=>0,'error' => $validator->errors()],500);
+            }
+        
+            $user_id = Auth::id();
+            $test_id = $request->test_id;
+            $question_id = $request->question_id;
+            $option_id = $request->option_id;
+        
+            $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
+            if($check_quiz == null){
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+            }
+            $credit_id =$check_quiz->id;
+
+            $check_quiz_question = QuizQuestion::where('quiz_id',$test_id)->first();
+            if($check_quiz_question == null){
+                return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+            }
+
+            $check_quiz_exists = Quiz::where('id',$test_id)->first();
+            if($check_quiz_exists == null){
+                return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);  
+            }
+
+            $check_question_exists = QuizQuestion::where('id',$question_id)->first();
+            if($check_question_exists == null){
+                return response(['status' => 0,'message'=>__('Given Question_id does not exists in records',[],$lang)]);  
+            }
+
+            $check_option_exists = QuestionOption::where('id',$option_id)->first();
+            if($check_option_exists == null){
+                return response(['status' => 0,'message'=>__('Given Option_id does not exists in records',[],$lang)]);  
+            }
+
+            $check_question_test = QuizQuestion::where('id',$question_id)->where('quiz_id',$test_id)->first();
+            if($check_question_test == null){
+                return response(['status' => 0,'message'=>__('Invalid Question_id For Current Test',[],$lang)]);  
+            }
+
+            $check_question_option = QuestionOption::where('id',$option_id)->where('question_id',$question_id)->first();
+            if($check_question_option == null){
+                return response(['status' => 0,'message'=>__('Invalid Option_id For Current Question',[],$lang)]);  
+            }
+
+            $check_submit = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)->where('credit_id',$credit_id)
+            ->where('question_id',$question_id)->first();
+            if($check_submit){
+                return response(['status' => 0,'message'=>__('Question Already Submitted',[],$lang)]);  
+            }
+
+            // dd("Done2");
+            // dd($test_duration);
+            $test = new TestSubmission;
+            $test->test_id = $test_id;
+            $test->user_id =  $user_id;
+            $test->credit_id =  $credit_id;
+            $test->question_id =  $question_id;
+            $test->option_id =  $option_id;
+            $check_right_answer = QuestionOption::where('id',$option_id)->first();
+            $is_ques_correct = $check_right_answer->is_correct;
+            if($is_ques_correct){
+                $test->is_correct =  1; 
+            }
+            else{
+                $test->is_correct =  0;    
+            }
+            $test->save();
+
+
+            $get_attempt = TestAttempt::where('test_id',$test_id)->where('user_id',$user_id)->where('credit_id',$credit_id)->first();
+            if($get_attempt){
+                $current_time = time();
+                if($current_time >= $get_attempt->end_time){
+                    $get_attempt->is_complete = 1;
+                }
+                $get_attempt->question_id = $question_id;
+                $get_attempt->current_time = $current_time;
+                $get_attempt->update();
+            }
+            else{
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current Test Attempt',[],$lang)]);     
+            }
+         
+            return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang)]);  
+        
+        } catch (\Throwable $th) {
+   
+            dd($th);
+            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+        }
+    }
+
+
+}
+

@@ -13,11 +13,6 @@ class QuizQuestion extends Model
         'quiz_id',
         'type',
         'question',
-        'option_a',
-        'option_b',
-        'option_c',
-        'option_d',
-        'correct_option',
         'created_at',
         'updated_at'
     ];
