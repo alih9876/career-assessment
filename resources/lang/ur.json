@@ -31,5 +31,12 @@
     "Invalid Option_id For Current Question": "موجودہ سوال کے لیے غلط Option_id",
     "Question Already Submitted": "سوال پہلے ہی جمع کر دیا گیا ہے",
     "Invalid Test_id For Current Test Attempt": "موجودہ ٹیسٹ کی کوشش کے لیے غلط Test_id",
-    "Question Submitted Successfully": "سوال کامیابی کے ساتھ جمع کرایا گیا"
+    "Test Already Completed By User": "صارف کے ذریعہ ٹیسٹ پہلے ہی مکمل ہو چکا ہے",
+    "Test Time Already Expired": "ٹیسٹ کا وقت پہلے ہی ختم ہو چکا ہے",
+    "Timer Elapsed Time Stored Succesfully": "ٹائمر کا گزرا ہوا وقت کامیابی سے محفوظ ہو گیا",
+    "The Elapsed time field is required": "گزرے ہوئے وقت کا فیلڈ درکار ہے",
+    "The Elapsed time field must be in (H:i:s) format": "فارمیٹ میں ہونا چاہیے گزرے ہوئے وقت فیلڈ کا (H:i:s)",
+    "Test Marked As Completed By User Succesfully": "صارف کی طرف سے کامیابی کے ساتھ مکمل ہونے کے بطور نشان زد ٹیسٹ",
+    "Test Marked As UnFinished By User Succesfully": "صارف کے ذریعہ نامکمل کے طور پر نشان زد کیا گیا ٹیسٹ کامیابی کے ساتھ"
+    
 }

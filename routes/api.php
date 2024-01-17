@@ -31,8 +31,13 @@ Route::group([
     'middleware' => 'auth:sanctum'
   ], function () {
     Route::get('get_test_list', [EndUserController::class, 'getTestLists'])->name('getTestLists');
+    Route::get('get_resume_test_list', [EndUserController::class, 'getResumeTestLists'])->name('getResumeTestLists');
     Route::post('start_test', [EndUserController::class, 'startTest'])->name('startTest');
+    Route::post('store_timer_current_time', [EndUserController::class, 'storeTimerTime'])->name('storeTimerTime');
+    Route::post('mark_test_as_complete', [EndUserController::class, 'markAsComplete'])->name('markAsComplete');
+    Route::post('mark_test_as_unfinished', [EndUserController::class, 'markAsUnFinished'])->name('markAsUnFinished');
     Route::post('submit_question', [EndUserController::class, 'submitQuestion'])->name('submitQuestion');
+    Route::post('resume_test', [EndUserController::class, 'resumeTest'])->name('resumeTest');
     Route::post('get_test_questions_list', [EndUserController::class, 'getTestQuestionLists'])->name('getTestQuestionLists');
   });
 

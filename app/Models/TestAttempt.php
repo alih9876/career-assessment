@@ -18,6 +18,7 @@ class TestAttempt extends Model
         'current_time',
         'end_time',
         'is_complete',
+        'is_unfinished',
         'created_at',
         'updated_at'
     ];
