@@ -19,6 +19,8 @@ class TestAttempt extends Model
         'end_time',
         'is_complete',
         'is_unfinished',
+        'total_questions',
+        'questions_submitted',
         'created_at',
         'updated_at'
     ];

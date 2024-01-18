@@ -37,6 +37,15 @@
     "The Elapsed time field is required": "گزرے ہوئے وقت کا فیلڈ درکار ہے",
     "The Elapsed time field must be in (H:i:s) format": "فارمیٹ میں ہونا چاہیے گزرے ہوئے وقت فیلڈ کا (H:i:s)",
     "Test Marked As Completed By User Succesfully": "صارف کی طرف سے کامیابی کے ساتھ مکمل ہونے کے بطور نشان زد ٹیسٹ",
-    "Test Marked As UnFinished By User Succesfully": "صارف کے ذریعہ نامکمل کے طور پر نشان زد کیا گیا ٹیسٹ کامیابی کے ساتھ"
+    "Test Marked As UnFinished By User Succesfully": "صارف کے ذریعہ نامکمل کے طور پر نشان زد کیا گیا ٹیسٹ کامیابی کے ساتھ",
+    "The Credit_id field is required": "فیلڈ درکار ہے Credit_id",
+    "The Credit_id field must be numeric": "فیلڈ عددی ہونی چاہیے Credit_id",
+    "Given Credit_id does not exists in records": "دی گئی ریکارڈ میں موجود نہیں ہے Credit_id",
+    "Given Test Credit Is Already Used": "دیا ہوا ٹیسٹ کریڈٹ پہلے ہی استعمال ہو چکا ہے",
+    "Invalid Credit For Current Test": "موجودہ ٹیسٹ کے لیے غلط کریڈٹ",
+    "The Attempt_id field is required": "فیلڈ درکار ہے Attempt_id",
+    "The Attempt_id field must be numeric": "فیلڈ عددی ہونی چاہیے Attempt_id",
+    "Given Attempt_id does not exists in records": "دی گئی ریکارڈ میں موجود نہیں ہے Attempt_id",
+    "Invalid Attempt For Current User": "موجودہ صارف کے لیے غلط کوشش"
     
 }
