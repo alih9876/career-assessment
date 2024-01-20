@@ -608,6 +608,8 @@ try {
                     } 
                     }
                  
+
+                    ////////
                     if(!empty( $credit_array_data)){
                     $result_array[] =[
                         'test_id' => $test->id,
