@@ -486,6 +486,9 @@ Password:  ".$random_password."";
             $test_id = $check_user_attempt->test_id;
             $is_complete = $check_user_attempt->is_complete;
             $is_unfinished = $check_user_attempt->is_unfinished;
+            $start_time =  $check_user_attempt->start_time;
+            $elapsed_time =  $check_user_attempt->current_time;
+            $end_time =  $check_user_attempt->end_time;
             if($is_complete){
                 return response(['status' => 0,'message'=>__('Test Already Completed By User',[],$lang)]);    
             }
@@ -495,7 +498,8 @@ Password:  ".$random_password."";
 
             $result = $this->getTestQuestionLists($request);
             // dd($result->original['data']);
-            return response(['status' => 1,'attempt_id'=>$attempt_id,'data'=> $result->original['data']]);   
+            return response(['status' => 1,'attempt_id'=>$attempt_id,'start_time(Unix-TimeStamp)'=>$start_time,
+            'elapsed_time(h:i:s)'=>$elapsed_time,'end_time(Unix-TimeStamp)'=>$end_time,'data'=> $result->original['data']]);   
         } catch (\Throwable $th) {
    
             dd($th);
