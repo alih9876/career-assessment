@@ -489,23 +489,84 @@ Password:  ".$random_password."";
             $start_time =  $check_user_attempt->start_time;
             $elapsed_time =  $check_user_attempt->current_time;
             $end_time =  $check_user_attempt->end_time;
+            $elapsed_question_id =  $check_user_attempt->question_id;
             if($is_complete){
                 return response(['status' => 0,'message'=>__('Test Already Completed By User',[],$lang)]);    
             }
             // if($is_unfinished){
             //     return response(['status' => 0,'message'=>__('Test Time Already Expired',[],$lang)]);    
             // }
-
-            $result = $this->getTestQuestionLists($request);
-            // dd($result->original['data']);
+     
+            // $result = $this->getTestQuestionLists($request);
+            $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id);
+          
             return response(['status' => 1,'attempt_id'=>$attempt_id,'start_time(Unix-TimeStamp)'=>$start_time,
-            'elapsed_time(h:i:s)'=>$elapsed_time,'end_time(Unix-TimeStamp)'=>$end_time,'data'=> $result->original['data']]);   
+            'elapsed_time(h:i:s)'=>$elapsed_time,'elapsed_question_id'=>$elapsed_question_id,'end_time(Unix-TimeStamp)'=>$end_time,'data'=> $result->original['data']]);   
         } catch (\Throwable $th) {
    
             dd($th);
             return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
         }
     }
+
+
+
+    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id)
+    {
+        try {
+            // dd($elapsed_question_id);
+            $lang = get_lang($request);
+            $messages = [
+                'test_id.required' => __('The Test_id field is required',[],$lang),
+                'test_id.numeric' => __('The Test_id field must be numeric',[],$lang),
+            ];
+            $validator = Validator::make($request->all(), [
+                'test_id' => 'required|numeric',
+            ],$messages);
+            $data_array = array();
+            if($validator->fails()){
+                return response(['status'=>0,'error' => $validator->errors()],500);
+            }
+            $user_id = Auth::id();
+            $test_id = $request->test_id;
+            $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
+            if($check_quiz == null){
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+            }
+            // $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
+            $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
+            ->where('id','>',$elapsed_question_id)->get();
+            if( $check_quiz_questions->isEmpty()){
+                return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+            }
+            foreach ($check_quiz_questions as $key => $question) {
+                $check_question_options = QuestionOption::where('question_id',$question->id)->get();
+                $options_array = array();
+                if(!$check_question_options->isEmpty()){
+                    foreach ($check_question_options as $key => $option) {
+                        $options_array[] = [
+                            'label'=>$option->label,
+                            'type'=>$option->type,
+                            'value'=>$option->value,
+                        ];
+                    }
+                }
+                else{
+                    $options_array = array();
+                }
+            
+                $data_array[] = [
+                    'question_id'=>$question->id,
+                    'question_title'=>$question->question,
+                    'options'=>$options_array,
+                ];
+            }
+            return response(['status' => 1,'data'=>$data_array]);  
+        } catch (\Throwable $th) {
+            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+        }
+    }
+
 
 
 
