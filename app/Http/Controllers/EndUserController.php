@@ -9,6 +9,7 @@ use App\Models\TestAttempt;
 use App\Models\TestSubmission;
 use App\Models\QuizCredit;
 use App\Models\QuizQuestion;
+use App\Imports\TestDataImport;
 use App\Models\QuestionOption;
 use App\Models\SiteConfig;
 use Carbon\Carbon;
@@ -17,10 +18,17 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Twilio\Rest\Client;
+use Maatwebsite\Excel\Excel;
 
 class EndUserController extends Controller
 {
     //
+    private $excel;
+    function __construct(Excel $excel)
+    {
+        $this->excel=$excel;
+    }
+
     public function userSignupApi(Request $request )
     {
         try {
@@ -874,6 +882,38 @@ try {
 
 
 
+    public function importPersonality(Excel $excel,Request $request)
+    {
+
+        if(!$request->hasFile('file')){
+            $response['status'] = false;
+            $response['message'] = 'Please upload excel file';
+            return response()->json($response);
+        }
+
+        $file=$request->file;
+
+        $import= new TestDataImport();
+        $this->excel->import($import,$file);
+
+        $totals=$import->gettotal();
+        $counts=$import->getcount();
+        $skips=$import->geterror();
+        $message=$import->getmessage();
+
+        if($skips > 0){
+            $response['status'] = true;
+            $response['message'] = 'Test Data Imported Successfully. TOTAL ROWS:-'.$totals.'. ROWS ACCEPTED:-'.$counts.'. ROWS REJECTED:-'.$skips;
+            return response()->json($response);
+        }
+            else{
+                $response['status'] = true;
+            $response['message'] = 'Test Data Imported Successfully. TOTAL ROWS:-'.$totals.'. ROWS ACCEPTED:-'.$counts.'. ROWS REJECTED:-'.$skips;
+            return response()->json($response);
+        }
+
+        // dd($file);
+    }
 
 }
 

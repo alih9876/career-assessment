@@ -15,6 +15,7 @@ class QuestionOption extends Model
         'label',
         'type',
         'value',
+        'value_ur',
         'is_correct',
         'created_at',
         'updated_at'

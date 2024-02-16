@@ -26,6 +26,7 @@ Route::post('signup', [EndUserController::class, 'userSignupApi'])->name('signup
 
 Route::post('login', [EndUserController::class, 'userLoginApi'])->name('login');
 
+Route::post('import_personality_test_data', [EndUserController::class, 'importPersonality'])->name('importPersonality');
 
 Route::group([
     'middleware' => 'auth:sanctum'

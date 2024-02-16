@@ -11,6 +11,11 @@ class Quiz extends Model
     protected $table = 'quiz';
     protected $fillable = [
         'title',
+        'title_ur',
+        'description',
+        'description_ur',
+        'instruction',
+        'instruction_ur',
         'type',
         'accepted_percentage',
         'allowed_time',
