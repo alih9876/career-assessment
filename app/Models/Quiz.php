@@ -17,6 +17,7 @@ class Quiz extends Model
         'instruction',
         'instruction_ur',
         'type',
+        'test_type',
         'accepted_percentage',
         'allowed_time',
         'created_at',

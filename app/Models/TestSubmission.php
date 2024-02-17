@@ -16,6 +16,7 @@ class TestSubmission extends Model
         'test_id',
         'credit_id',
         'option_id',
+        'user_answer',
         'is_correct',
         'created_at',
         'updated_at'

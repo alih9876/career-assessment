@@ -317,20 +317,60 @@ Password:  ".$random_password."";
                 $options_array = array();
                 if(!$check_question_options->isEmpty()){
                     foreach ($check_question_options as $key => $option) {
+
+                        if($option->type == 'Text'){
+                            $option_type = 'Text';
+                            if($lang == 'en'){
+                                $option_value = $option->value;
+                            }
+                            else{
+                                $option_value = $option->value_ur;
+                            }
+                        }
+                        else{
+                            $option_type = 'Image Path';
+                            if($lang == 'en'){
+                                $option_value = asset($option->value);
+                            }
+                            else{
+                                $option_value = asset($option->value_ur);
+                            }
+                        }
+
                         $options_array[] = [
                             'label'=>$option->label,
                             'type'=>$option->type,
-                            'value'=>$option->value,
+                            'value'=>$option_value,
                         ];
                     }
                 }
                 else{
                     $options_array = array();
                 }
-                // dd($check_question_options);
+                if($question->type == 'Text'){
+                    $question_type = 'Text';
+                    if($lang == 'en'){
+                        $question_title = $question->question;
+                    }
+                    else{
+                        $question_title = $question->question_ur;
+                    }
+                }
+                else{
+                    $question_type = 'Image Path';
+                    if($lang == 'en'){
+                        $question_title = asset($question->question);
+                    }
+                    else{
+                        $question_title = asset($question->question_ur);
+                    }
+                }
+
+               
                 $data_array[] = [
                     'question_id'=>$question->id,
-                    'question_title'=>$question->question,
+                    'question_type'=>$question_type,
+                    'question_title'=>$question_title,
                     'options'=>$options_array,
                 ];
             }
@@ -354,14 +394,14 @@ Password:  ".$random_password."";
                 'attempt_id.numeric' => __('The Attempt_id field must be numeric',[],$lang),
                 'question_id.required' => __('The Question_id field is required',[],$lang),
                 'question_id.numeric' => __('The Question_id field must be numeric',[],$lang),
-                'option_id.required' => __('The Option_id field is required',[],$lang),
-                'option_id.numeric' => __('The Option_id field must be numeric',[],$lang),
+                // 'option_id.required' => __('The Option_id field is required',[],$lang),
+                // 'option_id.numeric' => __('The Option_id field must be numeric',[],$lang),
             ];
             $validator = Validator::make($request->all(), [
                 // 'test_id' => 'required|numeric',
                 'attempt_id' => 'required|numeric',
                 'question_id' => 'required|numeric',
-                'option_id' => 'required|numeric',
+                // 'option_id' => 'required|numeric',
             ],$messages);
 
             if($validator->fails()){
@@ -395,20 +435,12 @@ Password:  ".$random_password."";
                 return response(['status' => 0,'message'=>__('Given Question_id does not exists in records',[],$lang)]);  
             }
 
-            $check_option_exists = QuestionOption::where('id',$option_id)->first();
-            if($check_option_exists == null){
-                return response(['status' => 0,'message'=>__('Given Option_id does not exists in records',[],$lang)]);  
-            }
-
             $check_question_test = QuizQuestion::where('id',$question_id)->where('quiz_id',$test_id)->first();
             if($check_question_test == null){
                 return response(['status' => 0,'message'=>__('Invalid Question_id For Current Test',[],$lang)]);  
             }
 
-            $check_question_option = QuestionOption::where('id',$option_id)->where('question_id',$question_id)->first();
-            if($check_question_option == null){
-                return response(['status' => 0,'message'=>__('Invalid Option_id For Current Question',[],$lang)]);  
-            }
+         
 
             $check_submit = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)->where('credit_id',$credit_id)
             ->where('question_id',$question_id)->first();
@@ -416,7 +448,72 @@ Password:  ".$random_password."";
                 return response(['status' => 0,'message'=>__('Question Already Submitted',[],$lang)]);  
             }
 
+            $get_test_info = Quiz::where('id',$test_id)->first();
+            if($get_test_info->test_type == 'MCQs Type'){
+                $net_user_answer = null;
+                $messages = [
+                    'option_id.required' => __('The Option_id field is required',[],$lang),
+                    'option_id.numeric' => __('The Option_id field must be numeric',[],$lang),
+                ];
+                $validator = Validator::make($request->all(), [
+                    'option_id' => 'required|numeric',
+                ],$messages);
+    
+                if($validator->fails()){
+                    return response(['status'=>0,'error' => $validator->errors()],500);
+                }
+                $check_option_exists = QuestionOption::where('id',$option_id)->first();
+                if($check_option_exists == null){
+                    return response(['status' => 0,'message'=>__('Given Option_id does not exists in records',[],$lang)]);  
+                }
+                $check_question_option = QuestionOption::where('id',$option_id)->where('question_id',$question_id)->first();
+                if($check_question_option == null){
+                    return response(['status' => 0,'message'=>__('Invalid Option_id For Current Question',[],$lang)]);  
+                }
+    
+            }
+            else if($get_test_info->test_type == 'User_Based'){
+                $option_id = null;
+                $messages = [
+                    'user_answer.required' => __('The User Answer field is required',[],$lang),
+                ];
+                $validator = Validator::make($request->all(), [
+                    'user_answer' => 'required',
+                ],$messages);
+    
+                if($validator->fails()){
+                    return response(['status'=>0,'error' => $validator->errors()],500);
+                }
+                $net_user_answer = $request->user_answer;
+            }
+            else if($get_test_info->test_type == 'Multiple_CheckBox_Type' || $get_test_info->test_type == 'Multiple_Radio_Type'){
+                $option_id = null;
+                $messages = [
+                    'multiple_answers.required' => __('The Multiple Answers field is required',[],$lang),
+                ];
+                $validator = Validator::make($request->all(), [
+                    'multiple_answers' => 'required',
+                ],$messages);
+    
+                if($validator->fails()){
+                    return response(['status'=>0,'error' => $validator->errors()],500);
+                }
+                $multiple_answers = $request->multiple_answers;
+               
+                $filteredArray = array_filter($multiple_answers, function ($value) {
+                    return $value !== null;
+                });
+                if (count($filteredArray) === 0) {
+                    return response(['status' => 0,'message'=>__('Please Select Required Options',[],$lang)]);  
+                }
+                // dd($multiple_answers);
+                $net_user_answer = json_encode($multiple_answers); 
+            }
         
+
+          
+
+          
             // dd($test_duration);
             $test = new TestSubmission;
             $test->test_id = $test_id;
@@ -424,8 +521,14 @@ Password:  ".$random_password."";
             $test->credit_id =  $credit_id;
             $test->question_id =  $question_id;
             $test->option_id =  $option_id;
+            $test->user_answer =  $net_user_answer;
             $check_right_answer = QuestionOption::where('id',$option_id)->first();
+        if($check_right_answer!= null){
             $is_ques_correct = $check_right_answer->is_correct;
+        }
+        else{
+            $is_ques_correct = null;
+        }
             if($is_ques_correct){
                 $test->is_correct =  1; 
             }
@@ -552,10 +655,29 @@ Password:  ".$random_password."";
                 $options_array = array();
                 if(!$check_question_options->isEmpty()){
                     foreach ($check_question_options as $key => $option) {
+                        if($option->type == 'Text'){
+                            $option_type = 'Text';
+                            if($lang == 'en'){
+                                $option_value = $option->value;
+                            }
+                            else{
+                                $option_value = $option->value_ur;
+                            }
+                        }
+                        else{
+                            $option_type = 'Image Path';
+                            if($lang == 'en'){
+                                $option_value = asset($option->value);
+                            }
+                            else{
+                                $option_value = asset($option->value_ur);
+                            }
+                        }
+
                         $options_array[] = [
                             'label'=>$option->label,
                             'type'=>$option->type,
-                            'value'=>$option->value,
+                            'value'=>$option_value,
                         ];
                     }
                 }
@@ -563,9 +685,29 @@ Password:  ".$random_password."";
                     $options_array = array();
                 }
             
+                if($question->type == 'Text'){
+                    $question_type = 'Text';
+                    if($lang == 'en'){
+                        $question_title = $question->question;
+                    }
+                    else{
+                        $question_title = $question->question_ur;
+                    }
+                }
+                else{
+                    $question_type = 'Image Path';
+                    if($lang == 'en'){
+                        $question_title = asset($question->question);
+                    }
+                    else{
+                        $question_title = asset($question->question_ur);
+                    }
+                }
+
                 $data_array[] = [
                     'question_id'=>$question->id,
-                    'question_title'=>$question->question,
+                    'question_type'=>$question_type,
+                    'question_title'=>$question_title,
                     'options'=>$options_array,
                 ];
             }
@@ -613,10 +755,23 @@ try {
                         ];
                     }
                    
+                    if($lang == 'en'){
+                        $test_title = $test->title;
+                        $test_desc = $test->description;
+                        $test_inst = $test->instruction;
+                    }
+                    else{
+                        $test_title = $test->title_ur;
+                        $test_desc = $test->description_ur;
+                        $test_inst = $test->instruction_ur;
+                    }
                     $result_array[] =[
                         'test_id' => $test->id,
-                        'test_title' => $test->title,
+                        'test_title' => $test_title,
+                        'test_description' => $test_desc,
+                        'test_instruction' => $test_inst,
                         'test_type' => $test->type,
+                        'test_layout_type' => $test->test_type,
                         'accepted_percentage' => $test->accepted_percentage,
                         'allowed_time(min)' => $test->allowed_time,
                         'test_credits' => $credit_array_data,
@@ -681,13 +836,26 @@ try {
                     } 
                     }
                  
+                    if($lang == 'en'){
+                        $test_title = $test->title;
+                        $test_desc = $test->description;
+                        $test_inst = $test->instruction;
+                    }
+                    else{
+                        $test_title = $test->title_ur;
+                        $test_desc = $test->description_ur;
+                        $test_inst = $test->instruction_ur;
+                    }
 
                     ////////
                     if(!empty( $credit_array_data)){
                     $result_array[] =[
                         'test_id' => $test->id,
-                        'test_title' => $test->title,
+                        'test_title' => $test_title,
+                        'test_description' => $test_desc,
+                        'test_instruction' => $test_inst,
                         'test_type' => $test->type,
+                        'test_layout_type' => $test->test_type,
                         'accepted_percentage' => $test->accepted_percentage,
                         'allowed_time(min)' => $test->allowed_time,
                         'test_credits' => $credit_array_data,
