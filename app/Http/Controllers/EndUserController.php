@@ -304,6 +304,10 @@ Password:  ".$random_password."";
             }
             $user_id = Auth::id();
             $test_id = $request->test_id;
+            $check_quiz_exists = Quiz::where('id',$test_id)->first();
+            if($check_quiz_exists == null){
+                return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
+            }
             $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
             if($check_quiz == null){
                 return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
@@ -312,10 +316,12 @@ Password:  ".$random_password."";
             if( $check_quiz_questions->isEmpty()){
                 return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
             }
+            $testType=$check_quiz_exists->test_type;
             foreach ($check_quiz_questions as $key => $question) {
                 $check_question_options = QuestionOption::where('question_id',$question->id)->get();
                 $options_array = array();
                 if(!$check_question_options->isEmpty()){
+                    $optionsMainArray = array();
                     foreach ($check_question_options as $key => $option) {
 
                         if($option->type == 'Text'){
@@ -330,10 +336,30 @@ Password:  ".$random_password."";
                         else{
                             $option_type = 'Image Path';
                             if($lang == 'en'){
-                                $option_value = asset($option->value);
+                                if($testType == 'Multiple_Radio_Type' || $testType == 'multiple_radio_type' || $testType == 'Multiple_radio_type'){
+                                    $optionArray = json_decode($option->value,true);
+                                    foreach ($optionArray as $key => $arr) {
+                                        $temp = asset($arr);
+                                        $optionsMainArray[] =$temp;
+                                    }
+                                    $option_value = $optionsMainArray;
+                                }
+                                else{
+                                    $option_value = asset($option->value);
+                                }   
                             }
                             else{
-                                $option_value = asset($option->value_ur);
+                                if($testType == 'Multiple_Radio_Type' || $testType == 'multiple_radio_type' || $testType == 'Multiple_radio_type'){
+                                    $optionArray = json_decode($option->value_ur,true);
+                                    foreach ($optionArray as $key => $arr) {
+                                        $temp = asset($arr);
+                                        $optionsMainArray[] =$temp;
+                                    }
+                                    $option_value = $optionsMainArray;
+                                }
+                                else{
+                                    $option_value = asset($option->value_ur);
+                                } 
                             }
                         }
 
@@ -342,11 +368,13 @@ Password:  ".$random_password."";
                             'type'=>$option->type,
                             'value'=>$option_value,
                         ];
+                        $optionsMainArray = [];
                     }
                 }
                 else{
                     $options_array = array();
                 }
+    
                 if($question->type == 'Text'){
                     $question_type = 'Text';
                     if($lang == 'en'){
@@ -373,9 +401,11 @@ Password:  ".$random_password."";
                     'question_title'=>$question_title,
                     'options'=>$options_array,
                 ];
+                // dd( $data_array);
             }
             return response(['status' => 1,'data'=>$data_array]);  
         } catch (\Throwable $th) {
+            dd($th);
             return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
         }
     }
@@ -449,7 +479,7 @@ Password:  ".$random_password."";
             }
 
             $get_test_info = Quiz::where('id',$test_id)->first();
-            if($get_test_info->test_type == 'MCQs Type'){
+            if($get_test_info->test_type == 'MCQs Type' || $get_test_info->test_type == 'mcqs_type' || $get_test_info->test_type == 'MCQS_type'){
                 $net_user_answer = null;
                 $messages = [
                     'option_id.required' => __('The Option_id field is required',[],$lang),
@@ -472,7 +502,7 @@ Password:  ".$random_password."";
                 }
     
             }
-            else if($get_test_info->test_type == 'User_Based'){
+            else if($get_test_info->test_type == 'User_Based' || $get_test_info->test_type == 'User_based' || $get_test_info->test_type == 'user_based'){
                 $option_id = null;
                 $messages = [
                     'user_answer.required' => __('The User Answer field is required',[],$lang),
@@ -486,7 +516,7 @@ Password:  ".$random_password."";
                 }
                 $net_user_answer = $request->user_answer;
             }
-            else if($get_test_info->test_type == 'Multiple_CheckBox_Type' || $get_test_info->test_type == 'Multiple_Radio_Type'){
+            else if($get_test_info->test_type == 'Multiple_CheckBox_Type' || $get_test_info->test_type == 'Multiple_checkBox_type' || $get_test_info->test_type == 'multiple_checkBox_type'){
                 $option_id = null;
                 $messages = [
                     'multiple_answers.required' => __('The Multiple Answers field is required',[],$lang),
@@ -509,6 +539,31 @@ Password:  ".$random_password."";
                 // dd($multiple_answers);
                 $net_user_answer = json_encode($multiple_answers); 
             }
+
+            else if($get_test_info->test_type == 'Multiple_Radio_Type' || $get_test_info->test_type == 'multiple_radio_type' || $get_test_info->test_type == 'Multiple_radio_type'){
+                $option_id = null;
+                $messages = [
+                    'multiple_answers.required' => __('The Multiple Answers field is required',[],$lang),
+                ];
+                $validator = Validator::make($request->all(), [
+                    'multiple_answers' => 'required',
+                ],$messages);
+    
+                if($validator->fails()){
+                    return response(['status'=>0,'error' => $validator->errors()],500);
+                }
+                $multiple_answers = $request->multiple_answers;
+               
+                $filteredArray = array_filter($multiple_answers, function ($value) {
+                    return $value !== null;
+                });
+                if (count($filteredArray) < 3) {
+                    return response(['status' => 0,'message'=>__('Please Select Required Option For Each Three Sides',[],$lang)]);  
+                }
+                // dd($multiple_answers);
+                $net_user_answer = json_encode($multiple_answers); 
+            }
+
         
 
           
@@ -640,6 +695,11 @@ Password:  ".$random_password."";
             }
             $user_id = Auth::id();
             $test_id = $request->test_id;
+            $check_quiz_exists = Quiz::where('id',$test_id)->first();
+            if($check_quiz_exists == null){
+                return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
+            }
+
             $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
             if($check_quiz == null){
                 return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
@@ -650,6 +710,7 @@ Password:  ".$random_password."";
             if( $check_quiz_questions->isEmpty()){
                 return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
             }
+            $testType = $check_quiz_exists->test_type;
             foreach ($check_quiz_questions as $key => $question) {
                 $check_question_options = QuestionOption::where('question_id',$question->id)->get();
                 $options_array = array();
@@ -667,10 +728,32 @@ Password:  ".$random_password."";
                         else{
                             $option_type = 'Image Path';
                             if($lang == 'en'){
-                                $option_value = asset($option->value);
+                                if($testType == 'Multiple_Radio_Type' || $testType == 'multiple_radio_type' || $testType == 'Multiple_radio_type'){
+                                    $optionArray = json_decode($option->value,true);
+                                    foreach ($optionArray as $key => $arr) {
+                                        $temp = asset($arr);
+                                        $optionsMainArray[] =$temp;
+                                    }
+                                    $option_value = $optionsMainArray;
+                                }
+                                else{
+                                    $option_value = asset($option->value);
+                                }
+                              
                             }
                             else{
-                                $option_value = asset($option->value_ur);
+                                if($testType == 'Multiple_Radio_Type' || $testType == 'multiple_radio_type' || $testType == 'Multiple_radio_type'){
+                                    $optionArray = json_decode($option->value,true);
+                                    foreach ($optionArray as $key => $arr) {
+                                        $temp = asset($arr);
+                                        $optionsMainArray[] =$temp;
+                                    }
+                                    $option_value = $optionsMainArray;
+                                }
+                                else{
+                                    $option_value = asset($option->value_ur);
+                                }
+                               
                             }
                         }
 
@@ -679,6 +762,7 @@ Password:  ".$random_password."";
                             'type'=>$option->type,
                             'value'=>$option_value,
                         ];
+                        $optionsMainArray = [];
                     }
                 }
                 else{
