@@ -652,6 +652,13 @@ Password:  ".$random_password."";
             if($check_user_attempt == null){
                 return response(['status' => 0,'message'=>__('Invalid Attempt For Current User',[],$lang)]);  
             }
+            $checktestStatus = $check_user_attempt->is_complete;
+            if( $checktestStatus){
+                $TestStatus = 'Completed';
+            }
+            else{
+                $TestStatus = 'Not Completed';
+            }
             $test_id = $check_user_attempt->test_id;
             $is_complete = $check_user_attempt->is_complete;
             $is_unfinished = $check_user_attempt->is_unfinished;
@@ -667,16 +674,16 @@ Password:  ".$random_password."";
             // }
      
             // $result = $this->getTestQuestionLists($request);
-            $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id);
+            $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id);
         //   dd($result->original['data']);
             $check_quiz_questions_count = QuizQuestion::where('quiz_id',$test_id)->get();
             $totalTestQuestions =  $check_quiz_questions_count->count();
             $totalTestQuestionsSubmit = $check_user_attempt->questions_submitted;
             // $check_user_attempt =TestAttempt::where('id',$attempt_id)->where('user_id',$user_id)->first();
            
+          
 
-
-            return response(['status' => 1,'attempt_id'=>$attempt_id,'total_questions'=>$totalTestQuestions,'submitted_questions'=>$totalTestQuestionsSubmit,'start_time(Unix-TimeStamp)'=>$start_time,
+            return response(['status' => 1,'attempt_id'=>$attempt_id,'test_status'=>$TestStatus,'total_questions'=>$totalTestQuestions,'submitted_questions'=>$totalTestQuestionsSubmit,'start_time(Unix-TimeStamp)'=>$start_time,
             'elapsed_time(h:i:s)'=>$elapsed_time,'elapsed_question_id'=>$elapsed_question_id,'end_time(Unix-TimeStamp)'=>$end_time,'data'=> $result->original['data']]);   
         } catch (\Throwable $th) {
    
@@ -687,7 +694,7 @@ Password:  ".$random_password."";
 
 
 
-    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id)
+    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id,$attempt_id)
     {
         try {
             // dd($elapsed_question_id);
@@ -715,14 +722,29 @@ Password:  ".$random_password."";
             if($check_quiz == null){
                 return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
             }
-         
+            $getTestType = $check_quiz_exists->test_type; 
+            // return response(['status' => 1,'data'=>$getTestType]);  
             // $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
-            $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
-            ->where('id','>',$elapsed_question_id)->get();
-            if( $check_quiz_questions->isEmpty()){
-                return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+
+            if($getTestType == 'Multiple_CheckBox_Type' || $getTestType == 'Multiple_checkBox_type' || $getTestType == 'multiple_checkBox_type'){
+                $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
+                ->where('id','>=',$elapsed_question_id)->get();
+                if( $check_quiz_questions->isEmpty()){
+                    return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+                }
             }
-            // return response(['status' => 1,'data'=>"114"]);  
+            else{
+                $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
+                ->where('id','>',$elapsed_question_id)->get();
+                if( $check_quiz_questions->isEmpty()){
+                    return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+                }
+            }
+          
+        
+            // $check_user_attempt =TestAttempt::where('attempt_id',$attempt_id)->where('user_id',$user_id)->where('test_id',$test_id)->first();
+         
+
             $testType = $check_quiz_exists->test_type;
             foreach ($check_quiz_questions as $key => $question) {
                 $check_question_options = QuestionOption::where('question_id',$question->id)->get();
@@ -909,12 +931,24 @@ try {
             foreach ($allTests as $key => $test) {
               $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',1)->get();
               if(!$check_credit->isEmpty()){
+                $mainStatus = 'Not Completed';
                     $credit_array_data = array();
                     foreach ($check_credit as $key => $credit) {
                         $check_remaining_test = TestAttempt::where('test_id',$test->id)->where('user_id',$user_id)
                         ->where('credit_id',$credit->id)->first();
+  
+
                     if($check_remaining_test){
                             if(!$check_remaining_test->is_complete){
+                                $TestStatus = $check_remaining_test->is_complete;
+                                if($TestStatus){
+                                    $Status = 'Completed';
+                                    $mainStatus ='Completed';
+                                }
+                                else{
+                                    $Status = 'Not Completed';
+                                    $mainStatus ='Not Completed';
+                                }
                             if($credit->used){
                                 $is_used = "Yes";
                             }
@@ -931,6 +965,7 @@ try {
                             $credit_array_data[] =[
                                 'id' => $credit->id,
                                 'attempt_id' => $check_remaining_test->id,
+                                'test_status' =>  $Status,
                                 'used' => $is_used,
                                 'free' => $is_free,       
                             ];
@@ -949,11 +984,16 @@ try {
                         $test_inst = $test->instruction_ur;
                     }
 
+                 
+               
+                  
+
                     ////////
                     if(!empty( $credit_array_data)){
                     $result_array[] =[
                         'test_id' => $test->id,
                         'test_title' => $test_title,
+                        'test_status' => $mainStatus,
                         'test_description' => $test_desc,
                         'test_instruction' => $test_inst,
                         'test_type' => $test->type,
@@ -973,7 +1013,7 @@ try {
         }
      
 } catch (\Throwable $th) {
-   
+   dd($th);
     return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
 }
      
