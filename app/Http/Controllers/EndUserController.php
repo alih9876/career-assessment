@@ -366,6 +366,7 @@ Password:  ".$random_password."";
                         }
 
                         $options_array[] = [
+                            'id'=>$option->id,
                             'label'=>$option->label,
                             'type'=>$option->type,
                             'value'=>$option_value,
@@ -667,7 +668,7 @@ Password:  ".$random_password."";
      
             // $result = $this->getTestQuestionLists($request);
             $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id);
-          
+        //   dd($result->original['data']);
             $check_quiz_questions_count = QuizQuestion::where('quiz_id',$test_id)->get();
             $totalTestQuestions =  $check_quiz_questions_count->count();
             $totalTestQuestionsSubmit = $check_user_attempt->questions_submitted;
@@ -702,23 +703,26 @@ Password:  ".$random_password."";
             if($validator->fails()){
                 return response(['status'=>0,'error' => $validator->errors()],500);
             }
+       
             $user_id = Auth::id();
             $test_id = $request->test_id;
             $check_quiz_exists = Quiz::where('id',$test_id)->first();
             if($check_quiz_exists == null){
                 return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
             }
-
+         
             $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
             if($check_quiz == null){
                 return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
             }
+         
             // $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
             $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
             ->where('id','>',$elapsed_question_id)->get();
             if( $check_quiz_questions->isEmpty()){
                 return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
             }
+            // return response(['status' => 1,'data'=>"114"]);  
             $testType = $check_quiz_exists->test_type;
             foreach ($check_quiz_questions as $key => $question) {
                 $check_question_options = QuestionOption::where('question_id',$question->id)->get();
@@ -767,6 +771,7 @@ Password:  ".$random_password."";
                         }
 
                         $options_array[] = [
+                            'id'=>$option->id,
                             'label'=>$option->label,
                             'type'=>$option->type,
                             'value'=>$option_value,
