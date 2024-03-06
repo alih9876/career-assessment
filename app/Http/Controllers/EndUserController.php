@@ -259,6 +259,8 @@ Password:  ".$random_password."";
             $end_time = $start_time + $test_duration;
             $question_id=$check_quiz_question->id;
             // dd($test_duration);
+            $check_quiz_questions_count = QuizQuestion::where('quiz_id',$test_id)->get();
+            $totalTestQuestions = $check_quiz_questions_count->count();
             $test = new TestAttempt;
             $test->test_id = $test_id;
             $test->user_id =  $user_id;
@@ -277,7 +279,7 @@ Password:  ".$random_password."";
 
             $result = $this->getTestQuestionLists($request);
             // dd($result->original['data']);
-            return response(['status' => 1,'attempt_id'=>$test->id,'data'=> $result->original['data']]);  
+            return response(['status' => 1,'attempt_id'=>$test->id,'total_questions'=>$totalTestQuestions,'data'=> $result->original['data']]);  
         
         } catch (\Throwable $th) {
    
@@ -666,7 +668,14 @@ Password:  ".$random_password."";
             // $result = $this->getTestQuestionLists($request);
             $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id);
           
-            return response(['status' => 1,'attempt_id'=>$attempt_id,'start_time(Unix-TimeStamp)'=>$start_time,
+            $check_quiz_questions_count = QuizQuestion::where('quiz_id',$test_id)->get();
+            $totalTestQuestions =  $check_quiz_questions_count->count();
+            $totalTestQuestionsSubmit = $check_user_attempt->questions_submitted;
+            // $check_user_attempt =TestAttempt::where('id',$attempt_id)->where('user_id',$user_id)->first();
+           
+
+
+            return response(['status' => 1,'attempt_id'=>$attempt_id,'total_questions'=>$totalTestQuestions,'submitted_questions'=>$totalTestQuestionsSubmit,'start_time(Unix-TimeStamp)'=>$start_time,
             'elapsed_time(h:i:s)'=>$elapsed_time,'elapsed_question_id'=>$elapsed_question_id,'end_time(Unix-TimeStamp)'=>$end_time,'data'=> $result->original['data']]);   
         } catch (\Throwable $th) {
    
@@ -849,9 +858,13 @@ try {
                         $test_desc = $test->description_ur;
                         $test_inst = $test->instruction_ur;
                     }
+                    $check_quiz_questions_count = QuizQuestion::where('quiz_id',$test->id)->get();
+                    $totalTestQuestions = $check_quiz_questions_count->count();
+
                     $result_array[] =[
                         'test_id' => $test->id,
                         'test_title' => $test_title,
+                        'total_questions' => $totalTestQuestions,
                         'test_description' => $test_desc,
                         'test_instruction' => $test_inst,
                         'test_type' => $test->type,
