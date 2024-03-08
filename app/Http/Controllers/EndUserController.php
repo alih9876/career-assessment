@@ -473,13 +473,19 @@ Password:  ".$random_password."";
                 return response(['status' => 0,'message'=>__('Invalid Question_id For Current Test',[],$lang)]);  
             }
 
-         
-
+        
+        
             $check_submit = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)->where('credit_id',$credit_id)
             ->where('question_id',$question_id)->first();
             if($check_submit){
                 return response(['status' => 0,'message'=>__('Question Already Submitted',[],$lang)]);  
             }
+
+            $check_question_position = QuizQuestion::where('id',$question_id)->where('quiz_id',$test_id)->pluck('id')->first();
+            $allQuestionValues = QuizQuestion::where('quiz_id',$test_id)->pluck('id');
+            $positionNumber = $allQuestionValues->search($check_question_position);
+            $positionNumber += 1;
+
 
             $get_test_info = Quiz::where('id',$test_id)->first();
             if($get_test_info->test_type == 'MCQs Type' || $get_test_info->test_type == 'mcqs_type' || $get_test_info->test_type == 'MCQS_type'){
@@ -536,10 +542,24 @@ Password:  ".$random_password."";
                 $filteredArray = array_filter($multiple_answers, function ($value) {
                     return $value !== null;
                 });
-                if (count($filteredArray) === 0) {
-                    return response(['status' => 0,'message'=>__('Please Select Required Options',[],$lang)]);  
+         
+            if($positionNumber == 1){
+                if (count($filteredArray) < 10) {
+                    return response(['status' => 0,'message'=>__('Please Select At Least 10 From Given Options',[],$lang)]);  
                 }
+                $response_data = array();
+                foreach ($multiple_answers as $key => $value) {
+                    $response_data['Option: '.$key+1] = $value;
+                    }
+               
+            }
+            else if($positionNumber == 2){
+                if (count($filteredArray) < 5) {
+                    return response(['status' => 0,'message'=>__('Please Select At Least 5 From Given Selected Options',[],$lang)]);  
+                }
+            }
                 // dd($multiple_answers);
+          
                 $net_user_answer = json_encode($multiple_answers); 
             }
 
@@ -571,8 +591,8 @@ Password:  ".$random_password."";
 
           
 
-          
-            // dd($test_duration);
+        
+            // dd($response_data);
             $test = new TestSubmission;
             $test->test_id = $test_id;
             $test->user_id =  $user_id;
@@ -605,7 +625,18 @@ Password:  ".$random_password."";
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
             $check_user_attempt->update();
          
-            return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang)]);  
+            if($get_test_info->test_type == 'Multiple_CheckBox_Type' || $get_test_info->test_type == 'Multiple_checkBox_type' || $get_test_info->test_type == 'multiple_checkBox_type'){
+                if($positionNumber == 1){
+                return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang),'data'=>$response_data]);  
+                }
+                else{
+                    return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang)]);   
+                }
+            }
+            else{
+                return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang)]);  
+            }
+         
         
         } catch (\Throwable $th) {
    
@@ -728,7 +759,7 @@ Password:  ".$random_password."";
 
             if($getTestType == 'Multiple_CheckBox_Type' || $getTestType == 'Multiple_checkBox_type' || $getTestType == 'multiple_checkBox_type'){
                 $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
-                ->where('id','>=',$elapsed_question_id)->get();
+                ->where('id','>',$elapsed_question_id)->get();
                 if( $check_quiz_questions->isEmpty()){
                     return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
                 }
