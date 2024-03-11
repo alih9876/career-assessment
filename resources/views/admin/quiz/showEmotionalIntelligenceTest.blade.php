@@ -4,6 +4,9 @@
         font-size: 1.4vw;
         table-layout: fixed;
         text-align: center;
+        border-collapse: collapse;
+        width: 50%;
+        float: left;
     }
 
     th,
@@ -11,8 +14,8 @@
         border: 1px solid black;
     }
 
-    .user-answer {
-        background: #d3d3d3;
+    .second-column {
+        float: right;
     }
 </style> @extends('layouts.master') @section('page-css')
 <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
@@ -26,31 +29,46 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
-                <table>
+                <table id="ans-table">
                     <tr>
-                        <th>Question 1</th>
+                        <th>Questions No</th>
+                        <th>Submitted Answers</th>
+                    </tr>
+                    <tr>
+                        <td>Question 1</td>
+                        <td>Rarely</td>
+                    </tr>
+                    <tr>
+                        <td>Question 2</th>
                         <td>Never</td>
-                        <td class="user-answer">Rarely</td>
-                        <td>Sometimes</td>
-                        <td>Often</td>
+                    </tr>
+                    <tr>
+                        <td>Question 3</th>
                         <td>Always</td>
                     </tr>
                     <tr>
-                        <th>Question 2</th>
+                        <td>Question 4</th>
                         <td>Never</td>
-                        <td>Rarely</td>
-                        <td>Sometimes</td>
-                        <td class="user-answer">Often</td>
-                        <td>Always</td>
                     </tr>
                     <tr>
-                        <th>Question 3</th>
-                        <td>Never</td>
+                        <td>Question 5</th>
                         <td>Rarely</td>
-                        <td>Sometimes</td>
-                        <td>Often</td>
-                        <td class="user-answer">Always</td>
                     </tr>
+                    <tr>
+                        <td>Question 6</th>
+                        <td>Never</td>
+                    </tr>
+                    <tr>
+                        <td>Question 7</th>
+                        <td>Never</td>
+                    </tr>
+                    <tr>
+                        <td>Question 8</th>
+                        <td>Never</td>
+                    </tr>
+                </table>
+                <table id="second-ans-col" class="second-column">
+                    <!-- This table will be populated dynamically based on the data length -->
                 </table>
             </div>
         </div>
@@ -74,4 +92,23 @@
       
         });
       
-</script> @endsection
+</script> @endsection <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var ansTable = document.getElementById("ans-table");
+        var secondColumn = document.getElementById("second-ans-col");
+
+        var headerRow = ansTable.rows[0].cloneNode(true);
+        secondColumn.appendChild(headerRow.cloneNode(true));
+
+        var midpoint = Math.ceil(ansTable.rows.length / 2);
+
+        for (var i = midpoint; i < ansTable.rows.length; i++) {
+            var newRow = secondColumn.insertRow();
+            newRow.innerHTML = ansTable.rows[i].innerHTML;
+        }
+
+        for (var i = ansTable.rows.length - 1; i >= midpoint; i--) {
+            ansTable.deleteRow(i);
+        }
+    });
+</script>

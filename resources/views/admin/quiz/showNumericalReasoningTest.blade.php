@@ -1,3 +1,23 @@
+<style>
+    table {
+        width: 100%;
+        font-size: 1.4vw;
+        table-layout: fixed;
+        text-align: center;
+        border-collapse: collapse;
+        width: 50%;
+        float: left;
+    }
+
+    th,
+    td {
+        border: 1px solid black;
+    }
+
+    .second-column {
+        float: right;
+    }
+</style>
 @extends('layouts.master')
 @section('page-css')
      <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
@@ -17,13 +37,47 @@
                     <div class="card text-left">
                         <div class="col-md-12 mb-3">
                     <div class="card-body">
-                            <div class="card-title mb-3">NumericalReasoningTest</div>
-                            @if(session('message'))
-                            <div align="right" style="color:red" id="flash-message">
-                                {{ session('message') }}
-                            </div>
-                        @endif
-
+                        <table id="ans-table">
+                            <tr>
+                                <th>Questions No</th>
+                                <th>Submitted Answers</th>
+                            </tr>
+                            <tr>
+                                <td>Question 1</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <td>Question 2</th>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>Question 3</th>
+                                <td>7</td>
+                            </tr>
+                            <tr>
+                                <td>Question 4</th>
+                                <td>68</td>
+                            </tr>
+                            <tr>
+                                <td>Question 5</th>
+                                <td>36</td>
+                            </tr>
+                            <tr>
+                                <td>Question 6</th>
+                                <td>58</td>
+                            </tr>
+                            <tr>
+                                <td>Question 7</th>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td>Question 8</th>
+                                <td>9</td>
+                            </tr>
+                        </table>
+                        <table id="second-ans-col" class="second-column">
+                            <!-- This table will be populated dynamically based on the data length -->
+                        </table>
                         </div>
                 </div>
                     </div>
@@ -58,3 +112,23 @@
     </script>
 
 @endsection
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var ansTable = document.getElementById("ans-table");
+        var secondColumn = document.getElementById("second-ans-col");
+
+        var headerRow = ansTable.rows[0].cloneNode(true);
+        secondColumn.appendChild(headerRow.cloneNode(true));
+
+        var midpoint = Math.ceil(ansTable.rows.length / 2);
+
+        for (var i = midpoint; i < ansTable.rows.length; i++) {
+            var newRow = secondColumn.insertRow();
+            newRow.innerHTML = ansTable.rows[i].innerHTML;
+        }
+
+        for (var i = ansTable.rows.length - 1; i >= midpoint; i--) {
+            ansTable.deleteRow(i);
+        }
+    });
+</script>

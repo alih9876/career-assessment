@@ -4,6 +4,9 @@
         font-size: 1.4vw;
         table-layout: fixed;
         text-align: center;
+        border-collapse: collapse;
+        width: 50%;
+        float: left;
     }
 
     th,
@@ -11,11 +14,10 @@
         border: 1px solid black;
     }
 
-    .user-answer {
-        background: #d3d3d3;
+    .second-column {
+        float: right;
     }
-</style>
-@extends('layouts.master') @section('page-css')
+</style> @extends('layouts.master') @section('page-css')
 <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
 {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
      <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.js"></script> --}}
@@ -27,15 +29,46 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
-                <table>
+                <table id="ans-table">
                     <tr>
-                        <th>Question 1</th>
+                        <th>Questions No</th>
+                        <th>Submitted Answers</th>
+                    </tr>
+                    <tr>
+                        <td>Question 1</td>
                         <td>12</td>
                     </tr>
                     <tr>
-                        <th>Question 1</th>
+                        <td>Question 2</th>
                         <td>16</td>
                     </tr>
+                    <tr>
+                        <td>Question 3</th>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>Question 4</th>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>Question 5</th>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>Question 6</th>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>Question 7</th>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>Question 8</th>
+                        <td>16</td>
+                    </tr>
+                </table>
+                <table id="second-ans-col" class="second-column">
+                    <!-- This table will be populated dynamically based on the data length -->
                 </table>
             </div>
         </div>
@@ -59,4 +92,23 @@
       
         });
       
-</script> @endsection
+</script> @endsection <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var ansTable = document.getElementById("ans-table");
+        var secondColumn = document.getElementById("second-ans-col");
+
+        var headerRow = ansTable.rows[0].cloneNode(true);
+        secondColumn.appendChild(headerRow.cloneNode(true));
+
+        var midpoint = Math.ceil(ansTable.rows.length / 2);
+
+        for (var i = midpoint; i < ansTable.rows.length; i++) {
+            var newRow = secondColumn.insertRow();
+            newRow.innerHTML = ansTable.rows[i].innerHTML;
+        }
+
+        for (var i = ansTable.rows.length - 1; i >= midpoint; i--) {
+            ansTable.deleteRow(i);
+        }
+    });
+</script>

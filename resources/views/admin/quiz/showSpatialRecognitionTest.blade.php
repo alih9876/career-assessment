@@ -1,49 +1,86 @@
-@extends('layouts.master')
-@section('page-css')
-     <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
-     
-     {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
+<style>
+    table {
+        width: 100%;
+        font-size: 1.4vw;
+        table-layout: fixed;
+        text-align: center;
+        border-collapse: collapse;
+        width: 50%;
+        float: left;
+    }
+
+    th,
+    td {
+        border: 1px solid black;
+    }
+
+    .second-column {
+        float: right;
+    }
+</style> @extends('layouts.master') @section('page-css')
+<link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
+{{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
      <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.js"></script> --}}
-@endsection
-@section('main-content')
-<div class="breadcrumb">
-                <h1>SpatialRecognitionTest</h1>
+@endsection @section('main-content') <div class="breadcrumb">
+    <h1>SpatialRecognitionTest</h1>
+</div>
+<div class="separator-breadcrumb border-top"></div>
+<div class="col-md-12 mb-3">
+    <div class="card text-left">
+        <div class="col-md-12 mb-3">
+            <div class="card-body">
+                <table id="ans-table">
+                    <tr>
+                        <th>Questions No</th>
+                        <th>Submitted Answers</th>
+                    </tr>
+                    <tr>
+                        <td>Question 1</td>
+                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                    </tr>
+                    <tr>
+                        <td>Question 2</th>
+                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                    </tr>
+                    <tr>
+                        <td>Question 3</th>
+                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                    </tr>
+                    <tr>
+                        <td>Question 4</th>
+                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                    </tr>
+                    <tr>
+                        <td>Question 5</th>
+                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                    </tr>
+                    <tr>
+                        <td>Question 6</th>
+                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                    </tr>
+                    <tr>
+                        <td>Question 7</th>
+                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                    </tr>
+                    <tr>
+                        <td>Question 8</th>
+                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                    </tr>
+                </table>
+                <table id="second-ans-col" class="second-column">
+                    <!-- This table will be populated dynamically based on the data length -->
+                </table>
             </div>
-
-            <div class="separator-breadcrumb border-top"></div>
-          
-
-                <div class="col-md-12 mb-3">
-                    <div class="card text-left">
-                        <div class="col-md-12 mb-3">
-                    <div class="card-body">
-                            <div class="card-title mb-3">SpatialRecognitionTest</div>
-                            @if(session('message'))
-                            <div align="right" style="color:red" id="flash-message">
-                                {{ session('message') }}
-                            </div>
-                        @endif
-
-                        </div>
-                </div>
-                    </div>
-                </div>
-                <!-- end of col-->
-
-            </div>
-
-               
-@endsection
-
-@section('page-js')
-     <script src="{{asset('assets/js/vendor/echarts.min.js')}}"></script>
-     <script src="{{asset('assets/js/es5/echart.options.min.js')}}"></script>
-     <script src="{{asset('assets/js/vendor/datatables.min.js')}}"></script>
-     <script src="{{asset('assets/js/es5/dashboard.v4.script.js')}}"></script>
-     {{-- <script src="{{ asset('assets/js/sweetalert.script.js')}}"></script> --}}
-
-    <script>
-          setTimeout(function(){
+        </div>
+    </div>
+</div>
+<!-- end of col-->
+</div> @endsection @section('page-js') <script src="{{asset('assets/js/vendor/echarts.min.js')}}"></script>
+<script src="{{asset('assets/js/es5/echart.options.min.js')}}"></script>
+<script src="{{asset('assets/js/vendor/datatables.min.js')}}"></script>
+<script src="{{asset('assets/js/es5/dashboard.v4.script.js')}}"></script>
+{{-- <script src="{{ asset('assets/js/sweetalert.script.js')}}"></script> --}} <script>
+    setTimeout(function(){
             $('#flash-message').css('display','none');
     }, 5000); // Hide after 5 seconds
     
@@ -55,6 +92,23 @@
       
         });
       
-    </script>
+</script> @endsection <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var ansTable = document.getElementById("ans-table");
+        var secondColumn = document.getElementById("second-ans-col");
 
-@endsection
+        var headerRow = ansTable.rows[0].cloneNode(true);
+        secondColumn.appendChild(headerRow.cloneNode(true));
+
+        var midpoint = Math.ceil(ansTable.rows.length / 2);
+
+        for (var i = midpoint; i < ansTable.rows.length; i++) {
+            var newRow = secondColumn.insertRow();
+            newRow.innerHTML = ansTable.rows[i].innerHTML;
+        }
+
+        for (var i = ansTable.rows.length - 1; i >= midpoint; i--) {
+            ansTable.deleteRow(i);
+        }
+    });
+</script>

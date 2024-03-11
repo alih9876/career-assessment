@@ -1,49 +1,121 @@
-@extends('layouts.master')
-@section('page-css')
-     <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
-     
-     {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
+<style>
+    table {
+        width: 100%;
+        font-size: 1.4vw;
+        table-layout: fixed;
+        text-align: center;
+        border-collapse: collapse;
+        width: 50%;
+        float: left;
+    }
+
+    th,
+    td {
+        border: 1px solid black;
+    }
+
+    .second-column {
+        float: right;
+    }
+
+    .question-1 {
+        height: fit-content;
+    }
+
+    .question-2 {
+        margin-top: 10vw
+    }
+</style> @extends('layouts.master') @section('page-css')
+<link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
+{{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
      <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.js"></script> --}}
-@endsection
-@section('main-content')
-<div class="breadcrumb">
-                <h1>CoreValuesTest</h1>
-            </div>
-
-            <div class="separator-breadcrumb border-top"></div>
-          
-
-                <div class="col-md-12 mb-3">
-                    <div class="card text-left">
-                        <div class="col-md-12 mb-3">
-                    <div class="card-body">
-                            <div class="card-title mb-3">CoreValuesTest</div>
-                            @if(session('message'))
-                            <div align="right" style="color:red" id="flash-message">
-                                {{ session('message') }}
-                            </div>
-                        @endif
-
-                        </div>
+@endsection @section('main-content') <div class="breadcrumb">
+    <h1>CoreValuesTest</h1>
+</div>
+<div class="separator-breadcrumb border-top"></div>
+<div class="col-md-12 mb-3">
+    <div class="card text-left">
+        <div class="col-md-12 mb-3">
+            <div class="card-body">
+                <div class="question-1">
+                    <h2>Question 1</h2>
+                    <table id="ans-table-1">
+                        <tr>
+                            <td>1</td>
+                            <td>Patience</td>
+                        </tr>
+                        <tr>
+                            <td>2</th>
+                            <td>Influence</td>
+                        </tr>
+                        <tr>
+                            <td>3</th>
+                            <td>Dependablity</td>
+                        </tr>
+                        <tr>
+                            <td>4</th>
+                            <td>Influence</td>
+                        </tr>
+                        <tr>
+                            <td>5</th>
+                            <td>Dependablity</td>
+                        </tr>
+                        <tr>
+                            <td>6</th>
+                            <td>Influence</td>
+                        </tr>
+                        <tr>
+                            <td>7</th>
+                            <td>Dependablity</td>
+                        </tr>
+                        <tr>
+                            <td>8</th>
+                            <td>Influence</td>
+                        </tr>
+                    </table>
+                    <table id="second-ans-col-1" class="second-column">
+                        <!-- This table will be populated dynamically based on the data length -->
+                    </table>
                 </div>
-                    </div>
+                <div class="question-2">
+                    <h2>Question 2</h2>
+                    <table id="ans-table-2">
+                        <tr>
+                            <td>1</td>
+                            <td>Patience</td>
+                        </tr>
+                        <tr>
+                            <td>2</th>
+                            <td>Influence</td>
+                        </tr>
+                        <tr>
+                            <td>3</th>
+                            <td>Dependablity</td>
+                        </tr>
+                        <tr>
+                            <td>4</th>
+                            <td>Influence</td>
+                        </tr>
+                        <tr>
+                            <td>5</th>
+                            <td>Dependablity</td>
+                        </tr>
+                    </table>
+                    <table id="second-ans-col-2" class="second-column">
+                        <!-- This table will be populated dynamically based on the data length -->
+                    </table>
                 </div>
-                <!-- end of col-->
-
             </div>
-
-               
-@endsection
-
-@section('page-js')
-     <script src="{{asset('assets/js/vendor/echarts.min.js')}}"></script>
-     <script src="{{asset('assets/js/es5/echart.options.min.js')}}"></script>
-     <script src="{{asset('assets/js/vendor/datatables.min.js')}}"></script>
-     <script src="{{asset('assets/js/es5/dashboard.v4.script.js')}}"></script>
-     {{-- <script src="{{ asset('assets/js/sweetalert.script.js')}}"></script> --}}
-
-    <script>
-          setTimeout(function(){
+        </div>
+    </div>
+</div>
+<!-- end of col-->
+</div> @endsection @section('page-js') <script src="{{asset('assets/js/vendor/echarts.min.js')}}"></script>
+<script src="{{asset('assets/js/es5/echart.options.min.js')}}"></script>
+<script src="{{asset('assets/js/vendor/datatables.min.js')}}"></script>
+<script src="{{asset('assets/js/es5/dashboard.v4.script.js')}}"></script>
+{{-- <script src="{{ asset('assets/js/sweetalert.script.js')}}"></script> --}} <script>
+    setTimeout(function(){
             $('#flash-message').css('display','none');
     }, 5000); // Hide after 5 seconds
     
@@ -55,6 +127,35 @@
       
         });
       
-    </script>
+</script> @endsection <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var ansTable = document.getElementById("ans-table-1");
+        var secondColumn = document.getElementById("second-ans-col-1");
 
-@endsection
+        var midpoint = Math.ceil(ansTable.rows.length / 2);
+
+        for (var i = midpoint; i < ansTable.rows.length; i++) {
+            var newRow = secondColumn.insertRow();
+            newRow.innerHTML = ansTable.rows[i].innerHTML;
+        }
+
+        for (var i = ansTable.rows.length - 1; i >= midpoint; i--) {
+            ansTable.deleteRow(i);
+        }
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+        var ansTable = document.getElementById("ans-table-2");
+        var secondColumn = document.getElementById("second-ans-col-2");
+
+        var midpoint = Math.ceil(ansTable.rows.length / 2);
+
+        for (var i = midpoint; i < ansTable.rows.length; i++) {
+            var newRow = secondColumn.insertRow();
+            newRow.innerHTML = ansTable.rows[i].innerHTML;
+        }
+
+        for (var i = ansTable.rows.length - 1; i >= midpoint; i--) {
+            ansTable.deleteRow(i);
+        }
+    });
+</script>
