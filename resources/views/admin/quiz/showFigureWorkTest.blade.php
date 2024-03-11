@@ -1,49 +1,53 @@
-@extends('layouts.master')
-@section('page-css')
-     <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
-     
-     {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
+<style>
+    table {
+        width: 100%;
+        font-size: 1.4vw;
+        table-layout: fixed;
+        text-align: center;
+    }
+
+    th,
+    td {
+        border: 1px solid black;
+    }
+
+    .user-answer {
+        background: #d3d3d3;
+    }
+</style>
+@extends('layouts.master') @section('page-css')
+<link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
+{{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
      <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.js"></script> --}}
-@endsection
-@section('main-content')
-<div class="breadcrumb">
-                <h1>FigureWorkTest</h1>
+@endsection @section('main-content') <div class="breadcrumb">
+    <h1>FigureWorkTest</h1>
+</div>
+<div class="separator-breadcrumb border-top"></div>
+<div class="col-md-12 mb-3">
+    <div class="card text-left">
+        <div class="col-md-12 mb-3">
+            <div class="card-body">
+                <table>
+                    <tr>
+                        <th>Question 1</th>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <th>Question 1</th>
+                        <td>16</td>
+                    </tr>
+                </table>
             </div>
-
-            <div class="separator-breadcrumb border-top"></div>
-          
-
-                <div class="col-md-12 mb-3">
-                    <div class="card text-left">
-                        <div class="col-md-12 mb-3">
-                    <div class="card-body">
-                            <div class="card-title mb-3">FigureWorkTest</div>
-                            @if(session('message'))
-                            <div align="right" style="color:red" id="flash-message">
-                                {{ session('message') }}
-                            </div>
-                        @endif
-
-                        </div>
-                </div>
-                    </div>
-                </div>
-                <!-- end of col-->
-
-            </div>
-
-               
-@endsection
-
-@section('page-js')
-     <script src="{{asset('assets/js/vendor/echarts.min.js')}}"></script>
-     <script src="{{asset('assets/js/es5/echart.options.min.js')}}"></script>
-     <script src="{{asset('assets/js/vendor/datatables.min.js')}}"></script>
-     <script src="{{asset('assets/js/es5/dashboard.v4.script.js')}}"></script>
-     {{-- <script src="{{ asset('assets/js/sweetalert.script.js')}}"></script> --}}
-
-    <script>
-          setTimeout(function(){
+        </div>
+    </div>
+</div>
+<!-- end of col-->
+</div> @endsection @section('page-js') <script src="{{asset('assets/js/vendor/echarts.min.js')}}"></script>
+<script src="{{asset('assets/js/es5/echart.options.min.js')}}"></script>
+<script src="{{asset('assets/js/vendor/datatables.min.js')}}"></script>
+<script src="{{asset('assets/js/es5/dashboard.v4.script.js')}}"></script>
+{{-- <script src="{{ asset('assets/js/sweetalert.script.js')}}"></script> --}} <script>
+    setTimeout(function(){
             $('#flash-message').css('display','none');
     }, 5000); // Hide after 5 seconds
     
@@ -55,6 +59,4 @@
       
         });
       
-    </script>
-
-@endsection
+</script> @endsection
