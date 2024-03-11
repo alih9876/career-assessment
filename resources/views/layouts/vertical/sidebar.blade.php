@@ -132,6 +132,17 @@
 
 
 
+                    <li class="Ul_li--hover">
+                        <a class="" href="{{ route('admin.quiz.show.all.submissions') }}">
+                            <i class="fa fa-question text-20 mr-2 text-muted"></i>
+                            <span class="item-name  text-muted">Test Submissions</span>
+                        </a>
+                       
+                    </li>
+
+
+
+
 
                  
 

@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\EndUser;
 use App\Models\SiteConfig;
 use App\Models\Quiz;
+use App\Models\TestSubmission;
 use App\Models\QuizQuestion;
 use App\Models\QuizCredit;
 use App\Models\Payment;
@@ -18,6 +19,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\App;
 use Datatables;
+use DB;
 use Illuminate\Http\Request;
 
 class AdminDashboardController extends Controller
@@ -1046,7 +1048,199 @@ public function updateQuiz(Request $request, $id)
 
 
 
+function showAllQuizesSubmissions($number = 25){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $users = EndUser::all();
+    $users = EndUser::paginate($number);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.quiz.showAllSubmissionUsers',compact('users','slug','baseUrl','site_config_settings'));
+    $site_config_settings = SiteConfig::all();
+ 
+    // return view('admin.quiz.showAllSubmission',compact('site_config_settings'));
+}
 
+
+
+
+
+
+public function ajaxQuizListUser($id = null){
+
+    $userIDArray = array();
+    $userIDs = TestSubmission::all();
+    if(!$userIDs->isEmpty()){
+        foreach ($userIDs as $key => $value) {
+            $userIDArray[] = $value->user_id;
+        }
+    }
+    $userIDArray = array_unique( $userIDArray);
+    $user = EndUser::WhereIn('id',$userIDArray)->orderBy('id','desc');
+    // dd($userIDArray);
+     
+        return Datatables::of($user)
+        ->addColumn('name', function(EndUser $user){
+            return '<div style="color:white">
+            <a href="'.route('admin.quiz.view.user.submission',$user->id).'">'.$user->name.'</a>
+            <div>
+            ';
+        })
+        ->addColumn('user_id', function(EndUser $user){
+            return '<div style="color:black">
+            '.$user->user_name.'
+            <div>
+            ';
+        })
+        ->addColumn('phone', function(EndUser $user){
+            return '<div style="color:black">
+            '.$user->phone.'
+            <div>
+            ';
+        })
+        ->addColumn('gender', function(EndUser $user){
+            return '<div style="color:black">
+            '.$user->gender.'
+            <div>
+            ';
+        })
+    
+    
+    
+    
+        ->addColumn('action', function(EndUser $user){  
+            return '<div style="color:white"> 
+            <a href="'.route('admin.quiz.view.user.submission',$user->id).'" class="badge badge-primary">View Submissions</a>
+             
+                <div>';
+    
+        
+        })
+    
+      
+    
+    
+        ->rawColumns(['action','name','user_id','phone','gender'])
+    
+        
+        ->make(true);
+    
+    }
+
+
+
+
+    function viewUserSubmissions($user_id = null){
+    
+        $slug = 1;
+        $baseUrl = URL::to('/');
+        $site_config_settings = SiteConfig::all();
+        return view('admin.quiz.showAllUserSubmissions',compact('user_id','slug','baseUrl','site_config_settings'));
+    }
+
+    
+
+    public function ajaxListUserSubmissions($user_id = null){
+        // $quiz = QuizCredit::where('user_id',$user_id)->orderBy('id','desc');
+        // $quiz = QuizCredit::where('user_id',$user_id)->orderBy('id','desc');
+     $i = 0;
+        $userTestIDArray = array();
+        $userCreditIDArray = array();
+        // $userSubmission =TestSubmission::distinct('test_id','credit_id')->orderBy('id','desc');
+        $userSubmission = TestSubmission::select('test_id','credit_id')->distinct()->orderBy('id','desc');
+     
+        // $userSubmission = TestSubmission::select(
+        //     DB::raw('DISTINCT CONCAT(test_id,credit_id)'),
+        //     'id',
+        //     // Add other columns as needed
+        // )->where('user_id',$user_id)->orderBy('id','desc');
+        // if(!$userIDs->isEmpty()){
+        //     foreach ($userIDs as $key => $value) {
+        //         $userTestIDArray[] = $value->test_id;
+        //         $userTestIDArray[] = $value->credit_id;
+        //     }
+        // }
+        // $userIDArray = array_unique( $userIDArray);
+        // $user = EndUser::WhereIn('id',$userIDArray)->orderBy('id','desc');
+     
+        return Datatables::of($userSubmission)
+        ->with(compact('user_id'))
+        // ->addColumn('submission_id', function(TestSubmission $userSubmission) use ($i){
+        //     return '<div style="color:black">
+        //     '.++$i.'
+        //     <div>
+        //     ';
+        // })
+        ->addColumn('quiz', function(TestSubmission $userSubmission){
+            return '<div style="color:black">
+            '.$userSubmission->test->title.'
+            <div>
+            ';
+        })
+        ->addColumn('credit', function(TestSubmission $userSubmission){
+            return '<div style="color:black">
+            '.$userSubmission->credit->id.'
+            <div>
+            ';
+        })
+        ->addColumn('action', function(TestSubmission $userSubmission) use($user_id){  
+            return '<div style="color:white"> 
+            <a href="'.route('admin.quiz.view.user.test_answer',[
+                'id' => $userSubmission->test_id,
+                'id2' => $userSubmission->credit_id,
+                'id3' => $user_id
+            ]).'" class="badge badge-primary">View Answers</a>
+             
+                <div>';
+    
+        
+        })
+        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
+    
+     
+     
+        ->rawColumns(['action','credit','quiz'])
+    
+        
+        ->make(true);
+     
+    }
+
+
+    function viewUserTestAnswer($test_id = null,$credit_id = null, $user_id = null){
+    
+        $slug = 1;
+        $baseUrl = URL::to('/');
+        $site_config_settings = SiteConfig::all();
+
+        if($test_id == 1){     //Personality Test
+            return view('admin.quiz.showPersonalityTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+        elseif($test_id == 2){ //EmotionalIntelligenceTest
+            return view('admin.quiz.showEmotionalIntelligenceTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+        elseif($test_id == 3){ //Visual Reasoning Test
+            return view('admin.quiz.showVisualReasoningTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+        elseif($test_id == 4){  //Figure Work Test
+            return view('admin.quiz.showFigureWorkTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+        elseif($test_id == 5){  //Numerical Reasoning Test
+            return view('admin.quiz.showNumericalReasoningTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+        elseif($test_id == 6){  //Spatial Recognition Test
+            return view('admin.quiz.showSpatialRecognitionTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+        elseif($test_id == 7){ //Three Dimensional (3-D) Test
+            return view('admin.quiz.showThreeDimensionalTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+        elseif($test_id == 8){ //Career Test
+            return view('admin.quiz.showCareerTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+        elseif($test_id == 9){ //Core Values Test
+            return view('admin.quiz.showCoreValuesTest',compact('user_id','slug','baseUrl','site_config_settings'));
+        }
+       
+    }
 
     function logout(Request $request)
     {
