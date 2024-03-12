@@ -549,8 +549,30 @@ Password:  ".$random_password."";
                 }
                 $response_data = array();
                 foreach ($multiple_answers as $key => $value) {
-                    $response_data['Option: '.$key+1] = $value;
+                    $check_questions_options_core = QuestionOption::where('question_id',$question_id)
+                    ->where('label',$value)->first();
+                         
+                    if($lang == 'en'){
+                        $response_data[] = [
+                            'id'=>$check_questions_options_core->id,
+                            'label'=>$value,
+                            'type'=>$check_questions_options_core->type,
+                            'value'=>$check_questions_options_core->value,
+                        ];
                     }
+                    else{
+                        $response_data[] = [
+                            'id'=>$check_questions_options_core->id,
+                            'label'=>$value,
+                            'type'=>$check_questions_options_core->type,
+                            'value'=>$check_questions_options_core->value_ur,
+                        ];
+                    }
+                }
+            
+                // foreach ($multiple_answers as $key => $value) {
+                //     $response_data['Option: '.$key+1] = $value;
+                //     }
                
             }
             else if($positionNumber == 2){
