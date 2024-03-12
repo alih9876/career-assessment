@@ -29,8 +29,19 @@
 <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
 {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
      <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.js"></script> --}}
-@endsection @section('main-content') <div class="breadcrumb">
-    <h1>CoreValuesTest</h1>
+@endsection @section('main-content') 
+
+<div class="breadcrumb">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm">
+                <h1>Core Values Test</h1>
+            </div> 
+            <div align="right" class="col-sm">
+                <a  href="{{route('admin.quiz.view.user.submission',$user_id)}}"><-User Submissions</a>
+            </div>
+        </div>
+    </div>
 </div>
 <div class="separator-breadcrumb border-top"></div>
 <div class="col-md-12 mb-3">

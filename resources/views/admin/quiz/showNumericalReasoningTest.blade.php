@@ -27,8 +27,17 @@
 @endsection
 @section('main-content')
 <div class="breadcrumb">
-                <h1>NumericalReasoningTest</h1>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm">
+                <h1>Numerical Reasoning Test</h1>
+            </div> 
+            <div align="right" class="col-sm">
+                <a  href="{{route('admin.quiz.view.user.submission',$user_id)}}"><-User Submissions</a>
             </div>
+        </div>
+    </div>
+</div>
 
             <div class="separator-breadcrumb border-top"></div>
           

@@ -715,8 +715,9 @@ Password:  ".$random_password."";
                 if($check_user_attempt->questions_submitted == 1){
                     $check_user_submission =TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
                     ->where('credit_id',$credit_id)->first();
+                    $question_one_id=  $check_user_submission['question_id'];
                     $question_one_answers = $check_user_submission['user_answer'];
-                    $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,$question_one_answers);
+                    $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,$question_one_answers,$question_one_id);
                 }
                 else{
                     $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id);   
@@ -747,7 +748,7 @@ Password:  ".$random_password."";
 
 
 
-    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id,$attempt_id,$core_test_question_one = null)
+    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id,$attempt_id,$core_test_question_one = null,$core_test_question_one_id =  null)
     {
         try {
             // dd($elapsed_question_id);
@@ -880,7 +881,25 @@ Password:  ".$random_password."";
                 if($core_test_question_one != null){
                     $core_test_question_one_array = json_decode($core_test_question_one);
                     foreach ($core_test_question_one_array as $key => $value) {
-                        $options_array[$key+1] = $value;
+                        $check_questions_options_core = QuestionOption::where('question_id',$core_test_question_one_id)
+                        ->where('label',$value)->first();
+                             
+                        if($lang == 'en'){
+                            $options_array[] = [
+                                'id'=>$check_questions_options_core->id,
+                                'label'=>$value,
+                                'type'=>$check_questions_options_core->type,
+                                'value'=>$check_questions_options_core->value,
+                            ];
+                        }
+                        else{
+                            $options_array[] = [
+                                'id'=>$check_questions_options_core->id,
+                                'label'=>$value,
+                                'type'=>$check_questions_options_core->type,
+                                'value'=>$check_questions_options_core->value_ur,
+                            ];
+                        }
                     }
                     $data_array[] = [
                         'question_id'=>$question->id,
@@ -899,7 +918,7 @@ Password:  ".$random_password."";
                 }   
             }
             return response(['status' => 1,'data'=>$data_array]);  
-            // return response(['status' => 0,'message'=>$core_test_question_one_array]);     
+            // return response([$check_questions_options_core]);   
         } catch (\Throwable $th) {
             return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
         }

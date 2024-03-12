@@ -10,7 +10,7 @@
                 <h1>User Submissions</h1>
             </div>
             <div align="right" class="col-sm">
-                <a  href="{{route('admin.quiz.show.all.submissions')}}"><-Submission Users</a>
+                <a  href="{{route('admin.quiz.show.all.submissions')}}"><-Submission Users List</a>
             </div>
         </div>
     </div>
