@@ -71,7 +71,7 @@
                                     <br>
                                     <img class="pl-4" style="height:50px;width: 155px;" src="{{asset($setting->value)}}" alt="{{$setting->value}}">
                                  
-                                </div>
+                            </div>
                                 @else
 
                                 @endif

@@ -672,10 +672,18 @@ Password:  ".$random_password."";
             $test_id = $request->test_id;
             $attempt_id = $request->attempt_id;
         
+          
+
             $get_attempt = TestAttempt::where('id',$attempt_id)->first();
             if($get_attempt == null){
                 return response(['status' => 0,'message'=>__('Given Attempt_id does not exists in records',[],$lang)]);      
             }
+
+            $check_quiz_exists = Quiz::where('id',$test_id)->first();
+            if($check_quiz_exists == null){
+                return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
+            }
+            $getTestType = $check_quiz_exists->test_type; 
             $credit_id = $get_attempt->credit_id;
          
 
@@ -703,9 +711,23 @@ Password:  ".$random_password."";
             // if($is_unfinished){
             //     return response(['status' => 0,'message'=>__('Test Time Already Expired',[],$lang)]);    
             // }
-     
+            if($getTestType == 'Multiple_CheckBox_Type' || $getTestType == 'Multiple_checkBox_type' || $getTestType == 'multiple_checkBox_type'){
+                if($check_user_attempt->questions_submitted == 1){
+                    $check_user_submission =TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                    ->where('credit_id',$credit_id)->first();
+                    $question_one_answers = $check_user_submission['user_answer'];
+                    $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,$question_one_answers);
+                }
+                else{
+                    $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id);   
+                }
+            }
+            else{
+                $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id); 
+            }
+                // dd($result);
             // $result = $this->getTestQuestionLists($request);
-            $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id);
+         
         //   dd($result->original['data']);
             $check_quiz_questions_count = QuizQuestion::where('quiz_id',$test_id)->get();
             $totalTestQuestions =  $check_quiz_questions_count->count();
@@ -725,7 +747,7 @@ Password:  ".$random_password."";
 
 
 
-    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id,$attempt_id)
+    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id,$attempt_id,$core_test_question_one = null)
     {
         try {
             // dd($elapsed_question_id);
@@ -741,7 +763,7 @@ Password:  ".$random_password."";
             if($validator->fails()){
                 return response(['status'=>0,'error' => $validator->errors()],500);
             }
-       
+          
             $user_id = Auth::id();
             $test_id = $request->test_id;
             $check_quiz_exists = Quiz::where('id',$test_id)->first();
@@ -759,7 +781,7 @@ Password:  ".$random_password."";
 
             if($getTestType == 'Multiple_CheckBox_Type' || $getTestType == 'Multiple_checkBox_type' || $getTestType == 'multiple_checkBox_type'){
                 $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
-                ->where('id','>',$elapsed_question_id)->get();
+                ->where('id','>=',$elapsed_question_id)->get();
                 if( $check_quiz_questions->isEmpty()){
                     return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
                 }
@@ -855,14 +877,29 @@ Password:  ".$random_password."";
                     }
                 }
 
-                $data_array[] = [
-                    'question_id'=>$question->id,
-                    'question_type'=>$question_type,
-                    'question_title'=>$question_title,
-                    'options'=>$options_array,
-                ];
+                if($core_test_question_one != null){
+                    $core_test_question_one_array = json_decode($core_test_question_one);
+                    foreach ($core_test_question_one_array as $key => $value) {
+                        $options_array[$key+1] = $value;
+                    }
+                    $data_array[] = [
+                        'question_id'=>$question->id,
+                        'question_type'=>$question_type,
+                        'question_title'=>$question_title,
+                        'options'=>$options_array,
+                    ];
+                }
+                else{
+                    $data_array[] = [
+                        'question_id'=>$question->id,
+                        'question_type'=>$question_type,
+                        'question_title'=>$question_title,
+                        'options'=>$options_array,
+                    ];
+                }   
             }
             return response(['status' => 1,'data'=>$data_array]);  
+            // return response(['status' => 0,'message'=>$core_test_question_one_array]);     
         } catch (\Throwable $th) {
             return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
         }

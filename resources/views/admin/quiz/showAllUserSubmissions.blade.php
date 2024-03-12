@@ -9,7 +9,9 @@
             <div class="col-sm">
                 <h1>User Submissions</h1>
             </div>
-          
+            <div align="right" class="col-sm">
+                <a  href="{{route('admin.quiz.show.all.submissions')}}"><-Submission Users</a>
+            </div>
         </div>
     </div>
 </div>
@@ -22,7 +24,7 @@
                         <div class="card-body">
                         <div class="row">
                             <div class="col-md-12">
-                                <!-- <h3 class="card-title" style=" display: inline-block;margin-bottom:-15px;">User List</h3> -->
+                                {{-- <h3 class="card-title" style=" display: inline-block;margin-bottom:-15px;">User List</h3> --}}
                             </div>
                         </div>
                                          <div class="table-responsive">

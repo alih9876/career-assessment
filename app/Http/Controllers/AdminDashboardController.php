@@ -1146,7 +1146,8 @@ public function ajaxQuizListUser($id = null){
         $userTestIDArray = array();
         $userCreditIDArray = array();
         // $userSubmission =TestSubmission::distinct('test_id','credit_id')->orderBy('id','desc');
-        $userSubmission = TestSubmission::select('test_id','credit_id')->distinct()->orderBy('id','desc');
+        // $userSubmission = TestSubmission::select('test_id','credit_id')->distinct()->orderBy('id','desc');
+        $userSubmission = TestSubmission::select('test_id','credit_id')->distinct()->orderBy('created_at','desc');
      
         // $userSubmission = TestSubmission::select(
         //     DB::raw('DISTINCT CONCAT(test_id,credit_id)'),
