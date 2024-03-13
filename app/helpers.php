@@ -1,6 +1,7 @@
 <?php
 use App\Models\User;
 use App\Models\Quiz;
+use App\Models\QuestionOption;
 use Illuminate\Support\Facades\Cache;
 use Twilio\Rest\Client;
 use Illuminate\Support\Facades\File; 
@@ -36,6 +37,117 @@ $value = $get_quiz->title;
 return $value;
 
 }
+
+
+
+function getCoreTestOptionInfo($label,$question_id)
+{
+$data = array();
+$get_info = QuestionOption::where('question_id',$question_id)->where('label',$label)->first();
+if($get_info){
+$value = $get_info->value;
+$value_ur = $get_info->value_ur;
+}
+else{
+    $value = '';
+    $value_ur = '';  
+}
+
+$data = [
+'value' => $value,
+'value_ur' => $value_ur,
+];
+// dd($data);
+return $data;
+
+}
+
+
+
+
+function get3dTestSideAInfo($side_index,$question_id)
+{
+$data = array();
+$get_info = QuestionOption::where('question_id',$question_id)->where('label','Side A')->first();
+if($get_info){
+$value = json_decode($get_info->value);
+$value_ur = json_decode($get_info->value_ur);
+$value_answer = $value[$side_index-1];
+$value_ur_answer = $value_ur[$side_index-1];
+}
+else{
+    $value_answer = '';
+    $value_ur_answer = '';  
+}
+
+$data = [
+'value' => $value_answer,
+'value_ur' => $value_ur_answer,
+];
+// dd($data);
+return $data;
+
+}
+
+
+
+
+
+function get3dTestSideBInfo($side_index,$question_id)
+{
+$data = array();
+$get_info = QuestionOption::where('question_id',$question_id)->where('label','Side B')->first();
+if($get_info){
+$value = json_decode($get_info->value);
+$value_ur = json_decode($get_info->value_ur);
+$value_answer = $value[$side_index-1];
+$value_ur_answer = $value_ur[$side_index-1];
+}
+else{
+    $value_answer = '';
+    $value_ur_answer = '';  
+}
+
+$data = [
+'value' => $value_answer,
+'value_ur' => $value_ur_answer,
+];
+// dd($data);
+return $data;
+
+}
+
+
+
+
+
+
+function get3dTestSideCInfo($side_index,$question_id)
+{
+$data = array();
+$get_info = QuestionOption::where('question_id',$question_id)->where('label','Side C')->first();
+if($get_info){
+$value = json_decode($get_info->value);
+$value_ur = json_decode($get_info->value_ur);
+$value_answer = $value[$side_index-1];
+$value_ur_answer = $value_ur[$side_index-1];
+}
+else{
+    $value_answer = '';
+    $value_ur_answer = '';  
+}
+
+$data = [
+'value' => $value_answer,
+'value_ur' => $value_ur_answer,
+];
+// dd($data);
+return $data;
+
+}
+
+
+
 
 
 

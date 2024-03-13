@@ -37,37 +37,72 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
+                <?php if(!$checkTestSubmissions->isEmpty()){  ?>  
                 <table id="ans-table">
                     <tr>
-                        <th>Questions No</th>
+                        <th>Question</th>
                         <th>Side A</th>
                         <th>Side B</th>
                         <th>Side C</th>
                     </tr>
+                    <?php  foreach ($checkTestSubmissions as $key => $submission) {
+                        $optionsArray = json_decode( $submission->user_answer);
+                        $sideA_answer = $optionsArray[0];
+                        $sideB_answer = $optionsArray[1];
+                        $sideC_answer = $optionsArray[2];
+                     
+                        ?>
                     <tr>
-                        <td>Question 1</td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                        <td><?php
+                            if(App::getLocale() === 'en'){
+                                if($submission->question->type == 'Text'){
+                                    echo  $submission->question->question;
+                                } else { ?>
+                              <img src="{{ asset( $submission->question->question) }}" alt="" width="170vw" height="98vw">
+                              <?php } } else{
+                                 if($submission->question->type == 'Text'){
+                                    echo  $submission->question->question_ur;
+                                } else { ?>
+                                   <img src="{{ asset( $submission->question->question_ur) }}" alt="" width="170vw" height="98vw">
+                                <?php } } ?>
+                        
+                            </td>
+                        <td>
+                            <?php
+                            $get3dTestSideAInfo = get3dTestSideAInfo($sideA_answer,$submission->question_id);
+                            ?>
+                             <?php
+                             if(App::getLocale() === 'en'){ ?>
+                            <img src="{{ asset($get3dTestSideAInfo['value']) }}" alt="" width="65vw" height="58vw">
+                            <?php }else{ ?>
+                                <img src="{{ asset($get3dTestSideAInfo['value_ur']) }}" alt="" width="65vw" height="58vw">  
+                            <?php }  ?>
+                        </td>
+                        <td>
+                            <?php
+                            $get3dTestSideBInfo = get3dTestSideBInfo($sideB_answer,$submission->question_id);
+                            ?>
+                             <?php
+                             if(App::getLocale() === 'en'){ ?>
+                            <img src="{{ asset($get3dTestSideBInfo['value']) }}" alt="" width="65vw" height="58vw">
+                            <?php }else{ ?>
+                                <img src="{{ asset($get3dTestSideBInfo['value_ur']) }}" alt="" width="65vw" height="58vw">  
+                            <?php }  ?>
+                        </td>
+                        <td>
+                            <?php
+                            $get3dTestSideCInfo = get3dTestSideCInfo($sideC_answer,$submission->question_id);
+                            ?>
+                             <?php
+                             if(App::getLocale() === 'en'){ ?>
+                            <img src="{{ asset($get3dTestSideCInfo['value']) }}" alt="" width="65vw" height="58vw">
+                            <?php }else{ ?>
+                                <img src="{{ asset($get3dTestSideCInfo['value_ur']) }}" alt="" width="65vw" height="58vw">  
+                            <?php }  ?>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Question 2</td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
-                    <tr>
-                        <td>Question 3</td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
-                    <tr>
-                        <td>Question 4</td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
+                    <?php } } ?>
+
                 </table>
             </div>
         </div>

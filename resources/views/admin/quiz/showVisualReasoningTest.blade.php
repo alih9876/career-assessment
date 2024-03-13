@@ -39,43 +39,47 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
+                <?php if(!$checkTestSubmissions->isEmpty()){  ?>  
                 <table id="ans-table">
                     <tr>
-                        <th>Questions No</th>
-                        <th>Submitted Answers</th>
+                        <th>Question</th>
+                        <th>Answer</th>
+                        <th>Is Correct</th>
                     </tr>
+                    <?php  foreach ($checkTestSubmissions as $key => $submission) {?>
                     <tr>
-                        <td>Question 1</td>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
+                        <td><?php
+                            if(App::getLocale() === 'en'){
+                                if($submission->question->type == 'Text'){
+                                    echo  $submission->question->question;
+                                } else { ?>
+                              <img src="{{ asset( $submission->question->question) }}" alt="" width="150vw" height="58vw">
+                              <?php } } else{
+                                 if($submission->question->type == 'Text'){
+                                    echo  $submission->question->question_ur;
+                                } else { ?>
+                                   <img src="{{ asset( $submission->question->question_ur) }}" alt="" width="150vw" height="58vw">
+                                <?php } } ?>
+                        
+                            </td>
+                        <td>
+                            <?php
+                            if(App::getLocale() === 'en'){ ?>
+                            <img src="{{ asset( $submission->option->value) }}" alt="" width="65vw" height="58vw">
+                            <?php } else { ?>
+                                <img src="{{ asset( $submission->option->value_ur) }}" alt="" width="65vw" height="58vw">
+                                <?php } ?>
+                        </td>
+                        <td>
+                            <?php
+                                if($submission->is_correct){?>
+                                <i class="fa fa-check" style="color: #35f500;"></i>
+                                <?php } else{ ?>
+                                    <i class="fa fa-x" style="color: #ff0000;"></i>
+                                    <?php }  ?>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Question 2</th>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
-                    <tr>
-                        <td>Question 3</th>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
-                    <tr>
-                        <td>Question 4</th>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
-                    <tr>
-                        <td>Question 5</th>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
-                    <tr>
-                        <td>Question 6</th>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
-                    <tr>
-                        <td>Question 7</th>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
-                    <tr>
-                        <td>Question 8</th>
-                        <td><img src="{{ asset('images/ans.png') }}" alt="" width="60vw" height="58vw"></td>
-                    </tr>
+                    <?php } } ?>
                 </table>
                 <table id="second-ans-col" class="second-column">
                     <!-- This table will be populated dynamically based on the data length -->

@@ -39,47 +39,41 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
+                <?php if(!$checkTestSubmissions->isEmpty()){  ?>  
                 <table id="ans-table">
                     <tr>
-                        <th>Questions No</th>
-                        <th>Submitted Answers</th>
+                        <th>Question</th>
+                        <th>Answer</th>
+                        <th>Is Correct</th>
                     </tr>
+                    <?php  foreach ($checkTestSubmissions as $key => $submission) {?>
                     <tr>
-                        <td>Question 1</td>
-                        <td>12</td>
+                        <td><?php
+                            if(App::getLocale() === 'en'){
+                                echo  $submission->question->question;
+                            }
+                            else{
+                                echo $submission->question->question_ur ; 
+                            }
+                         
+                             ?></td>
+                       
+                        <td><?php echo $submission->user_answer;?></td>
+                        <td>
+                            <?php
+                            if($submission->is_correct){?>
+                            <i class="fa fa-check" style="color: #35f500;"></i>
+                            <?php } else{ ?>
+                                <i class="fa fa-x" style="color: #ff0000;"></i>
+                                <?php }  ?>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Question 2</th>
-                        <td>16</td>
-                    </tr>
-                    <tr>
-                        <td>Question 3</th>
-                        <td>16</td>
-                    </tr>
-                    <tr>
-                        <td>Question 4</th>
-                        <td>16</td>
-                    </tr>
-                    <tr>
-                        <td>Question 5</th>
-                        <td>16</td>
-                    </tr>
-                    <tr>
-                        <td>Question 6</th>
-                        <td>16</td>
-                    </tr>
-                    <tr>
-                        <td>Question 7</th>
-                        <td>16</td>
-                    </tr>
-                    <tr>
-                        <td>Question 8</th>
-                        <td>16</td>
-                    </tr>
+                    <?php } } ?>
                 </table>
                 <table id="second-ans-col" class="second-column">
                     <!-- This table will be populated dynamically based on the data length -->
                 </table>
+                
             </div>
         </div>
     </div>

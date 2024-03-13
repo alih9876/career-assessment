@@ -48,47 +48,46 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
-                <div class="question-1">
-                    <h2>Question 1</h2>
-                    <table id="ans-table-1">
+                <?php if(!$checkTestSubmissions->isEmpty()){  ?>  
+                    <?php  foreach ($checkTestSubmissions as $key => $submission) {
+                   
+                        $optionsArray = json_decode($submission->user_answer);
+                     ?>
+                <div class="question-<?php echo $key+1; ?>">
+                    <h2><?php
+                        if(App::getLocale() === 'en'){
+                            echo  $submission->question->question;
+                        }
+                        else{
+                            echo $submission->question->question_ur ; 
+                        }
+                     
+                         ?></h2>
+                    <table id="ans-table-<?php echo $key+1; ?>">
+                        <?php
+                        foreach ($optionsArray as $key => $option) { 
+                        
+                            $getCoreTestOptionInfo = getCoreTestOptionInfo($option,$checkTestSubmissions[0]->question_id);
+                            // print_r($getCoreTestOptionInfo['value']);
+                            ?>
                         <tr>
-                            <td>1</td>
-                            <td>Patience</td>
+                            <td><?php echo $key+1 ?></td>
+                            <td><?php
+                                if(App::getLocale() === 'en'){
+                                    echo $getCoreTestOptionInfo['value'];
+                                }
+                                else{
+                                    echo $getCoreTestOptionInfo['value_ur'];
+                                }
+                                ?></td>
                         </tr>
-                        <tr>
-                            <td>2</th>
-                            <td>Influence</td>
-                        </tr>
-                        <tr>
-                            <td>3</th>
-                            <td>Dependablity</td>
-                        </tr>
-                        <tr>
-                            <td>4</th>
-                            <td>Influence</td>
-                        </tr>
-                        <tr>
-                            <td>5</th>
-                            <td>Dependablity</td>
-                        </tr>
-                        <tr>
-                            <td>6</th>
-                            <td>Influence</td>
-                        </tr>
-                        <tr>
-                            <td>7</th>
-                            <td>Dependablity</td>
-                        </tr>
-                        <tr>
-                            <td>8</th>
-                            <td>Influence</td>
-                        </tr>
+                        <?php } ?>
                     </table>
                     <table id="second-ans-col-1" class="second-column">
                         <!-- This table will be populated dynamically based on the data length -->
                     </table>
                 </div>
-                <div class="question-2">
+                {{-- <div class="question-2">
                     <h2>Question 2</h2>
                     <table id="ans-table-2">
                         <tr>
@@ -112,10 +111,12 @@
                             <td>Dependablity</td>
                         </tr>
                     </table>
+                 
                     <table id="second-ans-col-2" class="second-column">
                         <!-- This table will be populated dynamically based on the data length -->
                     </table>
-                </div>
+                </div> --}}
+                <?php }} ?>
             </div>
         </div>
     </div>

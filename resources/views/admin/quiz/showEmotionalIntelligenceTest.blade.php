@@ -17,6 +17,7 @@
     .second-column {
         float: right;
     }
+   
 </style> @extends('layouts.master') @section('page-css')
 <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
 {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
@@ -39,47 +40,51 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
+                <?php if(!$checkTestSubmissions->isEmpty()){  ?>  
                 <table id="ans-table">
                     <tr>
-                        <th>Questions No</th>
-                        <th>Submitted Answers</th>
+                        <th>Question</th>
+                        <th>Answer</th>
+                        <th>Is Correct</th>
                     </tr>
+                    <?php  foreach ($checkTestSubmissions as $key => $submission) {?>
                     <tr>
-                        <td>Question 1</td>
-                        <td>Rarely</td>
+                        <td><?php
+                            if(App::getLocale() === 'en'){
+                                echo  $submission->question->question;
+                            }
+                            else{
+                                echo $submission->question->question_ur ; 
+                            }
+                         
+                             ?></td>
+                        <td><?php
+                            if(App::getLocale() === 'en'){
+                               $option= $submission->option->value;
+                               $optionLabel= $submission->option->label;
+                            }
+                            else{
+                               $option= $submission->option->value_ur;
+                               $optionLabel= $submission->option->label;
+                            }
+                            echo  $optionLabel.': '.$option;
+                            ?></td>
+                        <td>
+                            <?php
+                                if($submission->is_correct){?>
+                                <i class="fa fa-check" style="color: #35f500;"></i>
+                                <?php } else{ ?>
+                                    <i class="fa fa-x" style="color: #ff0000;"></i>
+                                    <?php }  ?>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Question 2</th>
-                        <td>Never</td>
-                    </tr>
-                    <tr>
-                        <td>Question 3</th>
-                        <td>Always</td>
-                    </tr>
-                    <tr>
-                        <td>Question 4</th>
-                        <td>Never</td>
-                    </tr>
-                    <tr>
-                        <td>Question 5</th>
-                        <td>Rarely</td>
-                    </tr>
-                    <tr>
-                        <td>Question 6</th>
-                        <td>Never</td>
-                    </tr>
-                    <tr>
-                        <td>Question 7</th>
-                        <td>Never</td>
-                    </tr>
-                    <tr>
-                        <td>Question 8</th>
-                        <td>Never</td>
-                    </tr>
+                    <?php } } ?>
                 </table>
+            
                 <table id="second-ans-col" class="second-column">
                     <!-- This table will be populated dynamically based on the data length -->
                 </table>
+             
             </div>
         </div>
     </div>

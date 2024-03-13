@@ -1212,33 +1212,55 @@ public function ajaxQuizListUser($id = null){
         $slug = 1;
         $baseUrl = URL::to('/');
         $site_config_settings = SiteConfig::all();
-
         if($test_id == 1){     //Personality Test
-            return view('admin.quiz.showPersonalityTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+        
+            return view('admin.quiz.showPersonalityTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 2){ //EmotionalIntelligenceTest
-            return view('admin.quiz.showEmotionalIntelligenceTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+            // dd($checkTestSubmissions);
+            return view('admin.quiz.showEmotionalIntelligenceTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 3){ //Visual Reasoning Test
-            return view('admin.quiz.showVisualReasoningTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+
+            return view('admin.quiz.showVisualReasoningTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 4){  //Figure Work Test
-            return view('admin.quiz.showFigureWorkTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+
+            return view('admin.quiz.showFigureWorkTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 5){  //Numerical Reasoning Test
-            return view('admin.quiz.showNumericalReasoningTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+
+            return view('admin.quiz.showNumericalReasoningTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 6){  //Spatial Recognition Test
-            return view('admin.quiz.showSpatialRecognitionTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+            return view('admin.quiz.showSpatialRecognitionTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 7){ //Three Dimensional (3-D) Test
-            return view('admin.quiz.showThreeDimensionalTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+            return view('admin.quiz.showThreeDimensionalTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 8){ //Career Test
-            return view('admin.quiz.showCareerTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+            return view('admin.quiz.showCareerTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 9){ //Core Values Test
-            return view('admin.quiz.showCoreValuesTest',compact('user_id','slug','baseUrl','site_config_settings'));
+            $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->get();
+            return view('admin.quiz.showCoreValuesTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
        
     }
