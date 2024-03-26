@@ -608,6 +608,29 @@ Password:  ".$random_password."";
                 // dd($multiple_answers);
                 $net_user_answer = json_encode($multiple_answers); 
             }
+            else if($get_test_info->test_type == 'Multiple_Radio_Type_2' || $get_test_info->test_type == 'multiple_radio_type_2' || $get_test_info->test_type == 'Multiple_radio_type_2'){
+                $option_id = null;
+                $messages = [
+                    'multiple_answers.required' => __('The Multiple Answers field is required',[],$lang),
+                ];
+                $validator = Validator::make($request->all(), [
+                    'multiple_answers' => 'required',
+                ],$messages);
+    
+                if($validator->fails()){
+                    return response(['status'=>0,'error' => $validator->errors()],500);
+                }
+                $multiple_answers = $request->multiple_answers;
+               
+                $filteredArray = array_filter($multiple_answers, function ($value) {
+                    return $value !== null;
+                });
+                if (count($filteredArray) < 5) {
+                    return response(['status' => 0,'message'=>__('Please Select Required Option Of Either "Y" OR "N" For Each Five Options',[],$lang)]);  
+                }
+                // dd($multiple_answers);
+                $net_user_answer = json_encode($multiple_answers); 
+            }
 
         
 
