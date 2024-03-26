@@ -21,6 +21,14 @@ class TestAttempt extends Model
         'is_unfinished',
         'total_questions',
         'questions_submitted',
+        'vr_obtained',
+        'vr_total',
+        'vr_report_level',
+        'vr_level',
+        'fw_obtained',
+        'fw_total',
+        'fw_report_level',
+        'fw_level',
         'created_at',
         'updated_at'
     ];

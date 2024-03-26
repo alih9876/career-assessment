@@ -636,7 +636,8 @@ Password:  ".$random_password."";
 
           
 
-        
+     
+      
             // dd($response_data);
             $test = new TestSubmission;
             $test->test_id = $test_id;
@@ -646,29 +647,605 @@ Password:  ".$random_password."";
             $test->option_id =  $option_id;
             $test->user_answer =  $net_user_answer;
             $check_right_answer = QuestionOption::where('id',$option_id)->first();
-        if($check_right_answer!= null){
-            $is_ques_correct = $check_right_answer->is_correct;
-        }
-        else{
-            $is_ques_correct = null;
-        }
-            if($is_ques_correct){
-                $test->is_correct =  1; 
-            }
-            else{
-                $test->is_correct =  0;    
-            }
             $test->save();
-            
+      
+          
+            $TestCompletion = 0;
             $get_submitted_questions_count =  $check_user_attempt->questions_submitted;
             $get_total_questions_count =  $check_user_attempt->total_questions;
             $get_submitted_questions_count += 1;
             if($get_total_questions_count == $get_submitted_questions_count){
                 $check_user_attempt->is_complete = 1;
+                $TestCompletion = 1;
             }
             $check_user_attempt->question_id = $question_id;
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
+
+            if($test_id === 3){   // Visual Test
+                $vrObtained = $check_user_attempt->vr_obtained;
+                $vrTotal = 24;
+                $vrReportLevel = null;
+                $vrLevel = null;
+                if($vrObtained == null){
+                    $vrObtained = 0;
+                }
+                if($get_submitted_questions_count === 1){// Visual Test Question 1
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 2){// Visual Test Question 2
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "B"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 3){// Visual Test Question 3
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 4){// Visual Test Question 4
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "E"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 5){// Visual Test Question 5
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 6){// Visual Test Question 6
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 7){// Visual Test Question 7
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 8){// Visual Test Question 8
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 9){// Visual Test Question 9
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 10){// Visual Test Question 10
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 11){// Visual Test Question 11
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "B"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 12){// Visual Test Question 12
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 13){// Visual Test Question 13
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 14){// Visual Test Question 14
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 15){// Visual Test Question 15
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 16){// Visual Test Question 16
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 17){// Visual Test Question 17
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 18){// Visual Test Question 18
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 19){// Visual Test Question 19
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 20){// Visual Test Question 20
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "B"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 21){// Visual Test Question 21
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 22){// Visual Test Question 22
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 23){// Visual Test Question 23
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 24){// Visual Test Question 24 Last
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+
+                   if($vrObtained < 16){
+                        $vrReportLevel = "Low";
+                   }
+                   else if($vrObtained < 18){
+                    $vrReportLevel = "Medium";
+                    }
+                   else if($vrObtained < 20){
+                        $vrReportLevel = "High";
+                    }
+                    else{
+                        $vrReportLevel = "Exceptional";
+                    }
+
+                    if($vrObtained < 17){
+                        $vrLevel = "Medium";
+                   }
+                   else{
+                    $vrLevel = "High";
+                    }
+                
+                }
+                $check_user_attempt->vr_obtained = $vrObtained;
+                $check_user_attempt->vr_total = $vrTotal;
+                $check_user_attempt->vr_report_level = $vrReportLevel;
+                $check_user_attempt->vr_level = $vrLevel;
+            }
+            else if($test_id === 4){   //FIgure WORK TEST
+                  
+                    $fwObtained = $check_user_attempt->fw_obtained;
+                    $fwTotal = 30;
+                    $fwReportLevel = null;
+                    $fwLevel = null;
+                    if($fwObtained == null){
+                        $fwObtained = 0;
+                    }
+                    if($get_submitted_questions_count === 1){// Figure Test Question 1
+                        if($net_user_answer === "5"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                 
+                    else if($get_submitted_questions_count === 2){// Figure Test Question 2
+                        if($net_user_answer === "4"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 3){// Visual Test Question 3
+                        if($net_user_answer === "2"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 4){// Visual Test Question 4
+                        if($net_user_answer === "1.3"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 5){// Visual Test Question 5
+                        if($net_user_answer === "3"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 6){// Visual Test Question 6
+                        if($net_user_answer === "50"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 7){// Figure Test Question 7
+                        if($net_user_answer === "2"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 8){// Figure Test Question 8
+                        if($net_user_answer === "4"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 9){// Figure Test Question 9
+                        if($net_user_answer === "130"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 10){// Figure Test Question 10
+                        if($net_user_answer === "3"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 11){// Figure Test Question 11
+                        if($net_user_answer === "4"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 12){// Figure Test Question 12
+                        if($net_user_answer === "5.27"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 13){// Figure Test Question 13
+                        if($net_user_answer === "13"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 14){// Figure Test Question 14
+                        if($net_user_answer === "0.11"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 15){// Figure Test Question 15
+                        if($net_user_answer === "22.5"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 16){// Figure Test Question 16
+                        if($net_user_answer === "6"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 17){// Figure Test Question 17
+                        if($net_user_answer === "2.89"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 18){// Figure Test Question 18
+                        if($net_user_answer === "0.64"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 19){// Figure Test Question 19
+                        if($net_user_answer === "7.5"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 20){// Figure Test Question 20
+                        if($net_user_answer === "45"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 21){// Figure Test Question 21
+                        if($net_user_answer === "1.0625"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 22){// Figure Test Question 22
+                        if($net_user_answer === "0.0014"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 23){// Figure Test Question 23
+                        if($net_user_answer === "493"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 24){// Figure Test Question 24
+                        if($net_user_answer === "4.9"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 25){// Figure Test Question 25
+                        if($net_user_answer === "0.75"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 26){// Figure Test Question 26
+                        if($net_user_answer === "0.3"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 27){// Figure Test Question 27
+                        if($net_user_answer === "0.25"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 28){// Figure Test Question 28
+                        if($net_user_answer === "8"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 29){// Figure Test Question 29
+                        if($net_user_answer === "400"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+                    }
+                    else if($get_submitted_questions_count === 30){// Figure Test Question 30 Last
+                        if($net_user_answer === "315"){
+                            $fwObtained += 1;
+                            $IsCorrect = 1;
+                        }
+                        else{
+                            $IsCorrect = 0; 
+                        }
+    
+                       if($fwObtained < 16){
+                            $fwReportLevel = "Low";
+                       }
+                       else if($fwObtained < 19){
+                        $fwReportLevel = "Medium";
+                        }
+                       else if($fwObtained < 23){
+                            $fwReportLevel = "High";
+                        }
+                        else{
+                            $fwReportLevel = "Exceptional";
+                        }
+    
+                        if($fwObtained < 19){
+                            $fwLevel = "Medium";
+                       }
+                       else{
+                        $fwLevel = "High";
+                        }
+                    
+                    }
+                    $check_user_attempt->fw_obtained = $fwObtained;
+                    $check_user_attempt->fw_total = $fwTotal;
+                    $check_user_attempt->fw_report_level = $fwReportLevel;
+                    $check_user_attempt->fw_level = $fwLevel;
+            }
+
             $check_user_attempt->update();
+            // dd($IsCorrect);
+            $test->is_correct = $IsCorrect;
+            $test->update();
          
             if($get_test_info->test_type == 'Multiple_CheckBox_Type' || $get_test_info->test_type == 'Multiple_checkBox_type' || $get_test_info->test_type == 'multiple_checkBox_type'){
                 if($positionNumber == 1){
