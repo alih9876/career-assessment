@@ -638,16 +638,21 @@ Password:  ".$random_password."";
 
      
       
-            // dd($response_data);
-            $test = new TestSubmission;
-            $test->test_id = $test_id;
-            $test->user_id =  $user_id;
-            $test->credit_id =  $credit_id;
-            $test->question_id =  $question_id;
-            $test->option_id =  $option_id;
-            $test->user_answer =  $net_user_answer;
+         
+         
+          
+            if($test_id !== 6){ 
+                $test = new TestSubmission;
+                $test->test_id = $test_id;
+                $test->user_id =  $user_id;
+                $test->credit_id =  $credit_id;
+                $test->question_id =  $question_id;
+                $test->option_id =  $option_id;
+                $test->user_answer =  $net_user_answer;
+                $test->save();
+            }
             $check_right_answer = QuestionOption::where('id',$option_id)->first();
-            $test->save();
+         
       
           
             $TestCompletion = 0;
@@ -1241,11 +1246,1020 @@ Password:  ".$random_password."";
                     $check_user_attempt->fw_report_level = $fwReportLevel;
                     $check_user_attempt->fw_level = $fwLevel;
             }
+            else if($test_id === 5){   //Numerical TEST
+                  
+                $nrObtained = $check_user_attempt->nr_obtained;
+                $nrTotal = 20;
+                $nrReportLevel = null;
+                $nrLevel = null;
+                if($nrObtained == null){
+                    $nrObtained = 0;
+                }
+                if($get_submitted_questions_count === 1){// Numerical Test Question 1
+                    if($net_user_answer === "3"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+             
+                else if($get_submitted_questions_count === 2){// NUMERICAL Test Question 2
+                    if($net_user_answer === "8"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 3){// NUMERICAL Test Question 3
+                    if($net_user_answer === "3"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 4){// NUMERICAL Test Question 4
+                    if($net_user_answer === "16"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 5){// NUMERICAL Test Question 5
+                    if($net_user_answer === "8"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 6){// Numerical Test Question 6
+                    if($net_user_answer === "18"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 7){// Numerical Test Question 7
+                    if($net_user_answer === "12"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 8){// Numerical Test Question 8
+                    if($net_user_answer === "8"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 9){// Numerical Test Question 9
+                    if($net_user_answer === "34"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 10){// Numerical Test Question 10
+                    if($net_user_answer === "19"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 11){// Numerical Test Question 11
+                    if($net_user_answer === "16"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 12){// Numerical Test Question 12
+                    if($net_user_answer === "20"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 13){// Numerical Test Question 13
+                    if($net_user_answer === "10"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 14){// Numerical Test Question 14
+                    if($net_user_answer === "19"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 15){// Numerical Test Question 15
+                    if($net_user_answer === "16"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 16){// Numerical Test Question 16
+                    if($net_user_answer === "9"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 17){// Numerical Test Question 17
+                    if($net_user_answer === "9"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 18){// Numerical Test Question 18
+                    if($net_user_answer === "24"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 19){// Numerical Test Question 19
+                    if($net_user_answer === "5"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 20){// Numerical Test Question 20 Last
+                    if($net_user_answer === "31"){
+                        $nrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+
+                   if($nrObtained < 11){
+                        $nrReportLevel = "Low";
+                   }
+                   else if($nrObtained < 14){
+                    $nrReportLevel = "Medium";
+                    }
+                   else if($nrObtained < 16){
+                        $nrReportLevel = "High";
+                    }
+                    else{
+                        $nrReportLevel = "Exceptional";
+                    }
+
+                    if($nrObtained < 14){
+                        $nrLevel = "Medium";
+                   }
+                   else{
+                    $nrLevel = "High";
+                    }
+                
+                }
+                $check_user_attempt->nr_obtained = $nrObtained;
+                $check_user_attempt->nr_total = $nrTotal;
+                $check_user_attempt->nr_report_level = $nrReportLevel;
+                $check_user_attempt->nr_level = $nrLevel;
+        }
+        else if($test_id === 6){   //Spatial TEST
+                  
+            $spatialObtained = $check_user_attempt->spatial_obtained;
+            $spatialTotal = 65;
+            $spatialReportLevel = null;
+            $spatialLevel = null;
+            if($spatialObtained == null){
+                $spatialObtained = 0;
+            }
+            if($get_submitted_questions_count === 1){// Spatial Test Question 1
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 1
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 2
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 3
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 4
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 5
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 2){// Spatial Test Question 2
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 6
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 7
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 8
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 9
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 10
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 3){// Spatial Test Question 3
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 11
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 12
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 13
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 14
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 15
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 4){// Spatial Test Question 4
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 16
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 17
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 18
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 19
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 20
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 5){// Spatial Test Question 5
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 21
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 22
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 23
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 24
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 25
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 6){// Spatial Test Question 6
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 26
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 27
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 28
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 29
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 30
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 7){// Spatial Test Question 7
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 31
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 32
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 33
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 34
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 35
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 8){// Spatial Test Question 8
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 36
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 37
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 38
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 39
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 40
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 9){// Spatial Test Question 9
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 41
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 42
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 43
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 44
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 45
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 10){// Spatial Test Question 10
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 46
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 47
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 48
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 49
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 50
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 11){// Spatial Test Question 11
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 51
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 52
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 53
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 54
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 55
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 12){// Spatial Test Question 12
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 56
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 57
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 58
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 59
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 60
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+            }
+            else if($get_submitted_questions_count === 13){// Spatial Test Question 13 Last
+                $submittedArray = json_decode($net_user_answer);
+                foreach ($submittedArray as $key => $sub_ans) {
+                    $test_spatial = new TestSubmission;
+                    $test_spatial->test_id = $test_id;
+                    $test_spatial->user_id =  $user_id;
+                    $test_spatial->credit_id =  $credit_id;
+                    $test_spatial->question_id =  $question_id;
+                    $test_spatial->option_id =  $option_id;
+                    $test_spatial->user_answer =  $sub_ans;
+                    if($key+1 === 1){   //Question 61
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 2){   //Question 62
+                        if($sub_ans === "N" || $sub_ans === "n" || $sub_ans === "نہیں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 3){   //Question 63
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 4){   //Question 64
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                    else if($key+1 === 5){   //Question 65
+                        if($sub_ans === "Y" || $sub_ans === "y" || $sub_ans === "ہاں"){
+                            $spatialObtained += 1;
+                            $test_spatial->is_correct = 1;
+                        }
+                        else{
+                            $test_spatial->is_correct = 0;
+                        }
+                    }
+                       $test_spatial->save();
+                }
+
+
+                if($spatialObtained < 34){
+                    $spatialReportLevel = "Low";
+               }
+               else if($spatialObtained < 41){
+                $spatialReportLevel = "Medium";
+                }
+               else if($spatialObtained < 47){
+                    $spatialReportLevel = "High";
+                }
+                else{
+                    $spatialReportLevel = "Exceptional";
+                }
+
+                if($spatialObtained < 14){
+                    $spatialLevel = "Medium";
+               }
+               else{
+                $spatialLevel = "High";
+                }
+
+            }
+
+            $check_user_attempt->spatial_obtained = $spatialObtained;
+            $check_user_attempt->spatial_total = $spatialTotal;
+            $check_user_attempt->spatial_report_level = $spatialReportLevel;
+            $check_user_attempt->spatial_level = $spatialLevel;
+    }
 
             $check_user_attempt->update();
             // dd($IsCorrect);
+            if($test_id !== 6){ 
             $test->is_correct = $IsCorrect;
             $test->update();
+            }
          
             if($get_test_info->test_type == 'Multiple_CheckBox_Type' || $get_test_info->test_type == 'Multiple_checkBox_type' || $get_test_info->test_type == 'multiple_checkBox_type'){
                 if($positionNumber == 1){

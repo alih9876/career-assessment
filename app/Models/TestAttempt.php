@@ -29,6 +29,14 @@ class TestAttempt extends Model
         'fw_total',
         'fw_report_level',
         'fw_level',
+        'nr_obtained',
+        'nr_total',
+        'nr_report_level',
+        'nr_level',
+        'spatial_obtained',
+        'spatial_total',
+        'spatial_report_level',
+        'spatial_level',
         'created_at',
         'updated_at'
     ];
