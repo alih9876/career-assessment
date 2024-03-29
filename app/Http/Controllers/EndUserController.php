@@ -641,7 +641,7 @@ Password:  ".$random_password."";
          
          
           
-            if($test_id !== 6){ 
+            if($test_id !== 6 && $test_id !== 7){ 
                 $test = new TestSubmission;
                 $test->test_id = $test_id;
                 $test->user_id =  $user_id;
@@ -665,8 +665,286 @@ Password:  ".$random_password."";
             }
             $check_user_attempt->question_id = $question_id;
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
+            if($test_id === 2){   // Emotional Test
+                $selfAwareness = $check_user_attempt->self_awareness;
+                $selfConfidence = $check_user_attempt->self_confidence;
+                $selfControl = $check_user_attempt->self_control;
+                $empaty = $check_user_attempt->empaty;
+                $motivation = $check_user_attempt->motivation;
+                $socialCompetence = $check_user_attempt->social_competence;
+                $eiTotal = $check_user_attempt->social_competence;
+                $vrReportLevel = null;
+                $vrLevel = null;
+                if($vrObtained == null){
+                    $vrObtained = 0;
+                }
+                if($get_submitted_questions_count === 1){// Visual Test Question 1
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 2){// Visual Test Question 2
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "B"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 3){// Visual Test Question 3
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 4){// Visual Test Question 4
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "E"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 5){// Visual Test Question 5
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 6){// Visual Test Question 6
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 7){// Visual Test Question 7
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 8){// Visual Test Question 8
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 9){// Visual Test Question 9
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 10){// Visual Test Question 10
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 11){// Visual Test Question 11
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "B"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 12){// Visual Test Question 12
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 13){// Visual Test Question 13
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 14){// Visual Test Question 14
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 15){// Visual Test Question 15
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 16){// Visual Test Question 16
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 17){// Visual Test Question 17
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 18){// Visual Test Question 18
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 19){// Visual Test Question 19
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 20){// Visual Test Question 20
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "B"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 21){// Visual Test Question 21
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "D"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 22){// Visual Test Question 22
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 23){// Visual Test Question 23
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "A"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
+                }
+                else if($get_submitted_questions_count === 24){// Visual Test Question 24 Last
+                    $optionLabel = $check_right_answer->label;
+                    if($optionLabel === "C"){
+                        $vrObtained += 1;
+                        $IsCorrect = 1;
+                    }
+                    else{
+                        $IsCorrect = 0; 
+                    }
 
-            if($test_id === 3){   // Visual Test
+                   if($vrObtained < 16){
+                        $vrReportLevel = "Low";
+                   }
+                   else if($vrObtained < 18){
+                    $vrReportLevel = "Medium";
+                    }
+                   else if($vrObtained < 20){
+                        $vrReportLevel = "High";
+                    }
+                    else{
+                        $vrReportLevel = "Exceptional";
+                    }
+
+                    if($vrObtained < 17){
+                        $vrLevel = "Medium";
+                   }
+                   else{
+                    $vrLevel = "High";
+                    }
+                
+                }
+                $check_user_attempt->vr_obtained = $vrObtained;
+                $check_user_attempt->vr_total = $vrTotal;
+                $check_user_attempt->vr_report_level = $vrReportLevel;
+                $check_user_attempt->vr_level = $vrLevel;
+            }
+            else if($test_id === 3){   // Visual Test
                 $vrObtained = $check_user_attempt->vr_obtained;
                 $vrTotal = 24;
                 $vrReportLevel = null;
@@ -1246,7 +1524,7 @@ Password:  ".$random_password."";
                     $check_user_attempt->fw_report_level = $fwReportLevel;
                     $check_user_attempt->fw_level = $fwLevel;
             }
-            else if($test_id === 5){   //Numerical TEST
+        else if($test_id === 5){   //Numerical TEST
                   
                 $nrObtained = $check_user_attempt->nr_obtained;
                 $nrTotal = 20;
@@ -1462,7 +1740,7 @@ Password:  ".$random_password."";
                 $check_user_attempt->nr_report_level = $nrReportLevel;
                 $check_user_attempt->nr_level = $nrLevel;
         }
-        else if($test_id === 6){   //Spatial TEST
+    else if($test_id === 6){   //Spatial TEST
                   
             $spatialObtained = $check_user_attempt->spatial_obtained;
             $spatialTotal = 65;
@@ -2253,10 +2531,444 @@ Password:  ".$random_password."";
             $check_user_attempt->spatial_report_level = $spatialReportLevel;
             $check_user_attempt->spatial_level = $spatialLevel;
     }
+    else if($test_id === 7){   //3D TEST
+                  
+        $threeObtained = $check_user_attempt->three_d_obtained;
+        $threeTotal = 30;
+        $threeReportLevel = null;
+        $threeLevel = null;
+        if($threeObtained == null){
+            $threeObtained = 0;
+        }
+        if($get_submitted_questions_count === 1){// 3D TEST Question 1
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 1
+                    if($sub_ans === "3"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 2
+                    if($sub_ans === "2"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 3
+                    if($sub_ans === "4"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 2){// 3D TEST Question 2
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 4
+                    if($sub_ans === "4"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 5
+                    if($sub_ans === "1"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 6
+                    if($sub_ans === "5"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 3){// 3D TEST Question 3
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 7
+                    if($sub_ans === "4"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 8
+                    if($sub_ans === "1"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 9
+                    if($sub_ans === "1"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 4){// 3D TEST Question 4
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 10
+                    if($sub_ans === "2"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 11
+                    if($sub_ans === "3"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 12
+                    if($sub_ans === "2"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 5){// 3D TEST Question 5
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 13
+                    if($sub_ans === "4"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 14
+                    if($sub_ans === "2"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 15
+                    if($sub_ans === "5"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 6){// 3D TEST Question 6
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 16
+                    if($sub_ans === "1"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 17
+                    if($sub_ans === "3"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 18
+                    if($sub_ans === "2"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 7){// 3D TEST Question 7
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 19
+                    if($sub_ans === "5"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 20
+                    if($sub_ans === "5"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 21
+                    if($sub_ans === "3"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 8){// 3D TEST Question 8
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 22
+                    if($sub_ans === "2"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 23
+                    if($sub_ans === "4"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 24
+                    if($sub_ans === "4"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 9){// 3D TEST Question 9
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 25
+                    if($sub_ans === "5"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 26
+                    if($sub_ans === "4"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 27
+                    if($sub_ans === "1"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+        }
+        elseif($get_submitted_questions_count === 10){// 3D TEST Question 10 LAST
+            $submittedArray = json_decode($net_user_answer);
+            foreach ($submittedArray as $key => $sub_ans) {
+                $test_three_d = new TestSubmission;
+                $test_three_d->test_id = $test_id;
+                $test_three_d->user_id =  $user_id;
+                $test_three_d->credit_id =  $credit_id;
+                $test_three_d->question_id =  $question_id;
+                $test_three_d->option_id =  $option_id;
+                $test_three_d->user_answer =  $sub_ans;
+                if($key+1 === 1){   //Question 28
+                    if($sub_ans === "3"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 2){   //Question 29
+                    if($sub_ans === "3"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                else if($key+1 === 3){   //Question 30
+                    if($sub_ans === "5"){
+                        $threeObtained += 1;
+                        $test_three_d->is_correct = 1;
+                    }
+                    else{
+                        $test_three_d->is_correct = 0;
+                    }
+                }
+                   $test_three_d->save();
+            }
+           
+            if($threeObtained < 16){
+                $threeReportLevel = "Low";
+           }
+           else if($threeObtained < 19){
+            $threeReportLevel = "Medium";
+            }
+           else if($threeObtained < 23){
+                $threeReportLevel = "High";
+            }
+            else{
+                $threeReportLevel = "Exceptional";
+            }
 
+            if($threeObtained < 19){
+                $threeLevel = "Medium";
+           }
+           else{
+            $threeLevel = "High";
+            }
+
+        }
+        $check_user_attempt->three_d_obtained = $threeObtained;
+        $check_user_attempt->three_d_total = $threeTotal;
+        $check_user_attempt->three_d_report_level = $threeReportLevel;
+        $check_user_attempt->three_d_level = $threeLevel;
+    }
             $check_user_attempt->update();
             // dd($IsCorrect);
-            if($test_id !== 6){ 
+            if($test_id !== 6 && $test_id !== 7){ 
             $test->is_correct = $IsCorrect;
             $test->update();
             }
