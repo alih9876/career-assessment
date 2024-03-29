@@ -640,7 +640,7 @@ Password:  ".$random_password."";
       
          
          
-          
+      
             if($test_id !== 6 && $test_id !== 7){ 
                 $test = new TestSubmission;
                 $test->test_id = $test_id;
@@ -665,6 +665,7 @@ Password:  ".$random_password."";
             }
             $check_user_attempt->question_id = $question_id;
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
+    
             if($test_id === 2){   // Emotional Test
                 $selfAwareness = $check_user_attempt->self_awareness;
                 $selfConfidence = $check_user_attempt->self_confidence;
@@ -672,277 +673,305 @@ Password:  ".$random_password."";
                 $empaty = $check_user_attempt->empaty;
                 $motivation = $check_user_attempt->motivation;
                 $socialCompetence = $check_user_attempt->social_competence;
-                $eiTotal = $check_user_attempt->social_competence;
-                $vrReportLevel = null;
-                $vrLevel = null;
-                if($vrObtained == null){
-                    $vrObtained = 0;
+                $eiTotal = $check_user_attempt->ei_total;
+                $selfAwarenessLevel = null;
+                $selfConfidenceLevel = null;
+                $selfControlLevel = null;
+                $empathyLevel = null;
+                $motivationLevel = null;
+                $socialCompetenceLevel = null;
+                $eiLevel = null;
+                if($selfConfidence == null){
+                    $selfConfidence = 0;
                 }
-                if($get_submitted_questions_count === 1){// Visual Test Question 1
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "D"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
+                if($selfControl == null){
+                    $selfControl = 0;
+                }
+                if($empaty == null){
+                    $empaty = 0;
+                }
+                if($motivation == null){
+                    $motivation = 0;
+                }
+                if($socialCompetence == null){
+                    $socialCompetence = 0;
+                }
+                if($eiTotal == null){
+                    $eiTotal = 0;
+                }
+                if($selfAwareness == null){
+                    $selfAwareness = 0;
+                }
+              
+                if($get_submitted_questions_count === 1){// Emotional Test Question 1
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfAwareness += $optionValue;
+                }
+                else if($get_submitted_questions_count === 2){// Emotional Test Question 2
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfConfidence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 3){// Emotional Test Question 3
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfControl += $optionValue;
+                }
+                else if($get_submitted_questions_count === 4){// Emotional Test Question 4
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $empaty += $optionValue;
+                }
+                else if($get_submitted_questions_count === 5){// Emotional Test Question 5
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $motivation += $optionValue;
+                }
+                else if($get_submitted_questions_count === 6){// Emotional Test Question 6
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $socialCompetence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 7){// Emotional Test Question 7
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfAwareness += $optionValue;
+                }
+                else if($get_submitted_questions_count === 8){// Emotional Test Question 8
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfConfidence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 9){// Emotional Test Question 9
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfControl += $optionValue;
+                }
+                else if($get_submitted_questions_count === 10){// Emotional Test Question 10
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $empaty += $optionValue;
+                }
+                else if($get_submitted_questions_count === 11){// Emotional Test Question 11
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $motivation += $optionValue;
+                }
+                else if($get_submitted_questions_count === 12){// Emotional Test Question 12
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $socialCompetence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 13){// Emotional Test Question 13
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfAwareness += $optionValue;
+                }
+                else if($get_submitted_questions_count === 14){// Emotional Test Question 14
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfConfidence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 15){// Emotional Test Question 15
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfControl += $optionValue;
+                }
+                else if($get_submitted_questions_count === 16){// Emotional Test Question 16
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $empaty += $optionValue;
+                }
+                else if($get_submitted_questions_count === 17){// Emotional Test Question 17
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $motivation += $optionValue;
+                }
+                else if($get_submitted_questions_count === 18){// Emotional Test Question 18
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $socialCompetence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 19){// Emotional Test Question 19
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfAwareness += $optionValue;
+                }
+                else if($get_submitted_questions_count === 20){// Emotional Test Question 20
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfConfidence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 21){// Emotional Test Question 21
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfControl += $optionValue;
+                }
+                else if($get_submitted_questions_count === 22){// Emotional Test Question 22
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $empaty += $optionValue;
+                }
+                else if($get_submitted_questions_count === 23){// Emotional Test Question 23
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $motivation += $optionValue;
+                }
+                else if($get_submitted_questions_count === 24){// Emotional Test Question 24
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $socialCompetence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 25){// Emotional Test Question 25
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfAwareness += $optionValue;
+                }
+                else if($get_submitted_questions_count === 26){// Emotional Test Question 26
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfConfidence += $optionValue;
+                }
+                else if($get_submitted_questions_count === 27){// Emotional Test Question 27
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $selfControl += $optionValue;
+                }
+                else if($get_submitted_questions_count === 28){// Emotional Test Question 28
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $empaty += $optionValue;
+                }
+                else if($get_submitted_questions_count === 29){// Emotional Test Question 29
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $motivation += $optionValue;
+                }
+                else if($get_submitted_questions_count === 30){// Emotional Test Question 30 Last
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    $optionValue = (int)$optionValue;
+                    $socialCompetence += $optionValue;
+
+                   if($selfAwareness < 18){
+                        $selfAwarenessLevel = "Low";
+                   }
+                   else if($selfAwareness < 22){
+                    $selfAwarenessLevel = "Medium";
                     }
                     else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 2){// Visual Test Question 2
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "B"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 3){// Visual Test Question 3
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "A"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 4){// Visual Test Question 4
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "E"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 5){// Visual Test Question 5
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "C"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 6){// Visual Test Question 6
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "C"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 7){// Visual Test Question 7
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "C"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 8){// Visual Test Question 8
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "A"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 9){// Visual Test Question 9
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "C"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 10){// Visual Test Question 10
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "A"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 11){// Visual Test Question 11
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "B"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 12){// Visual Test Question 12
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "A"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 13){// Visual Test Question 13
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "D"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 14){// Visual Test Question 14
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "D"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 15){// Visual Test Question 15
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "C"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 16){// Visual Test Question 16
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "A"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 17){// Visual Test Question 17
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "D"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 18){// Visual Test Question 18
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "D"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 19){// Visual Test Question 19
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "A"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 20){// Visual Test Question 20
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "B"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 21){// Visual Test Question 21
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "D"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 22){// Visual Test Question 22
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "A"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 23){// Visual Test Question 23
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "A"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
-                    }
-                }
-                else if($get_submitted_questions_count === 24){// Visual Test Question 24 Last
-                    $optionLabel = $check_right_answer->label;
-                    if($optionLabel === "C"){
-                        $vrObtained += 1;
-                        $IsCorrect = 1;
-                    }
-                    else{
-                        $IsCorrect = 0; 
+                        $selfAwarenessLevel = "High";
                     }
 
-                   if($vrObtained < 16){
-                        $vrReportLevel = "Low";
+                    if($selfConfidence < 18){
+                        $selfConfidenceLevel = "Low";
                    }
-                   else if($vrObtained < 18){
-                    $vrReportLevel = "Medium";
-                    }
-                   else if($vrObtained < 20){
-                        $vrReportLevel = "High";
+                   else if($selfConfidence < 22){
+                    $selfConfidenceLevel = "Medium";
                     }
                     else{
-                        $vrReportLevel = "Exceptional";
-                    }
-
-                    if($vrObtained < 17){
-                        $vrLevel = "Medium";
-                   }
-                   else{
-                    $vrLevel = "High";
+                        $selfConfidenceLevel = "High";
                     }
                 
+                    if($selfControl < 18){
+                        $selfControlLevel = "Low";
+                   }
+                   else if($selfControl < 22){
+                    $selfControlLevel = "Medium";
+                    }
+                    else{
+                        $selfControlLevel = "High";
+                    }
+
+                    if($empaty < 18){
+                        $empathyLevel = "Low";
+                   }
+                   else if($empaty < 22){
+                    $empathyLevel = "Medium";
+                    }
+                    else{
+                        $empathyLevel = "High";
+                    }
+
+                    if($motivation < 18){
+                        $motivationLevel = "Low";
+                   }
+                   else if($motivation < 22){
+                    $motivationLevel = "Medium";
+                    }
+                    else{
+                        $motivationLevel = "High";
+                    }
+
+
+                    if($socialCompetence < 18){
+                        $socialCompetenceLevel = "Low";
+                   }
+                   else if($socialCompetence < 22){
+                    $socialCompetenceLevel = "Medium";
+                    }
+                    else{
+                        $socialCompetenceLevel = "High";
+                    }
+
+
+                    if($eiTotal < 81){
+                        $eiLevel = "Low";
+                   }
+                   else if($eiTotal < 101){
+                    $eiLevel = "Medium";
+                    }
+                    else{
+                        $eiLevel = "High";
+                    }
+
+
                 }
-                $check_user_attempt->vr_obtained = $vrObtained;
-                $check_user_attempt->vr_total = $vrTotal;
-                $check_user_attempt->vr_report_level = $vrReportLevel;
-                $check_user_attempt->vr_level = $vrLevel;
+                $eiTotal = $selfAwareness+$selfConfidence+$selfControl+$empaty+$motivation+$socialCompetence;
+                $check_user_attempt->self_awareness = $selfAwareness;
+                $check_user_attempt->self_confidence = $selfConfidence;
+                $check_user_attempt->self_control = $selfControl;
+                $check_user_attempt->empaty = $empaty;
+                $check_user_attempt->motivation = $motivation;
+                $check_user_attempt->social_competence = $socialCompetence;
+                $check_user_attempt->ei_total = $eiTotal;
+                $check_user_attempt->self_awareness_level = $selfAwarenessLevel;
+                $check_user_attempt->self_confidence_level = $selfConfidenceLevel;
+                $check_user_attempt->self_control_level = $selfControlLevel;
+                $check_user_attempt->empathy_level = $empathyLevel;
+                $check_user_attempt->motivation_level = $motivationLevel;
+                $check_user_attempt->social_competence_level = $socialCompetenceLevel;
+                $check_user_attempt->ei_level = $eiLevel;
             }
             else if($test_id === 3){   // Visual Test
                 $vrObtained = $check_user_attempt->vr_obtained;
@@ -2968,7 +2997,7 @@ Password:  ".$random_password."";
     }
             $check_user_attempt->update();
             // dd($IsCorrect);
-            if($test_id !== 6 && $test_id !== 7){ 
+            if($test_id !== 6 && $test_id !== 7){  // Means tests are not spatial and 3d then it enters in condition
             $test->is_correct = $IsCorrect;
             $test->update();
             }
