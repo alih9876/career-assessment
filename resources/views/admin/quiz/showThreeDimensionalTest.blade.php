@@ -42,15 +42,35 @@
                     <tr>
                         <th>Question</th>
                         <th>Side A</th>
+                        <th>Is Correct A</th>
                         <th>Side B</th>
+                        <th>Is Correct B</th>
                         <th>Side C</th>
+                        <th>Is Correct C</th>
                     </tr>
                     <?php  foreach ($checkTestSubmissions as $key => $submission) {
-                        $optionsArray = json_decode( $submission->user_answer);
-                        $sideA_answer = $optionsArray[0];
-                        $sideB_answer = $optionsArray[1];
-                        $sideC_answer = $optionsArray[2];
-                     
+                        // $optionsArray = json_decode( $submission->user_answer);
+                    
+                        $getAllSideAnswers = get3dTestAllAnswers($submission->question_id);
+                        if($getAllSideAnswers != null){
+                            foreach ($getAllSideAnswers as $key => $allSide) {
+                                if($key+1 === 1){
+                                     $sideA_answer = $allSide->user_answer;
+                                     $isCorrectA = $allSide->is_correct;
+                                }
+                                else if($key+1 === 2){
+                                     $sideB_answer = $allSide->user_answer;
+                                     $isCorrectB = $allSide->is_correct;
+                                }
+                                else if($key+1 === 3){
+                                     $sideC_answer = $allSide->user_answer;
+                                     $isCorrectC = $allSide->is_correct;
+                                }   
+                            }
+                         
+                        }
+                    
+                        // $get3dTestSideAInfo = get3dTestSideAInfo($sideA_answer,$submission->question_id);
                         ?>
                     <tr>
                         <td><?php
@@ -80,6 +100,14 @@
                         </td>
                         <td>
                             <?php
+                            if($isCorrectA){?>
+                            <i class="fa fa-check" style="color: #35f500;"></i>
+                            <?php } else{ ?>
+                                <i class="fa fa-x" style="color: #ff0000;"></i>
+                                <?php }  ?>
+                        </td>   
+                        <td>
+                            <?php
                             $get3dTestSideBInfo = get3dTestSideBInfo($sideB_answer,$submission->question_id);
                             ?>
                              <?php
@@ -91,6 +119,14 @@
                         </td>
                         <td>
                             <?php
+                            if($isCorrectB){?>
+                            <i class="fa fa-check" style="color: #35f500;"></i>
+                            <?php } else{ ?>
+                                <i class="fa fa-x" style="color: #ff0000;"></i>
+                                <?php }  ?>
+                        </td>   
+                        <td>
+                            <?php
                             $get3dTestSideCInfo = get3dTestSideCInfo($sideC_answer,$submission->question_id);
                             ?>
                              <?php
@@ -100,6 +136,14 @@
                                 <img src="{{ asset($get3dTestSideCInfo['value_ur']) }}" alt="" width="65vw" height="58vw">  
                             <?php }  ?>
                         </td>
+                        <td>
+                            <?php
+                            if($isCorrectC){?>
+                            <i class="fa fa-check" style="color: #35f500;"></i>
+                            <?php } else{ ?>
+                                <i class="fa fa-x" style="color: #ff0000;"></i>
+                                <?php }  ?>
+                        </td>   
                     </tr>
                     <?php } } ?>
 

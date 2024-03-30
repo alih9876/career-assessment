@@ -2,6 +2,7 @@
 use App\Models\User;
 use App\Models\Quiz;
 use App\Models\QuestionOption;
+use App\Models\TestSubmission;
 use Illuminate\Support\Facades\Cache;
 use Twilio\Rest\Client;
 use Illuminate\Support\Facades\File; 
@@ -66,6 +67,86 @@ return $data;
 
 
 function get3dTestSideAInfo($side_index,$question_id)
+{
+$data = array();
+$get_info = QuestionOption::where('question_id',$question_id)->where('label','Side A')->first();
+if($get_info){
+$value = json_decode($get_info->value);
+$value_ur = json_decode($get_info->value_ur);
+$value_answer = $value[$side_index-1];
+$value_ur_answer = $value_ur[$side_index-1];
+}
+else{
+    $value_answer = '';
+    $value_ur_answer = '';  
+}
+
+$data = [
+'value' => $value_answer,
+'value_ur' => $value_ur_answer,
+];
+// dd($data);
+return $data;
+
+}
+
+
+function get3dTestAllAnswers($question_id)
+{
+$data = array();
+$get_info = TestSubmission::where('question_id',$question_id)->get();
+// dd($get_info);
+if(!$get_info->isEmpty()){
+    return $get_info;
+}
+else{
+return null;
+}
+
+}
+
+
+
+
+
+
+function getSpatialTestAllAnswers($question_id)
+{
+$data = array();
+$get_info = TestSubmission::where('question_id',$question_id)->get();
+// dd($get_info);
+if(!$get_info->isEmpty()){
+    return $get_info;
+}
+else{
+return null;
+}
+
+}
+
+
+
+function getSpatialTestAllAnswerOptions($question_id)
+{
+$data = array();
+$get_info = QuestionOption::where('question_id',$question_id)->get();
+// dd($get_info);
+if(!$get_info->isEmpty()){
+    return $get_info;
+}
+else{
+return null;
+}
+
+}
+
+
+
+
+
+
+
+function get3dTestSideA($side_index,$question_id)
 {
 $data = array();
 $get_info = QuestionOption::where('question_id',$question_id)->where('label','Side A')->first();

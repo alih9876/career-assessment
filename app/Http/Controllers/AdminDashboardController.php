@@ -1243,13 +1243,18 @@ public function ajaxQuizListUser($id = null){
             return view('admin.quiz.showNumericalReasoningTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 6){  //Spatial Recognition Test
+            // $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            // ->where('credit_id',$credit_id)->get();
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
-            ->where('credit_id',$credit_id)->get();
+            ->where('credit_id',$credit_id)->groupBy('question_id')->get();
             return view('admin.quiz.showSpatialRecognitionTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 7){ //Three Dimensional (3-D) Test
+            // $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            // ->where('credit_id',$credit_id)->get();
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
-            ->where('credit_id',$credit_id)->get();
+            ->where('credit_id',$credit_id)->groupBy('question_id')->get();
+            // dd($checkTestSubmissions);
             return view('admin.quiz.showThreeDimensionalTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 8){ //Career Test
