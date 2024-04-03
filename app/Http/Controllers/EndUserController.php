@@ -665,8 +665,801 @@ Password:  ".$random_password."";
             }
             $check_user_attempt->question_id = $question_id;
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
-    
-            if($test_id === 2){   // Emotional Test
+            if($test_id === 1){   // Personality Test
+                $EES = $check_user_attempt->EES;
+                $IES = $check_user_attempt->IES;
+                $SES = $check_user_attempt->SES;
+                $NES = $check_user_attempt->NES;
+                $TES = $check_user_attempt->TES;
+                $FES = $check_user_attempt->FES;
+                $JES = $check_user_attempt->JES;
+                $PES = $check_user_attempt->PES;
+                $EI = null;
+                $SN = null;
+                $TF = null;
+                $JP = null;
+                $Personality_Report_Type = null;
+                if($EES == null){
+                    $EES = 0;
+                }
+                if($IES == null){
+                    $IES = 0;
+                }
+                if($SES == null){
+                    $SES = 0;
+                }
+                if($NES == null){
+                    $NES = 0;
+                }
+                if($TES == null){
+                    $TES = 0;
+                }
+                if($FES == null){
+                    $FES = 0;
+                }
+                if($JES == null){
+                    $JES = 0;
+                }
+                if($PES == null){
+                    $PES = 0;
+                }
+             
+                if($get_submitted_questions_count === 1){// Personality Test Question 1
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 2){// Personality Test Question 2
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 3){// Personality Test Question 3
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 4){// Personality Test Question 4
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 5){// Personality Test Question 5
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 6){// Personality Test Question 6
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 7){// Personality Test Question 7
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 8){// Personality Test Question 8
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 9){// Personality Test Question 9
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 10){// Personality Test Question 10
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 11){// Personality Test Question 11
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 12){// Personality Test Question 12
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 13){// Personality Test Question 13
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 14){// Personality Test Question 14
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 15){// Personality Test Question 15
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 16){// Personality Test Question 16
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 17){// Personality Test Question 17
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 18){// Personality Test Question 18
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 19){// Personality Test Question 19
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 20){// Personality Test Question 20
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 21){// Personality Test Question 21
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 22){// Personality Test Question 22
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 23){// Personality Test Question 23
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 24){// Personality Test Question 24
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 25){// Personality Test Question 25
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 26){// Personality Test Question 26
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 27){// Personality Test Question 27
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 28){// Personality Test Question 28
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 29){// Personality Test Question 29
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 30){// Personality Test Question 30
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 31){// Personality Test Question 31
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 32){// Personality Test Question 32
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 33){// Personality Test Question 33
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 34){// Personality Test Question 34
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 35){// Personality Test Question 35
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 36){// Personality Test Question 36
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 37){// Personality Test Question 37
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 38){// Personality Test Question 38
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 39){// Personality Test Question 39
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 40){// Personality Test Question 40
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 41){// Personality Test Question 41
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 42){// Personality Test Question 42
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 43){// Personality Test Question 43
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 44){// Personality Test Question 44
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 45){// Personality Test Question 45
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 46){// Personality Test Question 46
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 47){// Personality Test Question 47
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 48){// Personality Test Question 48
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 49){// Personality Test Question 49
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 50){// Personality Test Question 50
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 51){// Personality Test Question 51
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 52){// Personality Test Question 52
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 53){// Personality Test Question 53
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 54){// Personality Test Question 54
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 55){// Personality Test Question 55
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 56){// Personality Test Question 56
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 57){// Personality Test Question 57
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 58){// Personality Test Question 58
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 59){// Personality Test Question 59
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 60){// Personality Test Question 60
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 61){// Personality Test Question 61
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $EES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $IES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 62){// Personality Test Question 62
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $SES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $NES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 63){// Personality Test Question 63
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $TES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $FES += 1;
+                    }
+                }
+                else if($get_submitted_questions_count === 64){// Personality Test Question 64 Last
+                    $IsCorrect = 0; 
+                    $optionValue = $check_right_answer->label;
+                    if($optionValue === 'A'){
+                        $JES += 1;
+                    }
+                    else if($optionValue === 'B'){
+                        $PES += 1;
+                    }
+
+                   if($EES === 0){
+                        $EI = null;
+                   }
+                   else if($EES >$IES){
+                    $EI = 'E';
+                    }
+                    else if($EES === $IES){
+                        $EI = 'A1';
+                    }
+                    else{
+                        $EI = 'I'; 
+                    }
+
+                    if($SES > $NES){
+                        $SN = 'S';
+                   }
+                    else if($SES === $NES){
+                        $SN = 'A2';
+                    }
+                    else{
+                        $SN = 'N';
+                    }
+                
+                    if($TES > $FES){
+                        $TF = 'T';
+                   }
+                    else if($TES === $FES){
+                        $TF = 'A3';
+                    }
+                    else{
+                        $TF = 'F';
+                    }
+
+                    if($JES > $PES){
+                        $JP = 'J';
+                   }
+                    else if($JES === $PES){
+                        $JP = 'A4';
+                    }
+                    else{
+                        $JP = 'P';
+                    }
+
+
+                    //Reporting Type
+                    if($EES === 0 && $IES === 0){
+                       $Personality_Report_Type = null; 
+                    }
+                    else{
+                        if($EI === 'A1'){
+                            if($SN === 'A2'){
+                                $Personality_Report_Type = 'AG'; 
+                            }
+                            else if($TF === 'A3'){
+                                $Personality_Report_Type = 'AG'; 
+                            }
+                            else{
+                                if($JP === 'A4'){
+                                    $Personality_Report_Type = 'AG'; 
+                                }
+                                else{
+                                    $Personality_Report_Type = 'A1'; 
+                                }
+                            }
+                        }
+                        else if($SN === 'A2'){
+                            if($TF === 'A3'){
+                                $Personality_Report_Type = 'AG'; 
+                            }
+                            else{
+                                if($JP === 'A4'){
+                                    $Personality_Report_Type = 'AG'; 
+                                }
+                                else{
+                                    $Personality_Report_Type = 'A2'; 
+                                }  
+                            }
+                        }
+                        else if($TF === 'A3'){
+                            if($JP === 'A4'){
+                                $Personality_Report_Type = 'AG'; 
+                            }
+                            else{
+                                if($JP === 'A4'){
+                                    $Personality_Report_Type = 'AG'; 
+                                }
+                                else{
+                                    $Personality_Report_Type = 'A3';
+                                }  
+                            }
+                        }
+                        else{
+                            if($JP === 'A4'){
+                                $Personality_Report_Type = 'A4'; 
+                            }
+                            else{
+                                $Personality_Report_Type = $EI.$SN.$TF.$JP;
+                            }
+                        }
+                    }
+                }
+                $check_user_attempt->EES = $EES;
+                $check_user_attempt->IES = $IES;
+                $check_user_attempt->SES = $SES;
+                $check_user_attempt->NES = $NES;
+                $check_user_attempt->TES = $TES;
+                $check_user_attempt->FES = $FES;
+                $check_user_attempt->JES = $JES;
+                $check_user_attempt->PES = $PES;
+                $check_user_attempt->EI = $EI;
+                $check_user_attempt->SN = $SN;
+                $check_user_attempt->TF = $TF;
+                $check_user_attempt->JP = $JP;
+                $check_user_attempt->Personality_Report_Type = $Personality_Report_Type;
+            }
+            else if($test_id === 2){   // Emotional Test
                 $selfAwareness = $check_user_attempt->self_awareness;
                 $selfConfidence = $check_user_attempt->self_confidence;
                 $selfControl = $check_user_attempt->self_control;
@@ -2994,6 +3787,699 @@ Password:  ".$random_password."";
         $check_user_attempt->three_d_total = $threeTotal;
         $check_user_attempt->three_d_report_level = $threeReportLevel;
         $check_user_attempt->three_d_level = $threeLevel;
+    }
+    else if($test_id === 8){   // Carrier Test
+        $As = $check_user_attempt->As;
+        $Bs = $check_user_attempt->Bs;
+        $Cs = $check_user_attempt->Cs;
+        $Ds = $check_user_attempt->Ds;
+        $Es = $check_user_attempt->Es;
+        $Fs = $check_user_attempt->Fs;
+        $Gs = $check_user_attempt->Gs;
+        $Hs = $check_user_attempt->Hs;
+        $Is = $check_user_attempt->Is;
+        $Js = $check_user_attempt->Js;
+        $Ks = $check_user_attempt->Ks;
+        $A = $check_user_attempt->A;
+        $B = $check_user_attempt->B;
+        $C = $check_user_attempt->C;
+        $D = $check_user_attempt->D;
+        $E = $check_user_attempt->E;
+        $F = $check_user_attempt->F;
+        $G = $check_user_attempt->G;
+        $H = $check_user_attempt->H;
+        $I = $check_user_attempt->I;
+        $J = $check_user_attempt->J;
+        $K = $check_user_attempt->K;
+        if($As == null){
+            $As = 0;
+        }
+        if($Bs == null){
+            $Bs = 0;
+        }
+        if($Cs == null){
+            $Cs = 0;
+        }
+        if($Ds == null){
+            $Ds = 0;
+        }
+        if($Es == null){
+            $Es = 0;
+        }
+        if($Fs == null){
+            $Fs = 0;
+        }
+        if($Gs == null){
+            $Gs = 0;
+        }
+        if($Hs == null){
+            $Hs = 0;
+        }
+        if($Is == null){
+            $Is = 0;
+        }
+        if($Js == null){
+            $Js = 0;
+        }
+        if($Ks == null){
+            $Ks = 0;
+        }
+      
+        if($get_submitted_questions_count === 1){// Carrier Test Question 1
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'B'){
+                $Bs += 1;
+            }
+            else if($optionValue === 'E'){
+                $Es += 1;
+            }
+        }
+        else if($get_submitted_questions_count === 2){// Carrier Test Question 2
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'H'){
+                $Hs += 1;
+            }
+            else if($optionValue === 'J'){
+                $Js += 1;
+            }
+        }
+        else if($get_submitted_questions_count === 3){// Carrier Test Question 3
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'G'){
+                $Gs += 1;
+            }
+            else if($optionValue === 'B'){
+                $Bs += 1;
+            }
+        }
+        else if($get_submitted_questions_count === 4){// Carrier Test Question 4
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'A'){
+                $As += 1;
+            }
+            else if($optionValue === 'C'){
+                $Cs += 1;
+            }
+        }
+        else if($get_submitted_questions_count === 5){// Carrier Test Question 5
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'D'){
+                $Ds += 1;
+            }
+            else if($optionValue === 'G'){
+                $Gs += 1;
+            }
+        }
+        else if($get_submitted_questions_count === 6){// Carrier Test Question 6
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'G'){
+                $Gs += 1;
+            }
+            else if($optionValue === 'A'){
+                $As += 1;
+            }
+        }
+        else if($get_submitted_questions_count === 7){// Carrier Test Question 7
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'G'){
+                $Gs += 1;
+            }
+            else if($optionValue === 'H'){
+                $Hs += 1;
+            }
+        }
+        else if($get_submitted_questions_count === 8){// Carrier Test Question 8
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'E'){
+                $Es += 1;
+            }
+            else if($optionValue === 'G'){
+                $Gs += 1;
+            }
+           
+        }
+        else if($get_submitted_questions_count === 9){// Carrier Test Question 9
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'A'){
+                $As += 1;
+            }
+            else if($optionValue === 'D'){
+                $Ds += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 10){// Carrier Test Question 10
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'C'){
+                $Cs += 1;
+            }
+            else if($optionValue === 'D'){
+                $Ds += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 11){// Carrier Test Question 11
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'G'){
+                $Gs += 1;
+            }
+            else if($optionValue === 'H'){
+                $Hs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 12){// Carrier Test Question 12
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'A'){
+                $As += 1;
+            }
+            else if($optionValue === 'E'){
+                $Es += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 13){// Carrier Test Question 13
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'K'){
+                $Ks += 1;
+            }
+            else if($optionValue === 'G'){
+                $Gs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 14){// Carrier Test Question 14
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'E'){
+                $Es += 1;
+            }
+            else if($optionValue === 'D'){
+                $Ds += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 15){// Carrier Test Question 15
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }
+            else if($optionValue === 'B'){
+                $Bs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 16){// Carrier Test Question 16
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'C'){
+                $Cs += 1;
+            }
+            else if($optionValue === 'D'){
+                $Ds += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 17){// Carrier Test Question 17
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'A'){
+                $As += 1;
+            }
+            else if($optionValue === 'I'){
+                $Is += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 18){// Carrier Test Question 18
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'F'){
+                $Fs += 1;
+            }
+            else if($optionValue === 'H'){
+                $Hs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 19){// Carrier Test Question 19
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'H'){
+                $Hs += 1;
+            }   
+            else if($optionValue === 'F'){
+                $Fs += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 20){// Carrier Test Question 20
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'I'){
+                $Is += 1;
+            }   
+            else if($optionValue === 'E'){
+                $Es += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 21){// Carrier Test Question 21
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'C'){
+                $Cs += 1;
+            }   
+            else if($optionValue === 'J'){
+                $Js += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 22){// Carrier Test Question 22
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'B'){
+                $Bs += 1;
+            }   
+            else if($optionValue === 'D'){
+                $Ds += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 23){// Carrier Test Question 23
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'A'){
+                $As += 1;
+            }   
+            else if($optionValue === 'G'){
+                $Gs += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 24){// Carrier Test Question 24
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'A'){
+                $As += 1;
+            }   
+            else if($optionValue === 'C'){
+                $Cs += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 25){// Carrier Test Question 25
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'H'){
+                $Hs += 1;
+            }   
+            else if($optionValue === 'K'){
+                $Ks += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 26){// Carrier Test Question 26
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }   
+            else if($optionValue === 'D'){
+                $Ds += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 27){// Carrier Test Question 27
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'C'){
+                $Cs += 1;
+            }   
+            else if($optionValue === 'B'){
+                $Bs += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 28){// Carrier Test Question 28
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'G'){
+                $Gs += 1;
+            }   
+            else if($optionValue === 'A'){
+                $As += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 29){// Carrier Test Question 29
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'K'){
+                $Ks += 1;
+            }   
+            else if($optionValue === 'I'){
+                $Is += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 30){// Carrier Test Question 30
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'H'){
+                $Hs += 1;
+            }   
+            else if($optionValue === 'E'){
+                $Es += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 31){// Carrier Test Question 31
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'A'){
+                $As += 1;
+            }   
+            else if($optionValue === 'I'){
+                $Is += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 32){// Carrier Test Question 32
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'B'){
+                $Bs += 1;
+            }   
+            else if($optionValue === 'F'){
+                $Fs += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 33){// Carrier Test Question 33
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'G'){
+                $Gs += 1;
+            }   
+            else if($optionValue === 'K'){
+                $Ks += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 34){// Carrier Test Question 34
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'D'){
+                $Ds += 1;
+            }   
+            else if($optionValue === 'K'){
+                $Ks += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 35){// Carrier Test Question 35
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'F'){
+                $Fs += 1;
+            }   
+            else if($optionValue === 'E'){
+                $Es += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 36){// Carrier Test Question 36
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }   
+            else if($optionValue === 'A'){
+                $As += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 37){// Carrier Test Question 37
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'B'){
+                $Bs += 1;
+            }   
+            else if($optionValue === 'A'){
+                $As += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 38){// Carrier Test Question 38
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'B'){
+                $Bs += 1;
+            }   
+            else if($optionValue === 'I'){
+                $Is += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 39){// Carrier Test Question 39
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'H'){
+                $Hs += 1;
+            }   
+            else if($optionValue === 'D'){
+                $Ds += 1;
+            }  
+        }
+        else if($get_submitted_questions_count === 40){// Carrier Test Question 40
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'F'){
+                $Fs += 1;
+            }  
+            else if($optionValue === 'H'){
+                $Hs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 41){// Carrier Test Question 41
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'B'){
+                $Bs += 1;
+            }  
+            else if($optionValue === 'I'){
+                $Is += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 42){// Carrier Test Question 42
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }  
+            else if($optionValue === 'K'){
+                $Ks += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 43){// Carrier Test Question 43
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'C'){
+                $Cs += 1;
+            }  
+            else if($optionValue === 'F'){
+                $Fs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 44){// Carrier Test Question 44
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'H'){
+                $Hs += 1;
+            }  
+            else if($optionValue === 'F'){
+                $Fs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 45){// Carrier Test Question 45
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'I'){
+                $Is += 1;
+            }  
+            else if($optionValue === 'B'){
+                $Bs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 46){// Carrier Test Question 46
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'K'){
+                $Ks += 1;
+            }  
+            else if($optionValue === 'C'){
+                $Cs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 47){// Carrier Test Question 47
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }  
+            else if($optionValue === 'E'){
+                $Es += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 48){// Carrier Test Question 48
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }  
+            else if($optionValue === 'I'){
+                $Is += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 49){// Carrier Test Question 49
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'K'){
+                $Ks += 1;
+            }  
+            else if($optionValue === 'E'){
+                $Es += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 50){// Carrier Test Question 50
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'F'){
+                $Fs += 1;
+            }  
+            else if($optionValue === 'H'){
+                $Hs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 51){// Carrier Test Question 51
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'B'){
+                $Bs += 1;
+            }  
+            else if($optionValue === 'C'){
+                $Cs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 52){// Carrier Test Question 52
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'I'){
+                $Is += 1;
+            }  
+            else if($optionValue === 'K'){
+                $Ks += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 53){// Carrier Test Question 53
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'D'){
+                $Ds += 1;
+            }  
+            else if($optionValue === 'F'){
+                $Fs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 54){// Carrier Test Question 54
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'D'){
+                $Ds += 1;
+            }  
+            else if($optionValue === 'C'){
+                $Cs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 55){// Carrier Test Question 55
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'E'){
+                $Es += 1;
+            }  
+            else if($optionValue === 'F'){
+                $Fs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 56){// Carrier Test Question 56
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'E'){
+                $Es += 1;
+            }  
+            else if($optionValue === 'C'){
+                $Cs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 57){// Carrier Test Question 57
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'K'){
+                $Ks += 1;
+            }  
+            else if($optionValue === 'I'){
+                $Is += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 58){// Carrier Test Question 58
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }  
+            else if($optionValue === 'H'){
+                $Hs += 1;
+            }    
+        }
+        else if($get_submitted_questions_count === 59){// Carrier Test Question 59
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }  
+            else if($optionValue === 'I'){
+                $Is += 1;
+            }    
+        }
+        
+        else if($get_submitted_questions_count === 60){// Carrier Test Question 60 Last
+            $IsCorrect = 0; 
+            $optionValue = $check_right_answer->label;
+            if($optionValue === 'J'){
+                $Js += 1;
+            }  
+            else if($optionValue === 'K'){
+                $Ks += 1;
+            }    
+            $A = $As/11;
+            $B = $Bs/11;
+            $C = $Cs/11;
+            $D = $Ds/11;
+            $E = $Es/11;
+            $F = $Fs/10;
+            $G = $Gs/10;
+            $H = $Hs/12;
+            $I = $Is/11;
+            $J = $Js/11;
+            $K = $Ks/11;
+        }
+        $check_user_attempt->As = $As;
+        $check_user_attempt->Bs = $Bs;
+        $check_user_attempt->Cs = $Cs;
+        $check_user_attempt->Ds = $Ds;
+        $check_user_attempt->Es = $Es;
+        $check_user_attempt->Fs = $Fs;
+        $check_user_attempt->Gs = $Gs;
+        $check_user_attempt->Hs = $Hs;
+        $check_user_attempt->Is = $Is;
+        $check_user_attempt->Js = $Js;
+        $check_user_attempt->Ks = $Ks;
+        $check_user_attempt->A = $A;
+        $check_user_attempt->B = $B;
+        $check_user_attempt->C = $C;
+        $check_user_attempt->D = $D;
+        $check_user_attempt->E = $E;
+        $check_user_attempt->F = $F;
+        $check_user_attempt->G = $G;
+        $check_user_attempt->H = $H;
+        $check_user_attempt->I = $I;
+        $check_user_attempt->J = $J;
+        $check_user_attempt->K = $K;
     }
             $check_user_attempt->update();
             // dd($IsCorrect);

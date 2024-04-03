@@ -44,7 +44,7 @@
                     <tr>
                         <th>Question</th>
                         <th>Answer</th>
-                        <th>Is Correct</th>
+                        {{-- <th>Is Correct</th> --}}
                     </tr>
                     <?php  foreach ($checkTestSubmissions as $key => $submission) {?>
                     <tr>
@@ -68,14 +68,7 @@
                             }
                             echo  $optionLabel.': '.$option;
                             ?></td>
-                        <td>
-                            <?php
-                                if($submission->is_correct){?>
-                                <i class="fa fa-check" style="color: #35f500;"></i>
-                                <?php } else{ ?>
-                                    <i class="fa fa-x" style="color: #ff0000;"></i>
-                                    <?php }  ?>
-                        </td>
+                   
                     </tr>
                     <?php } } ?>
                 </table>

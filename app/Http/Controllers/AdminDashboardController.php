@@ -8,6 +8,7 @@ use App\Models\EndUser;
 use App\Models\SiteConfig;
 use App\Models\Quiz;
 use App\Models\TestSubmission;
+use App\Models\TestAttempt;
 use App\Models\QuizQuestion;
 use App\Models\QuizCredit;
 use App\Models\Payment;
@@ -1215,8 +1216,9 @@ public function ajaxQuizListUser($id = null){
         if($test_id == 1){     //Personality Test
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->get();
-        
-            return view('admin.quiz.showPersonalityTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
+            $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->first();
+            return view('admin.quiz.showPersonalityTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 2){ //EmotionalIntelligenceTest
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)

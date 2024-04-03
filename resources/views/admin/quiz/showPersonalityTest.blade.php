@@ -42,7 +42,7 @@
                     <tr>
                         <th>Question</th>
                         <th>Answer</th>
-                        <th>Is Correct</th>
+                        {{-- <th>Is Correct</th> --}}
                     </tr>
                   <?php  foreach ($checkTestSubmissions as $key => $submission) {?>
                     <tr>
@@ -66,14 +66,7 @@
                          }
                          echo  $optionLabel.': '.$option;
                          ?></td>
-                        <td>
-                            <?php
-                            if($submission->is_correct){?>
-                            <i class="fa fa-check" style="color: #35f500;"></i>
-                            <?php } else{ ?>
-                                <i class="fa fa-x" style="color: #ff0000;"></i>
-                                <?php }  ?>
-                        </td>
+                      
                     </tr>
                     <?php } } ?>
                 </table>
@@ -81,7 +74,25 @@
                     <!-- This table will be populated dynamically based on the data length -->
                 </table>
         
-              
+              <br>
+                <?php if($checkTestAttempt != null){  ?>  
+                    <div>
+                        <H4>EI: <B><?php echo $checkTestAttempt['EI'] ?></B></H4>
+                </div>
+                <div>
+                    <H4>SN: <B><?php echo $checkTestAttempt['SN'] ?></B></H4>
+                </div>
+                <div>
+                    <H4>TF: <B><?php echo $checkTestAttempt['TF'] ?></B></H4>
+                </div>
+                <div>
+                    <H4>JP: <B><?php echo $checkTestAttempt['JP'] ?></B></H4>
+                </div>
+                <div>
+                    <H4>TYPE: <B><?php echo $checkTestAttempt['Personality_Report_Type'] ?></B></H4>
+                </div>
+            
+                    <?php } ?>
             </div>
         </div>
     </div>
