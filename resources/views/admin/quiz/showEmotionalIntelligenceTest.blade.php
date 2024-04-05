@@ -79,6 +79,58 @@
              
             </div>
         </div>
+
+
+
+        <br>
+        <br>
+        <br>
+        <?php if($checkTestAttempt != null){  ?>  
+            <div style="margin-left: 25px">
+                <div>
+                    <H4>Self Awareness: <B><?php
+                    $percentage = $checkTestAttempt['self_awareness_percent'];
+                    $level = $checkTestAttempt['self_awareness_level'];
+                         echo $percentage.'%('.$level.')';
+                          ?></B></H4>
+                </div>
+                <div>
+                    <H4>Self Confidence: <B><?php
+                    $percentage = $checkTestAttempt['self_confidence_percent'];
+                    $level = $checkTestAttempt['self_confidence_level'];
+                         echo $percentage.'%('.$level.')';
+                          ?></B></H4>
+                </div>
+                <div>
+                    <H4>Self Control: <B><?php
+                    $percentage = $checkTestAttempt['self_control_percent'];
+                    $level = $checkTestAttempt['self_control_level'];
+                         echo $percentage.'%('.$level.')';
+                          ?></B></H4>
+                </div>
+                <div>
+                    <H4>Empathy: <B><?php
+                    $percentage = $checkTestAttempt['empaty_percent'];
+                    $level = $checkTestAttempt['empathy_level'];
+                         echo $percentage.'%('.$level.')';
+                          ?></B></H4>
+                </div>
+                <div>
+                    <H4>Motivation: <B><?php
+                    $percentage = $checkTestAttempt['motivation_percent'];
+                    $level = $checkTestAttempt['motivation_level'];
+                         echo $percentage.'%('.$level.')';
+                          ?></B></H4>
+                </div>
+                <div>
+                    <H4>Social Competence: <B><?php
+                    $percentage = $checkTestAttempt['social_competence_percent'];
+                    $level = $checkTestAttempt['social_competence_level'];
+                         echo $percentage.'%('.$level.')';
+                          ?></B></H4>
+                </div>
+            </div>
+            <?php }  ?>   
     </div>
 </div>
 <!-- end of col-->

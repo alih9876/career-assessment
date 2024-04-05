@@ -207,11 +207,7 @@
                     confirmButtonText: 'Yes, delete it!'
                 }).then(function(){
 
-                        swal(
-                            'Deleted!',
-                            'User has been deleted.',
-                            'success'
-                        )
+                       
                         let data = {
                             'id' : _self.data('id'),
                             "_token": $('meta[name="csrf-token"]').attr('content'),
@@ -225,7 +221,11 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success:function(data) {
-                                $("#msg").html(data.msg);
+                                swal(
+                            'Deleted!',
+                            'User has been deleted.',
+                            'success'
+                        )
                             }
                             }).always(function (data) {
                                 $('#user_datatable').DataTable().draw(false);

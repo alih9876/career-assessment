@@ -88,13 +88,32 @@ class AdminDashboardController extends Controller
 
     public function destroyuser(Request $request)
     {
+        $userCredits = QuizCredit::where('user_id',$request->id)->get();   
+        $userAttempts = TestAttempt::where('user_id',$request->id)->get();   
+        $userSubmissions = TestSubmission::where('user_id',$request->id)->get();   
+        if(!$userSubmissions->isEmpty()){
+            foreach ($userSubmissions as $key => $submission) {
+             $submission->delete();
+            }
+        }
+        if(!$userAttempts->isEmpty()){
+            foreach ($userAttempts as $key => $attempt) {
+             $attempt->delete();
+            }
+        }
+        if(!$userCredits->isEmpty()){
+            foreach ($userCredits as $key => $credit) {
+             $credit->delete();
+            }
+        }
+    
         $user = EndUser::find($request->id);    
         if($user){
              if($user->delete()){
                 
                 return response()->json([
                     'success' => true,
-                    'message' => 'User Deleted Successfully!'
+                    'message' => 'User Deeted Successfully!'
                 ]);
              } 
             
@@ -1217,52 +1236,63 @@ public function ajaxQuizListUser($id = null){
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->get();
             $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
-            ->where('credit_id',$credit_id)->first();
+            ->where('credit_id',$credit_id)->where('is_complete',1)->first();
             return view('admin.quiz.showPersonalityTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 2){ //EmotionalIntelligenceTest
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->get();
+            $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('is_complete',1)->first();
             // dd($checkTestSubmissions);
-            return view('admin.quiz.showEmotionalIntelligenceTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
+            return view('admin.quiz.showEmotionalIntelligenceTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 3){ //Visual Reasoning Test
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->get();
-
-            return view('admin.quiz.showVisualReasoningTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
+            $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('is_complete',1)->first();
+            return view('admin.quiz.showVisualReasoningTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 4){  //Figure Work Test
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->get();
-
-            return view('admin.quiz.showFigureWorkTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
+            $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('is_complete',1)->first();
+            return view('admin.quiz.showFigureWorkTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 5){  //Numerical Reasoning Test
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->get();
-
-            return view('admin.quiz.showNumericalReasoningTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
+            $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('is_complete',1)->first();
+            return view('admin.quiz.showNumericalReasoningTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 6){  //Spatial Recognition Test
             // $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             // ->where('credit_id',$credit_id)->get();
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->groupBy('question_id')->get();
-            return view('admin.quiz.showSpatialRecognitionTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
+            $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('is_complete',1)->first();
+            return view('admin.quiz.showSpatialRecognitionTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 7){ //Three Dimensional (3-D) Test
             // $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             // ->where('credit_id',$credit_id)->get();
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->groupBy('question_id')->get();
+            $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('is_complete',1)->first();
             // dd($checkTestSubmissions);
-            return view('admin.quiz.showThreeDimensionalTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
+            return view('admin.quiz.showThreeDimensionalTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 8){ //Career Test
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->get();
-            return view('admin.quiz.showCareerTest',compact('checkTestSubmissions','user_id','slug','baseUrl','site_config_settings'));
+            $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('is_complete',1)->first();
+            return view('admin.quiz.showCareerTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 9){ //Core Values Test
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)

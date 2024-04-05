@@ -86,6 +86,23 @@
                 </table>
             </div>
         </div>
+
+        <br>
+        <br>
+        <br>
+        <?php if($checkTestAttempt != null){  ?>  
+            <div style="margin-left: 25px">
+                <div>
+                    <H4>Total Percentage: <B><?php
+                    $percentage = $checkTestAttempt['vr_percent'];
+                    $level = $checkTestAttempt['vr_level'];
+                         echo $percentage.'%('.$level.')';
+                          ?></B></H4>
+                </div>
+        
+            </div>
+            <?php }  ?>   
+
     </div>
 </div>
 <!-- end of col-->

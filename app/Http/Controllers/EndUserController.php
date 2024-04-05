@@ -641,6 +641,7 @@ Password:  ".$random_password."";
          
          
       
+
             if($test_id !== 6 && $test_id !== 7){ 
                 $test = new TestSubmission;
                 $test->test_id = $test_id;
@@ -1473,6 +1474,12 @@ Password:  ".$random_password."";
                 $empathyLevel = null;
                 $motivationLevel = null;
                 $socialCompetenceLevel = null;
+                $selfAwarenessPercentage = null;
+                $selfConfidencePercentage = null;
+                $selfControlPercentage = null;
+                $empathyPercentage = null;
+                $motivationPercentage = null;
+                $socialCompetencePercentage = null;
                 $eiLevel = null;
                 if($selfConfidence == null){
                     $selfConfidence = 0;
@@ -1676,6 +1683,7 @@ Password:  ".$random_password."";
                     $optionValue = (int)$optionValue;
                     $socialCompetence += $optionValue;
 
+                
                    if($selfAwareness < 18){
                         $selfAwarenessLevel = "Low";
                    }
@@ -1749,6 +1757,13 @@ Password:  ".$random_password."";
                     }
 
 
+                    $selfAwarenessPercentage = ($selfAwareness/25)*100;
+                    $selfConfidencePercentage = ($selfConfidence/25)*100;
+                    $selfControlPercentage = ($selfControl/25)*100;
+                    $empathyPercentage = ($empaty/25)*100;
+                    $motivationPercentage = ($motivation/25)*100;
+                    $socialCompetencePercentage = ($socialCompetence/25)*100;
+
                 }
                 $eiTotal = $selfAwareness+$selfConfidence+$selfControl+$empaty+$motivation+$socialCompetence;
                 $check_user_attempt->self_awareness = $selfAwareness;
@@ -1765,12 +1780,19 @@ Password:  ".$random_password."";
                 $check_user_attempt->motivation_level = $motivationLevel;
                 $check_user_attempt->social_competence_level = $socialCompetenceLevel;
                 $check_user_attempt->ei_level = $eiLevel;
+                $check_user_attempt->self_awareness_percent = $selfAwarenessPercentage;
+                $check_user_attempt->self_confidence_percent = $selfConfidencePercentage;
+                $check_user_attempt->self_control_percent = $selfControlPercentage;
+                $check_user_attempt->empaty_percent = $empathyPercentage;
+                $check_user_attempt->motivation_percent = $motivationPercentage;
+                $check_user_attempt->social_competence_percent = $socialCompetencePercentage;
             }
             else if($test_id === 3){   // Visual Test
                 $vrObtained = $check_user_attempt->vr_obtained;
                 $vrTotal = 24;
                 $vrReportLevel = null;
                 $vrLevel = null;
+                $vrPercent = null;
                 if($vrObtained == null){
                     $vrObtained = 0;
                 }
@@ -2033,12 +2055,13 @@ Password:  ".$random_password."";
                    else{
                     $vrLevel = "High";
                     }
-                
+                    $vrPercent = ($vrObtained/$vrTotal)*100;
                 }
                 $check_user_attempt->vr_obtained = $vrObtained;
                 $check_user_attempt->vr_total = $vrTotal;
                 $check_user_attempt->vr_report_level = $vrReportLevel;
                 $check_user_attempt->vr_level = $vrLevel;
+                $check_user_attempt->vr_percent = $vrPercent;
             }
             else if($test_id === 4){   //FIgure WORK TEST
                   
@@ -2046,6 +2069,7 @@ Password:  ".$random_password."";
                     $fwTotal = 30;
                     $fwReportLevel = null;
                     $fwLevel = null;
+                    $fwPercent = null;
                     if($fwObtained == null){
                         $fwObtained = 0;
                     }
@@ -2339,12 +2363,13 @@ Password:  ".$random_password."";
                        else{
                         $fwLevel = "High";
                         }
-                    
+                    $fwPercent = ($fwObtained/$fwTotal)*100;
                     }
                     $check_user_attempt->fw_obtained = $fwObtained;
                     $check_user_attempt->fw_total = $fwTotal;
                     $check_user_attempt->fw_report_level = $fwReportLevel;
                     $check_user_attempt->fw_level = $fwLevel;
+                    $check_user_attempt->fw_percent = $fwPercent;
             }
         else if($test_id === 5){   //Numerical TEST
                   
@@ -2352,6 +2377,7 @@ Password:  ".$random_password."";
                 $nrTotal = 20;
                 $nrReportLevel = null;
                 $nrLevel = null;
+                $nrPercent = null;
                 if($nrObtained == null){
                     $nrObtained = 0;
                 }
@@ -2535,7 +2561,7 @@ Password:  ".$random_password."";
                     else{
                         $IsCorrect = 0; 
                     }
-
+                  
                    if($nrObtained < 11){
                         $nrReportLevel = "Low";
                    }
@@ -2555,12 +2581,13 @@ Password:  ".$random_password."";
                    else{
                     $nrLevel = "High";
                     }
-                
+                    $nrPercent = ($nrObtained/$nrTotal)*100;
                 }
                 $check_user_attempt->nr_obtained = $nrObtained;
                 $check_user_attempt->nr_total = $nrTotal;
                 $check_user_attempt->nr_report_level = $nrReportLevel;
                 $check_user_attempt->nr_level = $nrLevel;
+                $check_user_attempt->nr_percent = $nrPercent;
         }
     else if($test_id === 6){   //Spatial TEST
                   
@@ -2568,6 +2595,7 @@ Password:  ".$random_password."";
             $spatialTotal = 65;
             $spatialReportLevel = null;
             $spatialLevel = null;
+            $spatialPercent = null;
             if($spatialObtained == null){
                 $spatialObtained = 0;
             }
@@ -3325,7 +3353,7 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
 
-
+         
                 if($spatialObtained < 34){
                     $spatialReportLevel = "Low";
                }
@@ -3345,13 +3373,14 @@ Password:  ".$random_password."";
                else{
                 $spatialLevel = "High";
                 }
-
+                $spatialPercent = ($spatialObtained/$spatialTotal)*100;
             }
 
             $check_user_attempt->spatial_obtained = $spatialObtained;
             $check_user_attempt->spatial_total = $spatialTotal;
             $check_user_attempt->spatial_report_level = $spatialReportLevel;
             $check_user_attempt->spatial_level = $spatialLevel;
+            $check_user_attempt->spatial_percent = $spatialPercent;
     }
     else if($test_id === 7){   //3D TEST
                   
@@ -3359,6 +3388,7 @@ Password:  ".$random_password."";
         $threeTotal = 30;
         $threeReportLevel = null;
         $threeLevel = null;
+        $threePercent = null;
         if($threeObtained == null){
             $threeObtained = 0;
         }
@@ -3761,7 +3791,7 @@ Password:  ".$random_password."";
                 }
                    $test_three_d->save();
             }
-           
+      
             if($threeObtained < 16){
                 $threeReportLevel = "Low";
            }
@@ -3781,12 +3811,13 @@ Password:  ".$random_password."";
            else{
             $threeLevel = "High";
             }
-
+            $threePercent = ($threeObtained/$threeTotal)*100;
         }
         $check_user_attempt->three_d_obtained = $threeObtained;
         $check_user_attempt->three_d_total = $threeTotal;
         $check_user_attempt->three_d_report_level = $threeReportLevel;
         $check_user_attempt->three_d_level = $threeLevel;
+        $check_user_attempt->three_d_percent = $threePercent;
     }
     else if($test_id === 8){   // Carrier Test
         $As = $check_user_attempt->As;
@@ -4480,6 +4511,9 @@ Password:  ".$random_password."";
         $check_user_attempt->I = $I;
         $check_user_attempt->J = $J;
         $check_user_attempt->K = $K;
+    }
+    else if($test_id === 9){// Core Value Test
+        $IsCorrect = 0;
     }
             $check_user_attempt->update();
             // dd($IsCorrect);

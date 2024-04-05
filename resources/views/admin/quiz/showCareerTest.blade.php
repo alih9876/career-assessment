@@ -75,11 +75,93 @@
                 <table id="second-ans-col" class="second-column">
                     <!-- This table will be populated dynamically based on the data length -->
                 </table>
+
+            
+
             </div>
+            
+        </div>
+        <br>
+        <br>
+        <br>
+        <?php if($checkTestAttempt != null){  ?>  
+    <div style="margin-left: 25px">
+            <div>
+                <H4>A: <B><?php
+                $numberFloat = (float)$checkTestAttempt['A'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr
+                      ?></B></H4>
+        </div>
+        <div>
+            <H4>B: <B><?php   $numberFloat = (float)$checkTestAttempt['B'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>C: <B><?php   $numberFloat = (float)$checkTestAttempt['C'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>D: <B><?php   $numberFloat = (float)$checkTestAttempt['D'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>E: <B><?php  $numberFloat = (float)$checkTestAttempt['E'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>F: <B><?php  $numberFloat = (float)$checkTestAttempt['F'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>J: <B><?php   $numberFloat = (float)$checkTestAttempt['J'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>H: <B><?php   $numberFloat = (float)$checkTestAttempt['H'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>I: <B><?php   $numberFloat = (float)$checkTestAttempt['I'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>J: <B><?php   $numberFloat = (float)$checkTestAttempt['J'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
+        </div>
+        <div>
+            <H4>K: <B><?php   $numberFloat = (float)$checkTestAttempt['K'];
+                $roundedNumber = round($numberFloat, 2);
+                $roundedStr = number_format($roundedNumber, 2);
+                     echo $roundedStr ?></B></H4>
         </div>
     </div>
+            <?php } ?>
+    </div>
+    
 </div>
 <!-- end of col-->
+
+
 </div> @endsection @section('page-js') <script src="{{asset('assets/js/vendor/echarts.min.js')}}"></script>
 <script src="{{asset('assets/js/es5/echart.options.min.js')}}"></script>
 <script src="{{asset('assets/js/vendor/datatables.min.js')}}"></script>
