@@ -72,4 +72,7 @@ Route::get('/', function () {
     Route::get('/admin/user/view_credit/{id}', [AdminDashboardController::class,'viewUserCredit'])->name('admin.user.view.credit');
     Route::get('/admin/user_credits/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListUserCredits'])->name('admin.ajax.list.user_credits');
 
+    Route::get('/admin/user/view_all_credits/{id}', [AdminDashboardController::class,'viewUserAllCredit'])->name('admin.user.view.all_credits');
+    Route::get('/admin/user_all_credits/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListUserAllCredits'])->name('admin.ajax.list.user_all_credits');
+
 // Route::post('/loginn', 'AdminDashboardController@login')->name('loginn');

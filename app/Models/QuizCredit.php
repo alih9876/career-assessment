@@ -40,6 +40,12 @@ class QuizCredit extends Model
     }
 
 
+    public function test_credits()
+    {
+        return $this->hasMany(TestCredit::class,'credit_id');
+    }
+
+
     public function test_submissions()
     {
         return $this->hasMany(TestSubmission::class,'credit_id');

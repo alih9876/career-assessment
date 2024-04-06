@@ -2,6 +2,7 @@
 use App\Models\User;
 use App\Models\Quiz;
 use App\Models\QuestionOption;
+use App\Models\TestCredit;
 use App\Models\TestSubmission;
 use Illuminate\Support\Facades\Cache;
 use Twilio\Rest\Client;
@@ -141,6 +142,15 @@ return null;
 }
 
 
+
+
+function getTestsCount($credit_id)
+{
+    $CheckCountTest = TestCredit::where('credit_id',$credit_id)->get();
+    $CheckCountTestInfo = $CheckCountTest->count();
+    return $CheckCountTestInfo;
+
+}
 
 
 

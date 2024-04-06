@@ -11,6 +11,7 @@ use App\Models\TestSubmission;
 use App\Models\TestAttempt;
 use App\Models\QuizQuestion;
 use App\Models\QuizCredit;
+use App\Models\TestCredit;
 use App\Models\Payment;
 use Carbon\Carbon;
 // use App\Http\Controllers\Controller;
@@ -103,6 +104,12 @@ class AdminDashboardController extends Controller
         }
         if(!$userCredits->isEmpty()){
             foreach ($userCredits as $key => $credit) {
+                $testCredits = TestCredit::where('credit_id',$credit->id)->get();   
+                if(!$testCredits->isEmpty()){
+                    foreach ($testCredits as $key => $tst_credit) {
+                     $tst_credit->delete();
+                    }
+                }
              $credit->delete();
             }
         }
@@ -259,13 +266,25 @@ function showAllQuizQuestions($quiz_id = null){
 
 
 
-function viewUserCredit($user_id = null){
+function viewUserCredit($credit_id = null){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    // $user_credits = Payment::where('user_id',$user_id)->paginate(10);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.users.showAllCredits',compact('credit_id','slug','baseUrl','site_config_settings'));
+}
+
+
+
+function viewUserAllCredit($user_id = null){
     $slug = 1;
     $baseUrl = URL::to('/');
     $user_credits = Payment::where('user_id',$user_id)->paginate(10);
     $site_config_settings = SiteConfig::all();
-    return view('admin.users.showAllCredits',compact('user_credits','user_id','slug','baseUrl','site_config_settings'));
+    // return view('admin.users.showAllCredits',compact('user_credits','user_id','slug','baseUrl','site_config_settings'));
+    return view('admin.users.showAllUserCredits',compact('user_credits','user_id','slug','baseUrl','site_config_settings'));
 }
+
 
 
 
@@ -315,14 +334,14 @@ public function ajaxListUser($id = null){
         }
     })
 
-
+    // <a href="'.route('admin.user.view.credit',$user->id).'" class="badge badge-primary">View Credits</a>
     ->addColumn('action', function(EndUser $user){  
         return '<div style="color:white"> 
         <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
         <a href="'.route('admin.user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
         <a data-id='.$user->id.' href="#" class="badge badge-danger delete-user">Delete</a>
         <a href="'.route('admin.user.assign.credit',$user->id).'" class="badge badge-primary">Assign Credit</a>
-        <a href="'.route('admin.user.view.credit',$user->id).'" class="badge badge-primary">View Credits</a>
+        <a href="'.route('admin.user.view.all_credits',$user->id).'" class="badge badge-primary">View Credits</a>
          
             <div>';
 
@@ -586,16 +605,53 @@ public function ajaxListSettings($id = null){
 
 
 
-    public function ajaxListUserCredits($user_id = null){
-        // $quiz = Quiz::orderBy('id','desc');
-        $quiz = QuizCredit::where('user_id',$user_id)->orderBy('id','desc');
+    public function ajaxListUserCredits($credit_id = null){
+        $userCredit = QuizCredit::where('id',$credit_id)->first();
+        $user_id = $userCredit->user_id;
+        // $quiz = QuizCredit::where('user_id',$user_id)->orderBy('id','desc');
+        $quiz = TestCredit::where('credit_id',$credit_id)->orderBy('id','desc');
         return Datatables::of($quiz)
-        ->addColumn('quiz', function(QuizCredit $quiz){
+        ->addColumn('quiz', function(TestCredit $quiz){
             return '<div style="color:black">
-            '.$quiz->quiz->title.'
+            '.$quiz->test->title.'
             <div>
             ';
         })
+        ->addColumn('action', function(TestCredit $quiz) use($user_id){  
+            return '<div style="color:white"> 
+            <a href="'.route('admin.quiz.view.user.test_answer',[
+                'id' => $quiz->test_id,
+                'id2' => $quiz->credit_id,
+                'id3' => $user_id
+            ]).'" class="badge badge-primary">View Answers</a>
+             
+                <div>';
+    
+        
+        })
+    
+
+    
+        ->rawColumns(['quiz','action'])
+    
+        
+        ->make(true);
+    }
+
+
+
+    
+    public function ajaxListUserAllCredits($user_id = null){
+        // $quiz = Quiz::orderBy('id','desc');
+        $quiz = QuizCredit::where('user_id',$user_id)->orderBy('id','desc');
+        return Datatables::of($quiz)
+        ->addColumn('credit', function(QuizCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->id.'
+            <div>
+            ';
+        })
+    
         ->addColumn('used', function(QuizCredit $quiz){
             if($quiz->used){
             return '<div style="color:black">
@@ -610,8 +666,8 @@ public function ajaxListSettings($id = null){
             ';  
             }
         })
-        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
-    
+     
+
         ->addColumn('free', function(QuizCredit $quiz){
             if($quiz->free){
             return '<div style="color:black">
@@ -627,6 +683,18 @@ public function ajaxListSettings($id = null){
             }
         })
 
+        ->addColumn('total_test', function(QuizCredit $quiz){
+            $CheckCountTest = TestCredit::where('credit_id',$quiz->id)->get();
+            $CheckCountTestInfo = $CheckCountTest->count();
+            return '<div style="color:black">
+            '.$CheckCountTestInfo.'
+            <div>
+            ';
+        })
+
+        // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
+    
+
         ->addColumn('created_by', function(QuizCredit $quiz){
             return '<div style="color:black">
             '.$quiz->creator->name.'
@@ -635,11 +703,19 @@ public function ajaxListSettings($id = null){
         })
 
     
-        ->rawColumns(['created_by','used','free','quiz'])
+        ->addColumn('action', function(QuizCredit $quiz){  
+            return '<div style="color:white"> 
+            <a href="'.route('admin.user.view.credit',$quiz->id).'" class="badge badge-primary">View Credit Tests</a>
+         
+        <div>';  
+        })
+
+        ->rawColumns(['created_by','used','free','total_test','credit','action'])
     
         
         ->make(true);
     }
+
 
 
 
@@ -730,14 +806,18 @@ public function storeCredit(Request $request){
         $updated_amount = null;
     }
     $created_by = Auth::id();
+    $credit = QuizCredit::create([
+        'user_id'  => $end_user_id,
+        'used' => 0,
+        'free'  => $free_credit,
+        'created_at'=>Carbon::now(),
+        'created_by'=>$created_by,
+    ]);
     foreach ($selected_quiz as $key => $quiz_id) {
-        $credit = QuizCredit::create([
-            'quiz_id'  => (int)$quiz_id,
-            'user_id'  => $end_user_id,
-            'used' => 0,
-            'free'  => $free_credit,
+        $test_credit = TestCredit::create([
+            'test_id'  => (int)$quiz_id,
+            'credit_id'  => $credit->id,
             'created_at'=>Carbon::now(),
-            'created_by'=>$created_by,
         ]);
     }
     if($free_credit == null || !$free_credit){
@@ -1101,7 +1181,7 @@ public function ajaxQuizListUser($id = null){
         return Datatables::of($user)
         ->addColumn('name', function(EndUser $user){
             return '<div style="color:white">
-            <a href="'.route('admin.quiz.view.user.submission',$user->id).'">'.$user->name.'</a>
+            <a href="'.route('admin.user.view.all_credits',$user->id).'">'.$user->name.'</a>
             <div>
             ';
         })
@@ -1129,9 +1209,13 @@ public function ajaxQuizListUser($id = null){
     
         ->addColumn('action', function(EndUser $user){  
             return '<div style="color:white"> 
-            <a href="'.route('admin.quiz.view.user.submission',$user->id).'" class="badge badge-primary">View Submissions</a>
+            <a href="'.route('admin.user.view.all_credits',$user->id).'" class="badge badge-primary">View Submissions</a>
              
                 <div>';
+                // return '<div style="color:white"> 
+                // <a href="'.route('admin.quiz.view.user.submission',$user->id).'" class="badge badge-primary">View Submissions</a>
+                 
+                //     <div>';
     
         
         })
@@ -1248,8 +1332,10 @@ public function ajaxQuizListUser($id = null){
             return view('admin.quiz.showEmotionalIntelligenceTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));
         }
         elseif($test_id == 3){ //Visual Reasoning Test
+      
             $checkTestSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->get();
+        
             $checkTestAttempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)
             ->where('credit_id',$credit_id)->where('is_complete',1)->first();
             return view('admin.quiz.showVisualReasoningTest',compact('checkTestSubmissions','checkTestAttempt','user_id','slug','baseUrl','site_config_settings'));

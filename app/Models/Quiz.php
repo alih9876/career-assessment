@@ -29,6 +29,11 @@ class Quiz extends Model
         return $this->hasMany(QuizQuestion::class,'quiz_id');
     }
 
+    public function test_credits()
+    {
+        return $this->hasMany(TestCredit::class,'quiz_id');
+    }
+
     public function quiz_credits()
     {
         return $this->hasMany(QuizCredit::class,'quiz_id');

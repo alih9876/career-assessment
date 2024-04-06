@@ -7,7 +7,7 @@
     <div class="container">
         <div class="row">
             <div class="col-sm">
-                <h1>User Credits</h1>
+                <h1>Credit Tests</h1>
             </div>
           
         </div>
@@ -28,16 +28,13 @@
                                          <div class="table-responsive">
                                             <input type="hidden" name="slug" id="slug" value="{{$slug}}">
                                             <input type="hidden" name="base_url" id="base_url" value="{{$baseUrl}}">
-                                            <input type="hidden" name="user_id" id="user_id" value="{{$user_id}}">
+                                            <input type="hidden" name="credit_id" id="credit_id" value="{{$credit_id}}">
                                             <table id="user_credit_datatable" class="display table table-striped table-bordered" style="width:100%">
                                                 <thead>
                                                     <tr>
                                                         <th>Id</th>
-                                                        <th>Quiz</th>
-                                                        <th>Used</th>
-                                                        <th>Free</th>
-                                                        <th>Created By</th>
-                                                        {{-- <th>Action</th> --}}
+                                                        <th>Test</th>
+                                                        <th>Action</th>
                                                     </tr>
                                                 </thead>
                                                
@@ -159,7 +156,7 @@
     <script>
         $(document).ready(function() {
             var slug = $('#slug').val();
-            var user_id = $('#user_id').val();
+            var credit_id = $('#credit_id').val();
             var base_url = $('#base_url').val();
         //   alert(base_url)
           $('#user_credit_datatable').DataTable({
@@ -169,16 +166,13 @@
                 responsive: true,
                 autoWidth:false,
                 
-                ajax: base_url+'/admin/user_credits/Ajaxlist/'+user_id,
+                ajax: base_url+'/admin/user_credits/Ajaxlist/'+credit_id,
     
     
                 columns: [
                 { data: 'id', name: 'id' },
                 { data: 'quiz', name: 'quiz' },
-                { data: 'used', name: 'used' },
-                { data: 'free', name: 'free' },
-                { data: 'created_by', name: 'created_by' },
-                // { data: 'action', name: 'action' },
+                { data: 'action', name: 'action' },
                 ],
     
                 dom: 'lfrBtip',

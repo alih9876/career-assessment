@@ -172,12 +172,13 @@
                                 <table class="table table-bordered text-center">
                                     <thead>
                                         <tr>
-                                            <th scope="col">#</th>
-                                            <th>User</th>
-                                            <th>Quiz</th>
+                                            {{-- <th scope="col">#</th> --}}
+                                            <th>Credit</th>
                                             <th>Used</th>
                                             <th>Free</th>
+                                            <th>Total Tests</th>
                                             <th>Created By</th>
+                                            <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -186,9 +187,9 @@
                                         @endphp
                                          @foreach ($credits as $credit)
                                         <tr>
-                                            <th scope="row">{{++$i}}</th>
-                                            <td>{{$credit->user->name}}</td>
-                                            <td>{{$credit->quiz->title}}</td>
+                                            {{-- <th scope="row">{{++$i}}</th> --}}
+                                            <td>{{$credit->id}}</td>
+                    
                                             <td><?php
                                                 if( $credit->used){
                                                     $ans = "Yes";
@@ -210,7 +211,17 @@
                                                 ?>
                                             {{$ans}}
                                             </td>
+                                            <td>
+                                                {{
+                                                    $TestCount = getTestsCount($credit->id);
+                                                }}
+                                            </td>
                                             <td>{{$credit->creator->name}}</td>
+                                            <td>
+                                                <a href="{{route('admin.user.view.credit',$credit->id)}}" class="text-success mr-2">
+                                                    <i class="nav-icon fa fa-eye font-weight-bold"></i>
+                                                </a> 
+                                            </td>
                                         
                                         </tr>
                                         @endforeach

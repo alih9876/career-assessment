@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\EndUser;
 use App\Models\Quiz;
 use App\Models\TestAttempt;
+use App\Models\TestCredit;
 use App\Models\TestSubmission;
 use App\Models\QuizCredit;
 use App\Models\QuizQuestion;
@@ -234,10 +235,21 @@ Password:  ".$random_password."";
                 return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
             }
 
-            $check_test_credit = QuizCredit::where('id',$credit_id)->where('quiz_id',$test_id)->where('user_id',$user_id)->first();
+
+            //////////////////////
+            $check_test_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->first();
             if($check_test_credit == null){
+                return response(['status' => 0,'message'=>__('Invalid Credit For Current User',[],$lang)]);  
+            }
+            else{
+            $check_test_credit_user = TestCredit::where('test_id',$test_id)->where('credit_id',$credit_id)->first();
+             if($check_test_credit_user == null){
                 return response(['status' => 0,'message'=>__('Invalid Credit For Current Test',[],$lang)]);  
             }
+            }
+
+/////////////////////////////////////////////
+
 
             $check_attempt = TestAttempt::where('user_id',$user_id)->where('test_id',$test_id)->where('credit_id',$credit_id)->first();
             if($check_attempt){
@@ -274,11 +286,12 @@ Password:  ".$random_password."";
             $test->questions_submitted =  0;
             $test->save();
        
-            $check_quiz->used = 1;
-            $check_quiz->update();
-
+            // $check_quiz->used = 1;
+            // $check_quiz->update();
             $result = $this->getTestQuestionLists($request);
-            // dd($result->original['data']);
+        //   dd($result);
+
+          
             return response(['status' => 1,'attempt_id'=>$test->id,'total_questions'=>$totalTestQuestions,'data'=> $result->original['data']]);  
         
         } catch (\Throwable $th) {
@@ -293,6 +306,7 @@ Password:  ".$random_password."";
     {
         try {
             $lang = get_lang($request);
+        
             $messages = [
                 'test_id.required' => __('The Test_id field is required',[],$lang),
                 'test_id.numeric' => __('The Test_id field must be numeric',[],$lang),
@@ -310,15 +324,25 @@ Password:  ".$random_password."";
             if($check_quiz_exists == null){
                 return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
             }
-            $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
-            if($check_quiz == null){
+            $check_user = QuizCredit::where('user_id',$user_id)->latest()->first();
+            if($check_user == null){
                 return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
             }
+            else{
+            $CreditID = $check_user->id;
+            $check_user_credit = TestCredit::where('credit_id',$CreditID)->where('test_id',$test_id)->latest()->first();
+               if($check_user_credit == null){
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+                }
+            }
+
             $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
             if( $check_quiz_questions->isEmpty()){
                 return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
             }
+       
             $testType=$check_quiz_exists->test_type;
+                // return response(['status' => 0,'message'=>__( "AASDSDAS",[],$lang)]);  
             foreach ($check_quiz_questions as $key => $question) {
                 $check_question_options = QuestionOption::where('question_id',$question->id)->get();
                 $options_array = array();
@@ -4669,10 +4693,24 @@ Password:  ".$random_password."";
                 return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
             }
          
-            $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
-            if($check_quiz == null){
+            // $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
+            // if($check_quiz == null){
+            //     return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+            // }
+
+
+            $check_user = QuizCredit::where('user_id',$user_id)->latest()->first();
+            if($check_user == null){
                 return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
             }
+            else{
+            $CreditID = $check_user->id;
+            $check_user_credit = TestCredit::where('credit_id',$CreditID)->where('test_id',$test_id)->latest()->first();
+               if($check_user_credit == null){
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+                }
+            }
+
             $getTestType = $check_quiz_exists->test_type; 
             // return response(['status' => 1,'data'=>$getTestType]);  
             // $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
