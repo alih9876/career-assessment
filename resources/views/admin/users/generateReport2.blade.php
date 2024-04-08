@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <!-- <link href="./assets/css/style.css" rel="stylesheet" /> -->
+    <style>
+        * {
+    box-sizing: border-box;
+}
+  /* general styling */
+body {
+    font-family: "Open Sans", sans-serif;
+}
+  /* Create four equal columns that floats next to each other */
+.column {
+    float: left;
+    width: 25%;
+    padding: 10px;
+    border-right: 1px dotted #000;
+    height: 100%; /* Should be removed. Only for demonstration */
+}
+
+  /* Clear floats after the columns */
+.row:after {
+    content: "";
+    display: table;
+    clear: both;
+   
+}
+.row2{
+    margin:15px
+}
+.row{
+    display:inline
+}
+.bold{
+    font-weight: bold;
+}
+.mb--15{
+    margin-bottom: -15px;
+}
+.d-inline-block{
+    display: inline-block;
+}
+.align-right{
+    text-align: right;
+}
+.align-center{
+    text-align: center;
+    margin: 0 auto;
+}
+.space-between {
+    text-align: justify;
+}
+.space-between::after {
+    content: "";
+    width: 100%;
+    display: inline-block;
+}
+.float-right{
+    float: right;
+}
+.float-left{
+    float: left;
+}
+.circle-logo{
+    width: 60px;
+}
+.logo{
+    width: 220px;
+}
+.title{
+    margin-top: 5px;
+}
+.student-name{
+    margin-bottom: 10px;
+}
+.bar-code{
+    width: 200px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+.align-center{
+    align-self: center;
+}
+/*table*/
+table {
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-collapse: collapse;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    table-layout: fixed;
+}
+table tr {
+    background-color: #fff;
+    border: 1px solid #000;
+    padding: .35em;
+}
+table th,
+table td {
+    padding: .625em;
+    border: 1px solid #000;
+}
+/*table end*/
+hr{
+    border-top: 1px solid #000;
+}
+    </style>
+
+</head>
+<body>
+<div  class="row2">
+   <div align="center">
+
+        <img src="{{ public_path('assets/report_1.jpg') }}" alt="Image" height="600px" width ="600px">
+   </div>
+ 
+   <div style="margin-top:400px" align="center">
+    <h2>Report Prepared For <br>
+    <span style="color:orange"><?php echo $data['userName']; ?></span><br>
+    <?php echo $data['reportDate']; ?><br>
+    By <br>
+    <span style="color:green">Educational Services Pakistan</span>
+    </h2>
+    <br>
+    <img src="{{ public_path('assets/report_2.jpg') }}" alt="Image" height="400px" width ="400px">
+    </div>
+
+    <div style="margin-top:400px" align="left">
+        <h4 style="color:blue">ACKNOWLEDGMENT</h4>
+        <span>Explore Career Compatibility (ECC) service has been initiated in the best favor of learners, parents, educational institutions, community and industries after getting inspired by the working of Carl Gustav Jung and Isabel Briggs Myers in personality typology, Daniel Goleman in emotional intelligence, Alfred Binet Ravens, David Wechsler, Louis Leon Thurstone, and Robert Sternberg in intelligence as well as Frank Parsons contribution in vocational counseling.</span><br>
+        </h4>
+        </div>
+
+        <div align="left">
+            <h4 style="color:blue">INTRODUCTION TO EDUCATIONAL SERVICES PAKISTAN (ESP)</h4>
+            <span>Educational Services Pakistan (ESP) is working to set new educational standards by utilizing the invaluable experience of seasoned educationaists in the fields of school development, curriculum, character building, project based learning, creative writings and training. ESP provide consultancy in the light of latest educational and management research and helps schools develop modern management systems.
+
+                We are a community of innovative professionals dedicated to improving education. We exist to improve learner’s achievement and institutional performance. Our programs and services will meet both needs and enable all to succeed. We are committed to reach, inspire, support and educate learners, educators and educational leadership through our services and innovative technology. We seek to understand the context and practices of institutions, educators, learners and communities through evidence-based processes. We serve our partners best by collaborating and learning with them. We identify effective practices across and interpret and apply them in holistic education landscape.
+                
+                
+                Our success depends upon high-performing people, working together towards achieving organizational goals. We value teamwork, integrity, effort and commitment. We expect superior performance and accept responsibility for our actions and results. Each of us will carry out our duties in a manner that enables all of us to succeed. To work with the high-esteemed hallmark of honesty, courage, fair play and initiative-taking along with the teamwork of our people and our ability to respond effectively to the positive and productive changes taking place in all aspects of life including communication, skills, technology and environment. We believe accountability for results is an essential component of every successful organization.
+                </span><br>
+            </h4>
+            </div>
+
+
+            <div align="left">
+                <h4 style="color:blue">ESP CAREER EXPLORATION SERVICE</h4>
+                <span>ESP - ECC (Explore Career Compatibility) service is committed in holistic development of learners exclusively in personality, intelligence, emotional intelligence, and career development. Educational and professional development is the sole purpose of this service. After standardized psychometric assessment of learners, we are providing result oriented management plan to build up a sound and good Muslim professional across Pakistan. Dignity, quality services and confidentiality are hallmark of ESP - ECC service. ESP - ECC service deliver training workshops, advocacy seminars, and awareness sessions to its various stakeholders exclusively for learners, educationists and parents.
+                    </span><br>
+                </h4>
+            </div>
+            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="130px" width ="700px">
+
+            <div align="center">
+                <h2><u>Content</u></h2>
+            </div>
+            <?php if($data['isPersonality']){ ?>
+            <div align="left">
+                <h4><u><i>Personality Type Report</u></i></h4>
+                <ul>
+                    <li>Defination Of Personality
+                        <ol>
+                            <li>Professions of Interest w.r.t. Your Personality</li>
+                            <li>Your Personality Strengths</li>
+                            <li>Your Personality Improvement Areas</li>
+                            <li>Management Plan for Personality</li>
+                            </ol>
+                    </li>
+                   
+                </ul>
+            </div>
+            <?php } ?>
+
+            <?php if($data['isEmotional']){ ?>
+            <div align="left">
+                <h4><u><i>Emotional Intelligence Report</u></i></h4>
+                <ul>
+                    <li>Defniton of Emotonal Intelligence
+                        <ol>
+                            <li>Self-Awareness</li>
+                            <li>Self-Confidence</li>
+                            <li>Self-Control</li>
+                            <li>Empathy</li>
+                            <li>Motivation</li>
+                            <li>Social Competency</li>
+                            <li>Management Plan for Emotonal Intelligence</li>
+                            </ol>
+                    </li>
+                   
+                </ul>
+            </div>
+            <?php } ?>
+
+            <div align="left">
+                <h4><u><i>Intelligence Quotent Report</u></i></h4>
+                <ul>
+                    <li>Defniton of Intelligence
+                        <ol>
+                            <?php if($data['isNumerical']){ ?>
+                            <li>Numerical Reasoning Ability</li>
+                            <li>Management Plan for Numerical Reasoning Ability</li>
+                            <?php } ?>
+                            <?php if($data['isFigure']){ ?>
+                            <li>Figurative Work Ability</li>
+                            <li>Management Plan for Figurative Work Ability</li>
+                            <?php } ?>
+                            <?php if($data['isVisual']){ ?>
+                            <li>Visual Reasoning Ability</li>
+                            <li>Management Plan for Visual Reasoning Ability</li>
+                            <?php } ?>
+                            <?php if($data['isSpatial']){ ?>
+                            <li>Spatial Recognition Ability</li>
+                            <li>Management Plan for Spatial Recognition Ability</li>
+                            <?php } ?>
+                            <?php if($data['isThree']){ ?>
+                            <li>Three Dimensional (3-D) Ability</li>
+                            <li>Management Plan for Three Dimensional/Dimensions (3-D) Ability</li>
+                            <?php } ?>
+                            </ol>
+                    </li>
+                   
+                </ul>
+            </div>
+
+
+            <?php if($data['isCarrier']){ ?>
+            {{-- <div align="left">
+                <h4><u><i>Carrier Interest Report</u></i></h4>
+                <ul>
+                    <li>Definition of Career Development
+                        <ol>
+                            <li>Top Professions of Your Interest w.r.t Intelligence Quotient</li>
+                            <li>Management Plan for Career Development</li>
+                         
+                            </ol>
+                    </li>
+                   
+                </ul>
+            </div> --}}
+            <?php } ?>
+            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+            <div align="center">
+                <h1>Executive Summary</h1><hr>
+            </div>
+            <?php if($data['isEmotional']){ ?>
+                {{-- <div align="left">
+                    <h2>Emotional Quotient - EQ</h2><br> 
+                </div> --}}
+                <div align="center"  style="width:50%" id="container1"></div>
+                <hr>
+                <?php } ?>
+                <?php if($data['isNumerical'] || $data['isFigure'] || $data['isVisual'] || $data['isSpatial'] || $data['isThree']){ ?>
+                    {{-- <div align="left">
+                        <h2>Intelligence Quotient - IQ</h2><br> 
+                    </div> --}}
+                    <div id="container2"></div>
+                    <hr>
+                <?php } ?>
+                <?php if($data['isPersonality']){ ?>
+                    <div align="center">
+                        <h2>Professions According To Personality</h2><br> 
+                    </div>
+                    <div style="display: flex;
+                    justify-content: space-between;" align="left">
+                        <?php if(!empty($data['personalityTestProfessions'])){ ?>
+                            <?php foreach ($data['personalityTestProfessions'] as $key => $value) { ?>
+                        <div style=" border:1px solid black;">
+                           <h2 style="color:darkgreen"><?php echo $value; ?></h2>
+                        </div>
+                        <?php } } ?>
+                    </div>
+                    <hr>
+                <?php } ?>
+                <?php if($data['isCarrier']){ ?>
+                    {{-- <div align="center">
+                        <h2>Professions According To Career Development and Interest</h2><br> 
+                    </div>
+                    <hr> --}}
+                <?php } ?>
+                <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+
+                <?php if($data['isPersonality']){ ?>
+                <div style="margin-top:150px"  align="center">
+                    <h1>Personality Analysis</h1>
+                </div>
+                <hr>
+                <div align="right">
+                    <h4 style="color:orange">Personality Type  Report</h4>
+                </div>
+                <div align="right">
+                   <?php echo $data['personalityTestContent'] ?>
+                </div>
+                <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                <?php } ?>
+
+
+
+                <?php if($data['isEmotional']){ ?>
+                    <div style="margin-top:150px"  align="center">
+                        <h1>Emotionalysis</h1>
+                    </div>
+                    <hr>
+    
+                    <div> 
+                    </div>
+                    <div align="right">
+                        <h4 style="color:orange">Management Plan for Emotional Intelligence</h4>
+                    </div>
+                    <div align="right">
+                       <?php echo $data['emotionalTestContent'] ?>
+                    </div>
+                    <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                    <?php } ?>
+
+
+
+                    <?php if($data['isNumerical']){ ?>
+                        <div style="margin-top:150px"  align="center">
+                            <h1>Numerical Rationality Test</h1>
+                        </div>
+                        <hr>
+        
+                        <div> 
+                        </div>
+                        <div align="right">
+                            <h4 style="color:orange">Management Plan for Numerical Reasoning Ability</h4>
+                        </div>
+                        <div align="right">
+                           <?php echo $data['numericalTestContent'] ?>
+                        </div>
+                        <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                        <?php } ?>
+
+                        <?php if($data['isFigure']){ ?>
+                            <div style="margin-top:150px"  align="center">
+                                <h1>Figurative Rationality Test</h1>
+                            </div>
+                            <hr>
+            
+                            <div> 
+                            </div>
+                            <div align="right">
+                                <h4 style="color:orange">Management Plan for Figure Work Ability</h4>
+                            </div>
+                            <div align="right">
+                               <?php echo $data['figureTestContent'] ?>
+                            </div>
+                            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                        <?php } ?>
+
+
+
+                        <?php if($data['isVisual']){ ?>
+                            <div style="margin-top:150px"  align="center">
+                                <h1>Visual Rationality Test</h1>
+                            </div>
+                            <hr>
+            
+                            <div> 
+                            </div>
+                            <div align="right">
+                                <h4 style="color:orange">Management Plan for Visual Reasoning Ability</h4>
+                            </div>
+                            <div align="right">
+                               <?php echo $data['visualTestContent'] ?>
+                            </div>
+                            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                        <?php } ?>
+
+
+
+
+                        <?php if($data['isSpatial']){ ?>
+                            <div style="margin-top:150px"  align="center">
+                                <h1>Spatial Rationality Test</h1>
+                            </div>
+                            <hr>
+            
+                            <div> 
+                            </div>
+                            <div align="right">
+                                <h4 style="color:orange">Management Plan for Spatial Recognition Ability</h4>
+                            </div>
+                            <div align="right">
+                               <?php echo $data['spatialTestContent'] ?>
+                            </div>
+                            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                        <?php } ?>
+
+
+                        <?php if($data['isThree']){ ?>
+                            <div style="margin-top:150px"  align="center">
+                                <h1>3-D Rationality Test</h1>
+                            </div>
+                            <hr>
+            
+                            <div> 
+                            </div>
+                            <div align="right">
+                                <h4 style="color:orange"><?php echo "Management Plan for Three Dimensional/Dimensions (3-D) Ability" ?></h4>
+                            </div>
+                            <div align="right">
+                               <?php echo $data['threeTestContent'] ?>
+                            </div>
+                            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                        <?php } ?>
+
+
+
+
+
+                  
+
+
+
+</div>
+</body>
+
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/export-data.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<script>
+    
+    Highcharts.chart('container1', {
+    chart: {
+        type: 'column'
+    },
+    title: {
+        text: 'Emotional Quotient - EQ'
+    },
+    // subtitle: {
+    //     text: 'Source: <a href="https://worldpopulationreview.com/world-cities" target="_blank">World Population Review</a>'
+    // },
+    xAxis: {
+        type: 'category',
+        labels: {
+            autoRotation: [-45, -90],
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    },
+    yAxis: {
+        min: 0,
+        max: 100,
+        title: {
+            text: 'Percentage'
+        }
+    },
+    legend: {
+        enabled: false
+    },
+    tooltip: {
+        pointFormat: '<b>{point.y:.1f} percent</b>'
+    },
+    series: [{
+        name: 'Percent',
+        colors: [
+           '{{$data['colorArray'][0]}}',   '{{$data['colorArray'][1]}}' , '{{$data['colorArray'][2]}}',  '{{$data['colorArray'][3]}}',   '{{$data['colorArray'][4]}}' , '{{$data['colorArray'][5]}}',
+        ],
+        colorByPoint: true,
+        groupPadding: 0,
+        data: [
+            ['Self Awareness({{$data['percentageLevelArray'][0]}})', {{$data['percentageArray'][0]}}],
+            ['Self Confidence({{$data['percentageLevelArray'][1]}})', {{$data['percentageArray'][1]}}],
+            ['Self Control({{$data['percentageLevelArray'][2]}})', {{$data['percentageArray'][2]}}],
+            ['Empathy({{$data['percentageLevelArray'][3]}})', {{$data['percentageArray'][3]}}],
+            ['Motivation({{$data['percentageLevelArray'][4]}})', {{$data['percentageArray'][4]}}],
+            ['Social Competence({{$data['percentageLevelArray'][5]}})', {{$data['percentageArray'][5]}}],
+        
+        ],
+        dataLabels: {
+            enabled: true,
+            rotation: 0,
+            color: '#FFFFFF',
+            inside: true,
+            verticalAlign: 'top',
+       
+            format: '{point.y:.1f}', // one decimal
+            y: 10, // 10 pixels down from the top
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    }]
+});
+
+</script>
+
+</html>

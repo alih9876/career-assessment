@@ -12,8 +12,10 @@ use App\Models\TestAttempt;
 use App\Models\QuizQuestion;
 use App\Models\QuizCredit;
 use App\Models\TestCredit;
+use App\Models\TestResultData;
 use App\Models\Payment;
 use Carbon\Carbon;
+use Dompdf\Options;
 // use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -22,7 +24,9 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\App;
 use Datatables;
 use DB;
+use Dompdf\Dompdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View;
 
 class AdminDashboardController extends Controller
 {
@@ -269,9 +273,22 @@ function showAllQuizQuestions($quiz_id = null){
 function viewUserCredit($credit_id = null){
     $slug = 1;
     $baseUrl = URL::to('/');
+    $isReportGenerated = 1;
+    $checkCreditTestAttempts = TestAttempt::where('credit_id',$credit_id)->get();
+    if(!$checkCreditTestAttempts->isEmpty()){
+        foreach ($checkCreditTestAttempts as $key => $test_credit) {
+            if(!$test_credit->is_complete){
+                $isReportGenerated = 0;
+            }
+        }
+    }
+    else{
+        $isReportGenerated = 0;
+    }
+    // dd($isReportGenerated);
     // $user_credits = Payment::where('user_id',$user_id)->paginate(10);
     $site_config_settings = SiteConfig::all();
-    return view('admin.users.showAllCredits',compact('credit_id','slug','baseUrl','site_config_settings'));
+    return view('admin.users.showAllCredits',compact('credit_id','isReportGenerated','slug','baseUrl','site_config_settings'));
 }
 
 
@@ -1388,6 +1405,237 @@ public function ajaxQuizListUser($id = null){
        
     }
 
+    public function generateUserReport($credit_id){
+     
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+        $data = ['foo' => 'bar']; // Data to pass to the view
+        $ReportDate = date('d/m/Y');
+        $checkPersonality = TestCredit::where('test_id',1)->where('credit_id',$credit_id)->first();
+        $checkPersonalityTestAttempt = TestAttempt::where('test_id',1)->where('credit_id',$credit_id)->first();
+        $checkPersonalityType = $checkPersonalityTestAttempt->Personality_Report_Type;
+        if($checkPersonalityType === 'INTP'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','INTP_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        // dd($data['personalityTestProfessions']);
+        if($checkPersonality){
+            $isPersonality = 1;
+        }
+        else{
+            $isPersonality = 0;   
+        }
+        $checkEmotional = TestCredit::where('test_id',2)->where('credit_id',$credit_id)->first();
+        $checkEmotionalTestAttempt = TestAttempt::where('test_id',2)->where('credit_id',$credit_id)->first();
+        $checkEmotionalLevel = $checkEmotionalTestAttempt->ei_level;
+        $dataEmotional = TestResultData::where('test_id',2)->where('content_name', $checkEmotionalLevel)->first();
+        $colors_array = array();
+        $percentage_array = array();
+        $percentage_level_array = array();
+        $data['emotionalTestContent'] = $dataEmotional->content_data;
+        if($checkEmotionalTestAttempt->self_awareness_level === 'Low'){
+            $colors_array[] = '#FF0000';   
+            $percentage_array[] = $checkEmotionalTestAttempt->self_awareness_percent;   
+            $percentage_level_array[] = 'Low';   
+        }
+        
+        else if($checkEmotionalTestAttempt->self_awareness_level === 'Medium'){
+            $colors_array[] = '#0000FF';   
+            $percentage_array[] = $checkEmotionalTestAttempt->self_awareness_percent;   
+            $percentage_level_array[] = 'Medium';   
+        }
+        else if($checkEmotionalTestAttempt->self_awareness_level === 'High'){
+            $colors_array[] = '#008000'; 
+            $percentage_array[] = $checkEmotionalTestAttempt->self_awareness_percent;    
+            $percentage_level_array[] = 'High';    
+        }
+
+        if($checkEmotionalTestAttempt->self_confidence_level === 'Low'){
+            $colors_array[] = '#FF0000';   
+            $percentage_array[] = $checkEmotionalTestAttempt->self_confidence_percent;  
+            $percentage_level_array[] = 'Low';    
+        }
+        else if($checkEmotionalTestAttempt->self_confidence_level === 'Medium'){
+            $colors_array[] = '#0000FF';   
+            $percentage_array[] = $checkEmotionalTestAttempt->self_confidence_percent;   
+            $percentage_level_array[] = 'Medium';   
+        }
+        else if($checkEmotionalTestAttempt->self_confidence_level === 'High'){
+            $colors_array[] = '#008000';   
+            $percentage_array[] = $checkEmotionalTestAttempt->self_confidence_percent;   
+            $percentage_level_array[] = 'High';   
+        }
+
+
+        if($checkEmotionalTestAttempt->self_control_level === 'Low'){
+            $colors_array[] = '#FF0000';   
+            $percentage_array[] = $checkEmotionalTestAttempt->self_control_percent; 
+            $percentage_level_array[] = 'Low';     
+        }
+        else if($checkEmotionalTestAttempt->self_control_level === 'Medium'){
+            $colors_array[] = '#0000FF';   
+            $percentage_array[] = $checkEmotionalTestAttempt->self_control_percent; 
+            $percentage_level_array[] = 'Medium';     
+        }
+        else if($checkEmotionalTestAttempt->self_control_level === 'High'){
+            $colors_array[] = '#008000';   
+            $percentage_array[] = $checkEmotionalTestAttempt->self_control_percent;   
+            $percentage_level_array[] = 'High';   
+        }
+
+        if($checkEmotionalTestAttempt->empathy_level === 'Low'){
+            $colors_array[] = '#FF0000';  
+            $percentage_array[] = $checkEmotionalTestAttempt->empaty_percent;    
+            $percentage_level_array[] = 'Low';   
+        }
+        else if($checkEmotionalTestAttempt->empathy_level === 'Medium'){
+            $colors_array[] = '#0000FF';   
+            $percentage_array[] = $checkEmotionalTestAttempt->empaty_percent;   
+            $percentage_level_array[] = 'Medium';    
+        }
+        else if($checkEmotionalTestAttempt->empathy_level === 'High'){
+            $colors_array[] = '#008000'; 
+            $percentage_array[] = $checkEmotionalTestAttempt->empaty_percent;  
+            $percentage_level_array[] = 'High';       
+        }
+
+        if($checkEmotionalTestAttempt->motivation_level === 'Low'){
+            $colors_array[] = '#FF0000'; 
+            $percentage_array[] = $checkEmotionalTestAttempt->motivation_percent; 
+            $percentage_level_array[] = 'Low';        
+        }
+        else if($checkEmotionalTestAttempt->motivation_level === 'Medium'){
+            $colors_array[] = '#0000FF';  
+            $percentage_array[] = $checkEmotionalTestAttempt->motivation_percent;    
+            $percentage_level_array[] = 'Medium';    
+        }
+        else if($checkEmotionalTestAttempt->motivation_level === 'High'){
+            $colors_array[] = '#008000'; 
+            $percentage_array[] = $checkEmotionalTestAttempt->motivation_percent;      
+            $percentage_level_array[] = 'High';   
+        }
+
+
+        if($checkEmotionalTestAttempt->social_competence_level === 'Low'){
+            $colors_array[] = '#FF0000';  
+            $percentage_array[] = $checkEmotionalTestAttempt->social_competence_percent;     
+            $percentage_level_array[] = 'Low';   
+        }
+        else if($checkEmotionalTestAttempt->social_competence_level === 'Medium'){
+            $colors_array[] = '#0000FF';   
+            $percentage_array[] = $checkEmotionalTestAttempt->social_competence_percent;     
+            $percentage_level_array[] = 'Medium';   
+        }
+        else if($checkEmotionalTestAttempt->social_competence_level === 'High'){
+            $colors_array[] = '#008000'; 
+            $percentage_array[] = $checkEmotionalTestAttempt->social_competence_percent;  
+            $percentage_level_array[] = 'High';        
+        }
+        $data['colorArray'] = $colors_array;
+        $data['percentageArray'] = $percentage_array;
+        $data['percentageLevelArray'] = $percentage_level_array;
+        // dd($percentage_array);
+        $selfAwarenessLevel = $checkEmotionalTestAttempt->self_awareness_level;
+        // dd($dataEmotional);
+        if($checkEmotional){
+            $isEmotional = 1;
+        }
+        else{
+            $isEmotional = 0;   
+        }
+        $checkCarrier = TestCredit::where('test_id',8)->where('credit_id',$credit_id)->first();
+        if($checkCarrier){
+            $isCarrier = 1;
+        }
+        else{
+            $isCarrier = 0;   
+        }
+        $checkNumerical = TestCredit::where('test_id',5)->where('credit_id',$credit_id)->first();
+        $checkNumericalTestAttempt = TestAttempt::where('test_id',5)->where('credit_id',$credit_id)->first();
+        $checkNumericalLevel = $checkNumericalTestAttempt->nr_level;
+        $dataNumerical = TestResultData::where('test_id',5)->where('content_name', $checkNumericalLevel)->first();
+        $data['numericalTestContent'] = $dataNumerical->content_data;
+        if($checkNumerical){
+            $isNumerical = 1;
+        }
+        else{
+            $isNumerical = 0;   
+        }
+        $checkFigure = TestCredit::where('test_id',4)->where('credit_id',$credit_id)->first();
+        $checkFigureTestAttempt = TestAttempt::where('test_id',4)->where('credit_id',$credit_id)->first();
+        $checkFigureLevel = $checkFigureTestAttempt->fw_level;
+        $dataFigure = TestResultData::where('test_id',4)->where('content_name', $checkFigureLevel)->first();
+        $data['figureTestContent'] = $dataFigure->content_data;
+        if($checkFigure){
+            $isFigure = 1;
+        }
+        else{
+            $isFigure = 0;   
+        }
+        $checkVisual = TestCredit::where('test_id',3)->where('credit_id',$credit_id)->first();
+        $checkVisualTestAttempt = TestAttempt::where('test_id',3)->where('credit_id',$credit_id)->first();
+        $checkVisualLevel = $checkVisualTestAttempt->vr_level;
+        $dataVisual = TestResultData::where('test_id',3)->where('content_name', $checkVisualLevel)->first();
+        $data['visualTestContent'] = $dataVisual->content_data;
+        if($checkVisual){
+            $isVisual = 1;
+        }
+        else{
+            $isVisual = 0;   
+        }
+        $checkSpatial = TestCredit::where('test_id',6)->where('credit_id',$credit_id)->first();
+        $checkSpatialTestAttempt = TestAttempt::where('test_id',6)->where('credit_id',$credit_id)->first();
+        $checkSpatialLevel = $checkSpatialTestAttempt->spatial_level;
+        $dataSpatial = TestResultData::where('test_id',6)->where('content_name', $checkSpatialLevel)->first();
+        $data['spatialTestContent'] = $dataSpatial->content_data;
+        if($checkSpatial){
+            $isSpatial = 1;
+        }
+        else{
+            $isSpatial = 0;   
+        }
+        $checkthree = TestCredit::where('test_id',7)->where('credit_id',$credit_id)->first();
+        $checkThreeTestAttempt = TestAttempt::where('test_id',7)->where('credit_id',$credit_id)->first();
+        $checkThreeLevel = $checkThreeTestAttempt->three_d_level;
+        $dataThree = TestResultData::where('test_id',7)->where('content_name', $checkThreeLevel)->first();
+        $data['threeTestContent'] = $dataThree->content_data;
+        if($checkthree){
+            $isThree = 1;
+        }
+        else{
+            $isThree = 0;   
+        }
+        $getUserID = QuizCredit::where('id',$credit_id)->first();
+        $userID = $getUserID->user_id;
+        $getUserName = EndUser::where('id',$userID)->first();
+        $userName = $getUserName->name;
+        $data['userName'] = $userName;
+        $data['isPersonality'] = $isPersonality;
+        $data['isEmotional'] = $isEmotional;
+        $data['isCarrier'] = $isCarrier;
+        $data['isNumerical'] = $isNumerical;
+        $data['isFigure'] = $isFigure;
+        $data['isVisual'] = $isVisual;
+        $data['isSpatial'] = $isSpatial;
+        $data['isThree'] = $isThree;
+        $data['reportDate'] = $ReportDate;
+        $pdf = new Dompdf();
+    //   dd(public_path('assets/report_1.jpg'));
+        $html = view('admin.users.generateReport2',["data" => $data])->render();
+        // return $html;
+        $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
+        $pdf->set_option('chroot',public_path());
+        $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
+        $pdf->setPaper('A4', 'portrait');
+		$pdf->render();
+        // dd($pdf);
+        return $pdf->stream("report");
+   
+     
+    }
     function logout(Request $request)
     {
         Auth::logout();

@@ -16,19 +16,29 @@
 
             <div class="separator-breadcrumb border-top"></div>
             <div class="row mb-4">
-
+              
                 <div class="col-md-12 mb-3">
+               
                     <div class="card text-left">
+                    
                         <div class="card-body">
+                         
                         <div class="row">
+                      
                             <div class="col-md-12">
+                                <input type="hidden" name="credit_id" id="credit_id" value="{{$credit_id}}">
+                                <?php if($isReportGenerated){ ?>
+                                <a style="float:right" class="btn btn-primary" href="{{route('admin.user.generate.report',$credit_id)}}">Generate Report</a>
+                                <?php } ?>
                                 <!-- <h3 class="card-title" style=" display: inline-block;margin-bottom:-15px;">User List</h3> -->
                             </div>
+                         
                         </div>
                                          <div class="table-responsive">
                                             <input type="hidden" name="slug" id="slug" value="{{$slug}}">
                                             <input type="hidden" name="base_url" id="base_url" value="{{$baseUrl}}">
-                                            <input type="hidden" name="credit_id" id="credit_id" value="{{$credit_id}}">
+                                           
+                                      
                                             <table id="user_credit_datatable" class="display table table-striped table-bordered" style="width:100%">
                                                 <thead>
                                                     <tr>
