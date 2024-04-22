@@ -117,7 +117,7 @@ hr{
 <div  class="row2">
    <div align="center">
 
-        <img src="{{ public_path('assets/report_1.jpg') }}" alt="Image" height="600px" width ="600px">
+        <img src="{{ asset('assets/report_1.jpg') }}" alt="Image" height="600px" width ="600px">
    </div>
  
    <div style="margin-top:400px" align="center">
@@ -128,7 +128,7 @@ hr{
     <span style="color:green">Educational Services Pakistan</span>
     </h2>
     <br>
-    <img src="{{ public_path('assets/report_2.jpg') }}" alt="Image" height="400px" width ="400px">
+    <img src="{{ asset('assets/report_2.jpg') }}" alt="Image" height="400px" width ="400px">
     </div>
 
     <div style="margin-top:400px" align="left">
@@ -156,7 +156,9 @@ hr{
                     </span><br>
                 </h4>
             </div>
-            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="130px" width ="700px">
+            <div align="center">
+            <img  src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="130px" width ="700px">
+            </div>
 
             <div align="center">
                 <h2><u>Content</u></h2>
@@ -245,22 +247,25 @@ hr{
                 </ul>
             </div> --}}
             <?php } ?>
-            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+            <div align="center">
+                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                </div>
+           
             <div align="center">
                 <h1>Executive Summary</h1><hr>
             </div>
             <?php if($data['isEmotional']){ ?>
-                {{-- <div align="left">
+                <div align="left">
                     <h2>Emotional Quotient - EQ</h2><br> 
-                </div> --}}
-                <div align="center"  style="width:50%" id="container1"></div>
+                </div>
+                <div style="margin-left:1px" align="center"  style="" id="container1"></div>
                 <hr>
                 <?php } ?>
                 <?php if($data['isNumerical'] || $data['isFigure'] || $data['isVisual'] || $data['isSpatial'] || $data['isThree']){ ?>
-                    {{-- <div align="left">
+                    <div align="left">
                         <h2>Intelligence Quotient - IQ</h2><br> 
-                    </div> --}}
-                    <div id="container2"></div>
+                    </div>
+                    <div  style="margin-left:1px" align="center" id="container2"></div>
                     <hr>
                 <?php } ?>
                 <?php if($data['isPersonality']){ ?>
@@ -284,94 +289,110 @@ hr{
                     </div>
                     <hr> --}}
                 <?php } ?>
-                <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                <div align="center">
+                    <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                    </div>
+             
 
                 <?php if($data['isPersonality']){ ?>
                 <div style="margin-top:150px"  align="center">
-                    <h1>Personality Analysis</h1>
+                   <h1>1. Personality Analysis</h1>
                 </div>
                 <hr>
                 <div align="right">
                     <h4 style="color:orange">Personality Type  Report</h4>
                 </div>
-                <div align="right">
+                <div align="left">
                    <?php echo $data['personalityTestContent'] ?>
                 </div>
-                <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                <div align="center">
+                    <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                </div>
+              
                 <?php } ?>
 
 
 
                 <?php if($data['isEmotional']){ ?>
                     <div style="margin-top:150px"  align="center">
-                        <h1>Emotionalysis</h1>
+                        <h1>2. Emotionalysis</h1>
                     </div>
                     <hr>
     
                     <div> 
                     </div>
+                    <div style="margin-left:1px" align="center"  style="" id="container3"></div>
+
                     <div align="right">
                         <h4 style="color:orange">Management Plan for Emotional Intelligence</h4>
                     </div>
-                    <div align="right">
+                    <div align="left">
                        <?php echo $data['emotionalTestContent'] ?>
                     </div>
-                    <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                    <div align="center">
+                        <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                    </div>
                     <?php } ?>
 
 
 
                     <?php if($data['isNumerical']){ ?>
                         <div style="margin-top:150px"  align="center">
-                            <h1>Numerical Rationality Test</h1>
+                            <h1>3. Numerical Rationality Test</h1>
                         </div>
                         <hr>
-        
+                        <div style="margin-left:1px" align="center"  style="" id="container4"></div>
                         <div> 
                         </div>
                         <div align="right">
                             <h4 style="color:orange">Management Plan for Numerical Reasoning Ability</h4>
                         </div>
-                        <div align="right">
+                        <div align="left">
                            <?php echo $data['numericalTestContent'] ?>
                         </div>
-                        <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                        <div align="center">
+                            <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                        </div>
                         <?php } ?>
 
                         <?php if($data['isFigure']){ ?>
                             <div style="margin-top:150px"  align="center">
-                                <h1>Figurative Rationality Test</h1>
+                                <h1>4. Figurative Rationality Test</h1>
                             </div>
                             <hr>
-            
+                            <div style="margin-left:1px" align="center"  style="" id="container5"></div>
                             <div> 
                             </div>
                             <div align="right">
                                 <h4 style="color:orange">Management Plan for Figure Work Ability</h4>
                             </div>
-                            <div align="right">
+                            <div align="left">
                                <?php echo $data['figureTestContent'] ?>
                             </div>
-                            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                            <div align="center">
+                                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                            </div>
                         <?php } ?>
 
 
 
                         <?php if($data['isVisual']){ ?>
                             <div style="margin-top:150px"  align="center">
-                                <h1>Visual Rationality Test</h1>
+                                <h1>5. Visual Rationality Test</h1>
                             </div>
                             <hr>
-            
+                            <div style="margin-left:1px" align="center"  style="" id="container6"></div>
                             <div> 
                             </div>
                             <div align="right">
                                 <h4 style="color:orange">Management Plan for Visual Reasoning Ability</h4>
                             </div>
-                            <div align="right">
+                            <div align="left">
                                <?php echo $data['visualTestContent'] ?>
                             </div>
-                            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                            <div align="center">
+                                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                            </div>
                         <?php } ?>
 
 
@@ -379,37 +400,41 @@ hr{
 
                         <?php if($data['isSpatial']){ ?>
                             <div style="margin-top:150px"  align="center">
-                                <h1>Spatial Rationality Test</h1>
+                                <h1>6. Spatial Rationality Test</h1>
                             </div>
                             <hr>
-            
+                            <div style="margin-left:1px" align="center"  style="" id="container7"></div>
                             <div> 
                             </div>
                             <div align="right">
                                 <h4 style="color:orange">Management Plan for Spatial Recognition Ability</h4>
                             </div>
-                            <div align="right">
+                            <div align="left">
                                <?php echo $data['spatialTestContent'] ?>
                             </div>
-                            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                            <div align="center">
+                                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                            </div>
                         <?php } ?>
 
 
                         <?php if($data['isThree']){ ?>
                             <div style="margin-top:150px"  align="center">
-                                <h1>3-D Rationality Test</h1>
+                                <h1>7. 3-D Rationality Test</h1>
                             </div>
                             <hr>
-            
+                            <div style="margin-left:1px" align="center"  style="" id="container8"></div>
                             <div> 
                             </div>
                             <div align="right">
                                 <h4 style="color:orange"><?php echo "Management Plan for Three Dimensional/Dimensions (3-D) Ability" ?></h4>
                             </div>
-                            <div align="right">
+                            <div align="left">
                                <?php echo $data['threeTestContent'] ?>
                             </div>
-                            <img src="{{ public_path('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                            <div align="center">
+                                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width ="700px">
+                            </div>
                         <?php } ?>
 
 
@@ -431,20 +456,26 @@ hr{
     
     Highcharts.chart('container1', {
     chart: {
-        type: 'column'
+        type: 'column',
+        height : 400,
+        width : 500,
+        align : 'right'
     },
     title: {
-        text: 'Emotional Quotient - EQ'
+        text: null,
     },
-    // subtitle: {
-    //     text: 'Source: <a href="https://worldpopulationreview.com/world-cities" target="_blank">World Population Review</a>'
-    // },
+    exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+},
     xAxis: {
         type: 'category',
         labels: {
             autoRotation: [-45, -90],
             style: {
-                fontSize: '13px',
+                fontSize: '10px',
                 fontFamily: 'Verdana, sans-serif'
             }
         }
@@ -494,6 +525,503 @@ hr{
         }
     }]
 });
+
+
+
+
+
+
+Highcharts.chart('container2', {
+    chart: {
+        type: 'column',
+        height : 400,
+        width :490,
+        align : 'right'
+    },
+    title: {
+        text: null,
+    },
+    exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+},
+    xAxis: {
+        type: 'category',
+        labels: {
+            autoRotation: [-45, -90],
+            style: {
+                fontSize: '10px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    },
+    yAxis: {
+        min: 0,
+        max: 100,
+        title: {
+            text: 'Percentage'
+        }
+    },
+    legend: {
+        enabled: false
+    },
+    tooltip: {
+        pointFormat: '<b>{point.y:.1f} percent</b>'
+    },
+    series: [{
+        name: 'Percent',
+        colors: [
+           '{{$data['colorArray2'][0]}}',   '{{$data['colorArray2'][1]}}' , '{{$data['colorArray2'][2]}}',  '{{$data['colorArray2'][3]}}',   '{{$data['colorArray2'][4]}}',
+        ],
+        colorByPoint: true,
+        groupPadding: 0,
+        data: [
+            ['Numerical Rationality Test({{$data['percentageLevelArray2'][0]}})', {{$data['percentageArray2'][0]}}],
+            ['Visual Rationality Test({{$data['percentageLevelArray2'][1]}})', {{$data['percentageArray2'][1]}}],
+            ['Spatial Rationality Test({{$data['percentageLevelArray2'][2]}})', {{$data['percentageArray2'][2]}}],
+            ['3-D Rationality Test({{$data['percentageLevelArray2'][3]}})', {{$data['percentageArray2'][3]}}],
+            ['Figurative Rationality Test({{$data['percentageLevelArray2'][4]}})', {{$data['percentageArray2'][4]}}],
+        
+        ],
+        dataLabels: {
+            enabled: true,
+            rotation: 0,
+            color: '#FFFFFF',
+            inside: true,
+            verticalAlign: 'top',
+       
+            format: '{point.y:.1f}', // one decimal
+            y: 10, // 10 pixels down from the top
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    }]
+});
+
+
+
+
+
+Highcharts.chart('container3', {
+    chart: {
+        type: 'column',
+        height : 400,
+        width : 500,
+        align : 'right'
+    },
+    title: {
+        text: null
+    },
+    exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+},
+    xAxis: {
+        type: 'category',
+        labels: {
+            autoRotation: [-45, -90],
+            style: {
+                fontSize: '10px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    },
+    yAxis: {
+        min: 0,
+        max: 100,
+        title: {
+            text: 'Percentage'
+        }
+    },
+    legend: {
+        enabled: false
+    },
+    tooltip: {
+        pointFormat: '<b>{point.y:.1f} percent</b>'
+    },
+    series: [{
+        name: 'Percent',
+        colors: [
+           '{{$data['colorArray'][0]}}',   '{{$data['colorArray'][1]}}' , '{{$data['colorArray'][2]}}',  '{{$data['colorArray'][3]}}',   '{{$data['colorArray'][4]}}' , '{{$data['colorArray'][5]}}',
+        ],
+        colorByPoint: true,
+        groupPadding: 0,
+        data: [
+            ['Self Awareness({{$data['percentageLevelArray'][0]}})', {{$data['percentageArray'][0]}}],
+            ['Self Confidence({{$data['percentageLevelArray'][1]}})', {{$data['percentageArray'][1]}}],
+            ['Self Control({{$data['percentageLevelArray'][2]}})', {{$data['percentageArray'][2]}}],
+            ['Empathy({{$data['percentageLevelArray'][3]}})', {{$data['percentageArray'][3]}}],
+            ['Motivation({{$data['percentageLevelArray'][4]}})', {{$data['percentageArray'][4]}}],
+            ['Social Competence({{$data['percentageLevelArray'][5]}})', {{$data['percentageArray'][5]}}],
+        
+        ],
+        dataLabels: {
+            enabled: true,
+            rotation: 0,
+            color: '#FFFFFF',
+            inside: true,
+            verticalAlign: 'top',
+       
+            format: '{point.y:.1f}', // one decimal
+            y: 10, // 10 pixels down from the top
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    }]
+});
+
+
+
+
+Highcharts.chart('container4', {
+    chart: {
+        type: 'column',
+        height : 400,
+        width : 170,
+        align : 'right'
+    },
+    title: {
+        text: null
+    },
+    exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+},
+    xAxis: {
+        type: 'category',
+        labels: {
+            autoRotation: [-45, -90],
+            style: {
+                fontSize: '10px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    },
+    yAxis: {
+        min: 0,
+        max: 100,
+        title: {
+            text: 'Percentage'
+        }
+    },
+    legend: {
+        enabled: false
+    },
+    tooltip: {
+        pointFormat: '<b>{point.y:.1f} percent</b>'
+    },
+    series: [{
+        name: 'Percent',
+        colors: [
+           '{{$data['colorArrayNumerical'][0]}}',
+        ],
+        colorByPoint: true,
+        groupPadding: 0,
+        data: [
+            ['Numerical Rationality Test({{$data['percentageLevelArrayNumerical'][0]}})', {{$data['percentageArrayNumerical'][0]}}], 
+        ],
+        dataLabels: {
+            enabled: true,
+            rotation: 0,
+            color: '#FFFFFF',
+            inside: true,
+            verticalAlign: 'top',
+       
+            format: '{point.y:.1f}', // one decimal
+            y: 10, // 10 pixels down from the top
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    }]
+});
+
+
+
+
+Highcharts.chart('container5', {
+    chart: {
+        type: 'column',
+        height : 400,
+        width : 170,
+        align : 'right'
+    },
+    title: {
+        text: null
+    },
+    exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+},
+    xAxis: {
+        type: 'category',
+        labels: {
+            autoRotation: [-45, -90],
+            style: {
+                fontSize: '10px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    },
+    yAxis: {
+        min: 0,
+        max: 100,
+        title: {
+            text: 'Percentage'
+        }
+    },
+    legend: {
+        enabled: false
+    },
+    tooltip: {
+        pointFormat: '<b>{point.y:.1f} percent</b>'
+    },
+    series: [{
+        name: 'Percent',
+        colors: [
+           '{{$data['colorArrayFigure'][0]}}',
+        ],
+        colorByPoint: true,
+        groupPadding: 0,
+        data: [
+            ['Figurative Rationality Test({{$data['percentageLevelArrayFigure'][0]}})', {{$data['percentageArrayFigure'][0]}}], 
+        ],
+        dataLabels: {
+            enabled: true,
+            rotation: 0,
+            color: '#FFFFFF',
+            inside: true,
+            verticalAlign: 'top',
+       
+            format: '{point.y:.1f}', // one decimal
+            y: 10, // 10 pixels down from the top
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    }]
+});
+
+
+Highcharts.chart('container6', {
+    chart: {
+        type: 'column',
+        height : 400,
+        width : 170,
+        align : 'right'
+    },
+    title: {
+        text: null
+    },
+    exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+},
+    xAxis: {
+        type: 'category',
+        labels: {
+            autoRotation: [-45, -90],
+            style: {
+                fontSize: '10px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    },
+    yAxis: {
+        min: 0,
+        max: 100,
+        title: {
+            text: 'Percentage'
+        }
+    },
+    legend: {
+        enabled: false
+    },
+    tooltip: {
+        pointFormat: '<b>{point.y:.1f} percent</b>'
+    },
+    series: [{
+        name: 'Percent',
+        colors: [
+           '{{$data['colorArrayVisual'][0]}}',
+        ],
+        colorByPoint: true,
+        groupPadding: 0,
+        data: [
+            ['Visual Rationality Test({{$data['percentageLevelArrayVisual'][0]}})', {{$data['percentageArrayVisual'][0]}}], 
+        ],
+        dataLabels: {
+            enabled: true,
+            rotation: 0,
+            color: '#FFFFFF',
+            inside: true,
+            verticalAlign: 'top',
+       
+            format: '{point.y:.1f}', // one decimal
+            y: 10, // 10 pixels down from the top
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    }]
+});
+
+
+
+Highcharts.chart('container7', {
+    chart: {
+        type: 'column',
+        height : 400,
+        width : 170,
+        align : 'right'
+    },
+    title: {
+        text: null
+    },
+    exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+},
+    xAxis: {
+        type: 'category',
+        labels: {
+            autoRotation: [-45, -90],
+            style: {
+                fontSize: '10px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    },
+    yAxis: {
+        min: 0,
+        max: 100,
+        title: {
+            text: 'Percentage'
+        }
+    },
+    legend: {
+        enabled: false
+    },
+    tooltip: {
+        pointFormat: '<b>{point.y:.1f} percent</b>'
+    },
+    series: [{
+        name: 'Percent',
+        colors: [
+           '{{$data['colorArraySpatial'][0]}}',
+        ],
+        colorByPoint: true,
+        groupPadding: 0,
+        data: [
+            ['Spatial Rationality Test({{$data['percentageLevelArraySpatial'][0]}})', {{$data['percentageArraySpatial'][0]}}], 
+        ],
+        dataLabels: {
+            enabled: true,
+            rotation: 0,
+            color: '#FFFFFF',
+            inside: true,
+            verticalAlign: 'top',
+       
+            format: '{point.y:.1f}', // one decimal
+            y: 10, // 10 pixels down from the top
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    }]
+});
+
+
+
+
+
+
+Highcharts.chart('container8', {
+    chart: {
+        type: 'column',
+        height : 400,
+        width : 170,
+        align : 'right'
+    },
+    title: {
+        text: null
+    },
+    exporting: {
+    enabled: false
+  },
+  credits: {
+    enabled: false
+},
+    xAxis: {
+        type: 'category',
+        labels: {
+            autoRotation: [-45, -90],
+            style: {
+                fontSize: '10px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    },
+    yAxis: {
+        min: 0,
+        max: 100,
+        title: {
+            text: 'Percentage'
+        }
+    },
+    legend: {
+        enabled: false
+    },
+    tooltip: {
+        pointFormat: '<b>{point.y:.1f} percent</b>'
+    },
+    series: [{
+        name: 'Percent',
+        colors: [
+           '{{$data['colorArrayThree'][0]}}',
+        ],
+        colorByPoint: true,
+        groupPadding: 0,
+        data: [
+            ['3-D Rationality Test({{$data['percentageLevelArrayThree'][0]}})', {{$data['percentageArrayThree'][0]}}], 
+        ],
+        dataLabels: {
+            enabled: true,
+            rotation: 0,
+            color: '#FFFFFF',
+            inside: true,
+            verticalAlign: 'top',
+       
+            format: '{point.y:.1f}', // one decimal
+            y: 10, // 10 pixels down from the top
+            style: {
+                fontSize: '13px',
+                fontFamily: 'Verdana, sans-serif'
+            }
+        }
+    }]
+});
+
 
 </script>
 

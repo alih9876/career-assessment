@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\EndUser;
 use App\Models\SiteConfig;
+use Illuminate\Support\Facades\Response;
 use App\Models\Quiz;
 use App\Models\TestSubmission;
 use App\Models\TestAttempt;
@@ -1431,17 +1432,36 @@ public function ajaxQuizListUser($id = null){
         $checkEmotional = TestCredit::where('test_id',2)->where('credit_id',$credit_id)->first();
         $checkEmotionalTestAttempt = TestAttempt::where('test_id',2)->where('credit_id',$credit_id)->first();
         $checkEmotionalLevel = $checkEmotionalTestAttempt->ei_level;
+     
         $dataEmotional = TestResultData::where('test_id',2)->where('content_name', $checkEmotionalLevel)->first();
         $colors_array = array();
         $percentage_array = array();
         $percentage_level_array = array();
+        $colors_array_2 = array();
+        $percentage_array_2 = array();
+        $percentage_level_array_2 = array();
+        $colors_array_numerical = array();
+        $percentage_array_numerical = array();
+        $percentage_level_array_numerical = array();
+        $colors_array_figure = array();
+        $percentage_array_figure = array();
+        $percentage_level_array_figure = array();
+        $colors_array_visual = array();
+        $percentage_array_visual = array();
+        $percentage_level_array_visual = array();
+        $colors_array_spatial = array();
+        $percentage_array_spatial = array();
+        $percentage_level_array_spatial = array();
+        $colors_array_three = array();
+        $percentage_array_three = array();
+        $percentage_level_array_three = array();
+
         $data['emotionalTestContent'] = $dataEmotional->content_data;
         if($checkEmotionalTestAttempt->self_awareness_level === 'Low'){
             $colors_array[] = '#FF0000';   
             $percentage_array[] = $checkEmotionalTestAttempt->self_awareness_percent;   
             $percentage_level_array[] = 'Low';   
-        }
-        
+        } 
         else if($checkEmotionalTestAttempt->self_awareness_level === 'Medium'){
             $colors_array[] = '#0000FF';   
             $percentage_array[] = $checkEmotionalTestAttempt->self_awareness_percent;   
@@ -1556,6 +1576,22 @@ public function ajaxQuizListUser($id = null){
         $checkNumerical = TestCredit::where('test_id',5)->where('credit_id',$credit_id)->first();
         $checkNumericalTestAttempt = TestAttempt::where('test_id',5)->where('credit_id',$credit_id)->first();
         $checkNumericalLevel = $checkNumericalTestAttempt->nr_level;
+        if($checkNumericalLevel === 'Medium'){
+            $colors_array_2[] = '#0000FF';   
+            $percentage_array_2[] = $checkNumericalTestAttempt->nr_percent;   
+            $percentage_level_array_2[] = 'Medium';   
+            $colors_array_numerical[] = '#0000FF';   
+            $percentage_array_numerical[] = $checkNumericalTestAttempt->nr_percent;   
+            $percentage_level_array_numerical[] = 'Medium';   
+        }
+        else if($checkNumericalLevel === 'High'){
+            $colors_array_2[] = '#008000'; 
+            $percentage_array_2[] = $checkNumericalTestAttempt->nr_percent;    
+            $percentage_level_array_2[] = 'High';    
+            $colors_array_numerical[] = '#008000';    
+            $percentage_array_numerical[] = $checkNumericalTestAttempt->nr_percent;   
+            $percentage_level_array_numerical[] = 'High';   
+        }
         $dataNumerical = TestResultData::where('test_id',5)->where('content_name', $checkNumericalLevel)->first();
         $data['numericalTestContent'] = $dataNumerical->content_data;
         if($checkNumerical){
@@ -1564,20 +1600,26 @@ public function ajaxQuizListUser($id = null){
         else{
             $isNumerical = 0;   
         }
-        $checkFigure = TestCredit::where('test_id',4)->where('credit_id',$credit_id)->first();
-        $checkFigureTestAttempt = TestAttempt::where('test_id',4)->where('credit_id',$credit_id)->first();
-        $checkFigureLevel = $checkFigureTestAttempt->fw_level;
-        $dataFigure = TestResultData::where('test_id',4)->where('content_name', $checkFigureLevel)->first();
-        $data['figureTestContent'] = $dataFigure->content_data;
-        if($checkFigure){
-            $isFigure = 1;
-        }
-        else{
-            $isFigure = 0;   
-        }
+
         $checkVisual = TestCredit::where('test_id',3)->where('credit_id',$credit_id)->first();
         $checkVisualTestAttempt = TestAttempt::where('test_id',3)->where('credit_id',$credit_id)->first();
         $checkVisualLevel = $checkVisualTestAttempt->vr_level;
+        if($checkVisualLevel === 'Medium'){
+            $colors_array_2[] = '#0000FF';   
+            $percentage_array_2[] = $checkVisualTestAttempt->vr_percent;   
+            $percentage_level_array_2[] = 'Medium';  
+            $colors_array_visual[] = '#0000FF';   
+            $percentage_array_visual[] = $checkVisualTestAttempt->vr_percent;   
+            $percentage_level_array_visual[] = 'Medium';   
+        }
+        else if($checkVisualLevel === 'High'){
+            $colors_array_2[] = '#008000'; 
+            $percentage_array_2[] = $checkVisualTestAttempt->vr_percent;    
+            $percentage_level_array_2[] = 'High';
+            $colors_array_visual[] = '#008000';  
+            $percentage_array_visual[] = $checkVisualTestAttempt->vr_percent;   
+            $percentage_level_array_visual[] = 'High';      
+        }
         $dataVisual = TestResultData::where('test_id',3)->where('content_name', $checkVisualLevel)->first();
         $data['visualTestContent'] = $dataVisual->content_data;
         if($checkVisual){
@@ -1586,9 +1628,27 @@ public function ajaxQuizListUser($id = null){
         else{
             $isVisual = 0;   
         }
+
         $checkSpatial = TestCredit::where('test_id',6)->where('credit_id',$credit_id)->first();
         $checkSpatialTestAttempt = TestAttempt::where('test_id',6)->where('credit_id',$credit_id)->first();
         $checkSpatialLevel = $checkSpatialTestAttempt->spatial_level;
+        if($checkSpatialLevel === 'Medium'){
+            $colors_array_2[] = '#0000FF';   
+            $percentage_array_2[] = $checkSpatialTestAttempt->spatial_percent;   
+            $percentage_level_array_2[] = 'Medium';  
+            $colors_array_spatial[] = '#0000FF';   
+            $percentage_array_spatial[] = $checkSpatialTestAttempt->spatial_percent;   
+            $percentage_level_array_spatial[] = 'Medium';  
+             
+        }
+        else if($checkSpatialLevel === 'High'){
+            $colors_array_2[] = '#008000'; 
+            $percentage_array_2[] = $checkSpatialTestAttempt->spatial_percent;    
+            $percentage_level_array_2[] = 'High'; 
+            $colors_array_spatial[] = '#008000'; 
+            $percentage_array_spatial[] = $checkSpatialTestAttempt->spatial_percent;   
+            $percentage_level_array_spatial[] = 'High';     
+        }
         $dataSpatial = TestResultData::where('test_id',6)->where('content_name', $checkSpatialLevel)->first();
         $data['spatialTestContent'] = $dataSpatial->content_data;
         if($checkSpatial){
@@ -1597,9 +1657,26 @@ public function ajaxQuizListUser($id = null){
         else{
             $isSpatial = 0;   
         }
+
         $checkthree = TestCredit::where('test_id',7)->where('credit_id',$credit_id)->first();
         $checkThreeTestAttempt = TestAttempt::where('test_id',7)->where('credit_id',$credit_id)->first();
         $checkThreeLevel = $checkThreeTestAttempt->three_d_level;
+        if($checkThreeLevel === 'Medium'){
+            $colors_array_2[] = '#0000FF';   
+            $percentage_array_2[] = $checkThreeTestAttempt->three_d_percent;   
+            $percentage_level_array_2[] = 'Medium';  
+            $colors_array_three[] = '#0000FF';   
+            $percentage_array_three[] = $checkThreeTestAttempt->three_d_percent;   
+            $percentage_level_array_three[] = 'Medium';   
+        }
+        else if($checkThreeLevel === 'High'){
+            $colors_array_2[] = '#008000'; 
+            $percentage_array_2[] = $checkThreeTestAttempt->three_d_percent;    
+            $percentage_level_array_2[] = 'High'; 
+            $colors_array_three[] = '#008000';   
+            $percentage_array_three[] = $checkThreeTestAttempt->three_d_percent;   
+            $percentage_level_array_three[] = 'High';     
+        }
         $dataThree = TestResultData::where('test_id',7)->where('content_name', $checkThreeLevel)->first();
         $data['threeTestContent'] = $dataThree->content_data;
         if($checkthree){
@@ -1608,6 +1685,57 @@ public function ajaxQuizListUser($id = null){
         else{
             $isThree = 0;   
         }
+
+        $checkFigure = TestCredit::where('test_id',4)->where('credit_id',$credit_id)->first();
+        $checkFigureTestAttempt = TestAttempt::where('test_id',4)->where('credit_id',$credit_id)->first();
+        $checkFigureLevel = $checkFigureTestAttempt->fw_level;
+        if($checkFigureLevel === 'Medium'){
+            $colors_array_2[] = '#0000FF';   
+            $percentage_array_2[] = $checkFigureTestAttempt->fw_percent;   
+            $percentage_level_array_2[] = 'Medium';   
+            $colors_array_figure[] = '#0000FF';   
+            $percentage_array_figure[] = $checkFigureTestAttempt->fw_percent;   
+            $percentage_level_array_figure[] = 'Medium';   
+        }
+        else if($checkFigureLevel === 'High'){
+            $colors_array_2[] = '#008000'; 
+            $percentage_array_2[] = $checkFigureTestAttempt->fw_percent;    
+            $percentage_level_array_2[] = 'High';
+            $colors_array_figure[] = '#008000';   
+            $percentage_array_figure[] = $checkFigureTestAttempt->fw_percent;   
+            $percentage_level_array_figure[] = 'High';       
+        }
+        $dataFigure = TestResultData::where('test_id',4)->where('content_name', $checkFigureLevel)->first();
+        $data['figureTestContent'] = $dataFigure->content_data;
+        if($checkFigure){
+            $isFigure = 1;
+        }
+        else{
+            $isFigure = 0;   
+        }
+     
+     
+    
+        $data['colorArray2'] = $colors_array_2;
+        $data['percentageArray2'] = $percentage_array_2;
+        $data['percentageLevelArray2'] = $percentage_level_array_2;
+        $data['colorArrayNumerical'] = $colors_array_numerical;
+        $data['percentageArrayNumerical'] = $percentage_array_numerical;
+        $data['percentageLevelArrayNumerical'] = $percentage_level_array_numerical;
+        $data['colorArrayFigure'] = $colors_array_figure;
+        $data['percentageArrayFigure'] = $percentage_array_figure;
+        $data['percentageLevelArrayFigure'] = $percentage_level_array_figure;
+        $data['colorArrayVisual'] = $colors_array_visual;
+        $data['percentageArrayVisual'] = $percentage_array_visual;
+        $data['percentageLevelArrayVisual'] = $percentage_level_array_visual;
+        $data['colorArraySpatial'] = $colors_array_spatial;
+        $data['percentageArraySpatial'] = $percentage_array_spatial;
+        $data['percentageLevelArraySpatial'] = $percentage_level_array_spatial;
+        $data['colorArrayThree'] = $colors_array_three;
+        $data['percentageArrayThree'] = $percentage_array_three;
+        $data['percentageLevelArrayThree'] = $percentage_level_array_three;
+        // dd($percentage_level_array_numerical);
+
         $getUserID = QuizCredit::where('id',$credit_id)->first();
         $userID = $getUserID->user_id;
         $getUserName = EndUser::where('id',$userID)->first();
@@ -1625,14 +1753,19 @@ public function ajaxQuizListUser($id = null){
         $pdf = new Dompdf();
     //   dd(public_path('assets/report_1.jpg'));
         $html = view('admin.users.generateReport2',["data" => $data])->render();
+        return response()
+        ->view('admin.users.printReportPreview', ['previewHtml' => $html]);
+
+
         // return $html;
-        $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-        $pdf->set_option('chroot',public_path());
-        $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-        $pdf->setPaper('A4', 'portrait');
-		$pdf->render();
-        // dd($pdf);
-        return $pdf->stream("report");
+        // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
+        // $pdf->set_option('chroot',public_path());
+        // $pdf->set_option('isJavascriptEnabled',true);
+        // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
+        // $pdf->setPaper('A4', 'portrait');
+		// $pdf->render();
+        // // dd($pdf);
+        // return $pdf->stream("report");
    
      
     }
