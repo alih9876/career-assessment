@@ -24,7 +24,21 @@
     <div class="container">
         <div class="row">
             <div class="col-sm">
-                <h1>Three Dimensional Test</h1>
+                <?php if($checkTestAttempt != null){  ?>  
+                    <div style="margin-left: 25px">
+                        <div>
+                            <H1>Three Dimensional Test<B><?php
+                            $percentage = $checkTestAttempt['three_d_percent'];
+                            $level = $checkTestAttempt['three_d_level'];
+                                 echo '('.$percentage.'%('.$level.')'.')';
+                                  ?></B></H1>
+                        </div>
+                
+                    </div>
+                    <?php } else {  ?>
+                        <h1>Three Dimensional Test</h1>
+                        <?php } ?>
+            
             </div> 
             <div align="right" class="col-sm">
                 <a  href="{{route('admin.quiz.view.user.submission',$user_id)}}"><-User Submissions</a>
@@ -154,18 +168,7 @@
         <br>
         <br>
         <br>
-        <?php if($checkTestAttempt != null){  ?>  
-            <div style="margin-left: 25px">
-                <div>
-                    <H4>Total Percentage: <B><?php
-                    $percentage = $checkTestAttempt['three_d_percent'];
-                    $level = $checkTestAttempt['three_d_level'];
-                         echo $percentage.'%('.$level.')';
-                          ?></B></H4>
-                </div>
-        
-            </div>
-            <?php }  ?>   
+      
 
     </div>
 </div>

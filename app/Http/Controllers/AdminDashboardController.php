@@ -305,6 +305,18 @@ function viewUserAllCredit($user_id = null){
 
 
 
+function viewAllTestContents($test_id = null){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $test_contents = TestResultData::where('test_id',$test_id)->paginate(10);
+    $site_config_settings = SiteConfig::all();
+    // return view('admin.users.showAllCredits',compact('user_credits','user_id','slug','baseUrl','site_config_settings'));
+    return view('admin.users.showAllTestContents',compact('test_contents','test_id','slug','baseUrl','site_config_settings'));
+}
+
+
+
+
 
 
 public function ajaxListUser($id = null){
@@ -738,6 +750,44 @@ public function ajaxListSettings($id = null){
 
 
 
+        
+    public function ajaxListTestAllContents($test_id = null){
+        // $quiz = Quiz::orderBy('id','desc');
+        $quiz = TestResultData::where('test_id',$test_id)->orderBy('id','asc');
+        // dd($test_id);
+        return Datatables::of($quiz)
+        ->addColumn('content_name', function(TestResultData $quiz){
+            return '<div style="color:black">
+            '.$quiz->content_name.'
+            <div>
+            ';
+        })
+        ->addColumn('content_data', function(TestResultData $quiz){
+            return '<div style="color:black">
+            '.$quiz->content_data.'
+            <div>
+            ';
+        })
+
+    
+    
+        ->addColumn('action', function(TestResultData $quiz){  
+            return '<div style="color:white"> 
+      
+            <a href="'.route('admin.quiz.edit.content',$quiz->id).'" class="badge badge-primary">Edit</a>
+        <div>';  
+        })
+
+        ->rawColumns(['content_name','content_data','action'])
+    
+        
+        ->make(true);
+    }
+
+
+
+
+
 
 public function showEditUser($id){
    
@@ -776,6 +826,16 @@ public function showEditQuiz($id){
 $site_config_settings = SiteConfig::all();
     return view('admin.quiz.edit',compact('quiz','site_config_settings'));
 }
+
+
+
+public function showEditQuizContent($id){
+   
+    $testContent = TestResultData::find($id);
+$site_config_settings = SiteConfig::all();
+    return view('admin.quiz.edit_content',compact('testContent','site_config_settings'));
+}
+
 
 
 
@@ -1166,6 +1226,38 @@ public function updateQuiz(Request $request, $id)
 
 
 
+
+
+public function updateQuizContent(Request $request, $id)
+{
+    $lang = App::getLocale();
+    $messages = [
+        'content_data.required' => __('The Content Data field is required',[],$lang),
+    ];
+
+    $validator = Validator::make($request->all(), [
+        'content_data' => 'required|string',
+    ]);
+    if($validator->fails()){
+        return redirect('/admin/edit/quiz/content/'.$id)->with('message', $validator->errors());
+        // return response(['status'=>0,'error' => $validator->errors()],422);
+    }
+
+    $testContent = TestResultData::find($id);
+    $test_id=$testContent->test_id;
+    $date = \Carbon\Carbon::now()->toDateTimeString();
+    $contentData = $request->content_data;
+    
+    $testContent->content_data = $contentData;
+    $testContent->updated_at = $date;
+    $testContent->update();
+  
+    return redirect('/admin/test/view_all_contents/'.$test_id);
+     
+}
+
+
+
 function showAllQuizesSubmissions($number = 25){
     $slug = 1;
     $baseUrl = URL::to('/');
@@ -1178,6 +1270,21 @@ function showAllQuizesSubmissions($number = 25){
     // return view('admin.quiz.showAllSubmission',compact('site_config_settings'));
 }
 
+
+
+
+
+function showAllContentTests($number = 25){
+    $slug = 1;
+    $baseUrl = URL::to('/');
+    $users = EndUser::all();
+    $users = EndUser::paginate($number);
+    $site_config_settings = SiteConfig::all();
+    return view('admin.quiz.showAllContentTests',compact('users','slug','baseUrl','site_config_settings'));
+    $site_config_settings = SiteConfig::all();
+ 
+    // return view('admin.quiz.showAllSubmission',compact('site_config_settings'));
+}
 
 
 
@@ -1247,6 +1354,56 @@ public function ajaxQuizListUser($id = null){
         ->make(true);
     
     }
+
+
+
+
+    public function ajaxContentTestList($id = null){
+
+        $testIDArray = array();
+        $testIDs = TestResultData::all();
+        if(!$testIDs->isEmpty()){
+            foreach ($testIDs as $key => $value) {
+                $testIDArray[] = $value->test_id;
+            }
+        }
+        $testIDArray = array_unique( $testIDArray);
+        // dd($testIDArray);
+        $test = Quiz::WhereIn('id',$testIDArray)->orderBy('id','desc');
+        // dd($userIDArray);
+         
+            return Datatables::of($test)
+            ->addColumn('test', function(Quiz $test){
+                return '<div style="color:black">
+                '.$test->title.'
+                <div>
+                ';
+            })
+          
+
+        
+            ->addColumn('action', function(Quiz $test){  
+                return '<div style="color:white"> 
+                <a href="'.route('admin.test.view.all_contents',$test->id).'" class="badge badge-primary">View Content</a>
+                 
+                    <div>';
+                    // return '<div style="color:white"> 
+                    // <a href="'.route('admin.quiz.view.user.submission',$user->id).'" class="badge badge-primary">View Submissions</a>
+                     
+                    //     <div>';
+        
+            
+            })
+        
+        
+            ->rawColumns(['action','test'])
+        
+            
+            ->make(true);
+        
+        }
+
+
 
 
 

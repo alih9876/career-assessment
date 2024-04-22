@@ -75,5 +75,10 @@ Route::get('/', function () {
 
     Route::get('/admin/user/view_all_credits/{id}', [AdminDashboardController::class,'viewUserAllCredit'])->name('admin.user.view.all_credits');
     Route::get('/admin/user_all_credits/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListUserAllCredits'])->name('admin.ajax.list.user_all_credits');
-
+    Route::get('/admin/show/content/tests',[AdminDashboardController::class,'showAllContentTests'])->name('admin.quiz.show.all.content.tests');
+    Route::get('/admin/content/TestLists/{id?}', [AdminDashboardController::class,'ajaxContentTestList'])->name('admin.content.test.list');
+    Route::get('/admin/test/view_all_contents/{id}', [AdminDashboardController::class,'viewAllTestContents'])->name('admin.test.view.all_contents');
+    Route::get('/admin/test_all_contents/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListTestAllContents'])->name('admin.ajax.test_all_contents');
+    Route::get('/admin/edit/quiz/content/{id}', [AdminDashboardController::class,'showEditQuizContent'])->name('admin.quiz.edit.content');
+    Route::post('/admin/updatee/quiz_content/{id}', [AdminDashboardController::class,'updateQuizContent'])->name('admin.quiz.content.update'); 
 // Route::post('/loginn', 'AdminDashboardController@login')->name('loginn');

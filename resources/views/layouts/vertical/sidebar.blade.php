@@ -142,6 +142,14 @@
 
 
 
+                    <li class="Ul_li--hover">
+                        <a class="" href="{{ route('admin.quiz.show.all.content.tests') }}">
+                            <i class="fa fa-database text-20 mr-2 text-muted"></i>
+                            <span class="item-name  text-muted">Test Report Content</span>
+                        </a>
+                       
+                    </li>
+
 
 
                  
