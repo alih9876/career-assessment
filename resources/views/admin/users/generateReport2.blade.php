@@ -481,7 +481,7 @@
             <?php if ($data['isPersonality']){ ?>
             <div style="page-break-before: always" align="center">
                 <h1 style="color:#2196F3">1. Personality Analysis</h1>
-                {{--                <h2 align="left" style="color:#2196F3">Personality Type Report</h2>--}}
+                <h2 align="left" style="color:#2196F3">Personality Type Report</h2>
                 <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                         <?php echo nl2br($data['personalityTestContent']); ?>
                 </div>

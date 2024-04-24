@@ -17,18 +17,18 @@
     .second-column {
         float: right;
     }
-   
+
 </style> @extends('layouts.master') @section('page-css')
 <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
 {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
      <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.js"></script> --}}
-@endsection @section('main-content') 
+@endsection @section('main-content')
 <div class="breadcrumb">
     <div class="container">
         <div class="row">
             <div class="col-sm">
                 <h1>Emotional Intelligence Test</h1>
-            </div> 
+            </div>
             <div align="right" class="col-sm">
                 <a  href="{{route('admin.quiz.view.user.submission',$user_id)}}"><-User Submissions</a>
             </div>
@@ -40,8 +40,8 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
-                <?php if(!$checkTestSubmissions->isEmpty()){  ?>  
-                <table id="ans-table">
+                <?php if(!$checkTestSubmissions->isEmpty()){  ?>
+                <table id="ans-table" style="width: 100%">
                     <tr>
                         <th>Question</th>
                         <th>Answer</th>
@@ -53,9 +53,9 @@
                                 echo  $submission->question->question;
                             }
                             else{
-                                echo $submission->question->question_ur ; 
+                                echo $submission->question->question_ur ;
                             }
-                         
+
                              ?></td>
                         <td><?php
                             if(App::getLocale() === 'en'){
@@ -68,15 +68,15 @@
                             }
                             echo  $optionLabel.': '.$option;
                             ?></td>
-                     
+
                     </tr>
                     <?php } } ?>
                 </table>
-            
-                <table id="second-ans-col" class="second-column">
-                    <!-- This table will be populated dynamically based on the data length -->
-                </table>
-             
+
+{{--                <table id="second-ans-col" class="second-column">--}}
+{{--                    <!-- This table will be populated dynamically based on the data length -->--}}
+{{--                </table>--}}
+
             </div>
         </div>
 
@@ -85,7 +85,7 @@
         <br>
         <br>
         <br>
-        <?php if($checkTestAttempt != null){  ?>  
+        <?php if($checkTestAttempt != null){  ?>
             <div style="margin-left: 25px">
                 <div>
                     <H4>Self Awareness: <B><?php
@@ -130,7 +130,7 @@
                           ?></B></H4>
                 </div>
             </div>
-            <?php }  ?>   
+            <?php }  ?>
     </div>
 </div>
 <!-- end of col-->
@@ -142,32 +142,32 @@
     setTimeout(function(){
             $('#flash-message').css('display','none');
     }, 5000); // Hide after 5 seconds
-    
+
         $(document).ready(function() {
              // add_new_user category
 
-      
-              
-      
+
+
+
         });
-      
+
 </script> @endsection <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var ansTable = document.getElementById("ans-table");
-        var secondColumn = document.getElementById("second-ans-col");
-
-        var headerRow = ansTable.rows[0].cloneNode(true);
-        secondColumn.appendChild(headerRow.cloneNode(true));
-
-        var midpoint = Math.ceil(ansTable.rows.length / 2);
-
-        for (var i = midpoint; i < ansTable.rows.length; i++) {
-            var newRow = secondColumn.insertRow();
-            newRow.innerHTML = ansTable.rows[i].innerHTML;
-        }
-
-        for (var i = ansTable.rows.length - 1; i >= midpoint; i--) {
-            ansTable.deleteRow(i);
-        }
-    });
+    // document.addEventListener("DOMContentLoaded", function () {
+    //     var ansTable = document.getElementById("ans-table");
+    //     var secondColumn = document.getElementById("second-ans-col");
+    //
+    //     var headerRow = ansTable.rows[0].cloneNode(true);
+    //     secondColumn.appendChild(headerRow.cloneNode(true));
+    //
+    //     var midpoint = Math.ceil(ansTable.rows.length / 2);
+    //
+    //     for (var i = midpoint; i < ansTable.rows.length; i++) {
+    //         var newRow = secondColumn.insertRow();
+    //         newRow.innerHTML = ansTable.rows[i].innerHTML;
+    //     }
+    //
+    //     for (var i = ansTable.rows.length - 1; i >= midpoint; i--) {
+    //         ansTable.deleteRow(i);
+    //     }
+    // });
 </script>

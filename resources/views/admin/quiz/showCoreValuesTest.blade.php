@@ -29,14 +29,14 @@
 <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
 {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
      <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.js"></script> --}}
-@endsection @section('main-content') 
+@endsection @section('main-content')
 
 <div class="breadcrumb">
     <div class="container">
         <div class="row">
             <div class="col-sm">
                 <h1>Core Values Test</h1>
-            </div> 
+            </div>
             <div align="right" class="col-sm">
                 <a  href="{{route('admin.quiz.view.user.submission',$user_id)}}"><-User Submissions</a>
             </div>
@@ -48,9 +48,9 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
-                <?php if(!$checkTestSubmissions->isEmpty()){  ?>  
+                <?php if(!$checkTestSubmissions->isEmpty()){  ?>
                     <?php  foreach ($checkTestSubmissions as $key => $submission) {
-                   
+
                         $optionsArray = json_decode($submission->user_answer);
                      ?>
                 <div class="question-<?php echo $key+1; ?>">
@@ -59,14 +59,14 @@
                             echo  $submission->question->question;
                         }
                         else{
-                            echo $submission->question->question_ur ; 
+                            echo $submission->question->question_ur ;
                         }
-                     
+
                          ?></h2>
                     <table id="ans-table-<?php echo $key+1; ?>">
                         <?php
-                        foreach ($optionsArray as $key => $option) { 
-                        
+                        foreach ($optionsArray as $key => $option) {
+
                             $getCoreTestOptionInfo = getCoreTestOptionInfo($option,$checkTestSubmissions[0]->question_id);
                             // print_r($getCoreTestOptionInfo['value']);
                             ?>
@@ -83,9 +83,10 @@
                         </tr>
                         <?php } ?>
                     </table>
+
                     <table id="second-ans-col-1" class="second-column">
                         <!-- This table will be populated dynamically based on the data length -->
-                    </table>
+                    </table><br><br>
                 </div>
                 {{-- <div class="question-2">
                     <h2>Question 2</h2>
@@ -111,7 +112,7 @@
                             <td>Dependablity</td>
                         </tr>
                     </table>
-                 
+
                     <table id="second-ans-col-2" class="second-column">
                         <!-- This table will be populated dynamically based on the data length -->
                     </table>
@@ -130,15 +131,15 @@
     setTimeout(function(){
             $('#flash-message').css('display','none');
     }, 5000); // Hide after 5 seconds
-    
+
         $(document).ready(function() {
              // add_new_user category
 
-      
-              
-      
+
+
+
         });
-      
+
 </script> @endsection <script>
     document.addEventListener("DOMContentLoaded", function () {
         var ansTable = document.getElementById("ans-table-1");

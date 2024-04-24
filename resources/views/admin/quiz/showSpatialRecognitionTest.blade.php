@@ -12,6 +12,7 @@
     th,
     td {
         border: 1px solid black;
+        font-size: 16px;
     }
 
     .second-column {
@@ -21,13 +22,13 @@
 <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
 {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.css">
      <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.9/sweetalert2.min.js"></script> --}}
-@endsection @section('main-content') 
+@endsection @section('main-content')
 <div class="breadcrumb">
     <div class="container">
         <div class="row">
             <div class="col-sm">
                 <h1>Spatial Recognition Test</h1>
-            </div> 
+            </div>
             <div align="right" class="col-sm">
                 <a  href="{{route('admin.quiz.view.user.submission',$user_id)}}"><-User Submissions</a>
             </div>
@@ -39,8 +40,8 @@
     <div class="card text-left">
         <div class="col-md-12 mb-3">
             <div class="card-body">
-                <?php if(!$checkTestSubmissions->isEmpty()){  ?>  
-                <table id="ans-table">
+                <?php if(!$checkTestSubmissions->isEmpty()){  ?>
+                <table id="ans-table"  style="width: 100%">
                     <tr>
                         <th>Question</th>
                         <th>Opt 1</th>
@@ -78,7 +79,7 @@
                                 }
                                 elseif($key+1 === 5){
                                      $Opt_five = $allAnsOpt->value;
-                                } 
+                                }
                             }
                             if($getAllAnswers != null){
                             foreach ($getAllAnswers as $key => $allAns) {
@@ -93,17 +94,17 @@
                                 else if($key+1 === 3){
                                     $Opt_three_answer = $allAns->user_answer;
                                      $isCorrectThree = $allAns->is_correct;
-                                }   
+                                }
                                 else if($key+1 === 4){
                                     $Opt_four_answer = $allAns->user_answer;
                                      $isCorrectFour = $allAns->is_correct;
-                                }   
+                                }
                                 else if($key+1 === 5){
                                     $Opt_five_answer = $allAns->user_answer;
                                      $isCorrectFive = $allAns->is_correct;
-                                }   
+                                }
                             }
-                         
+
                         }
                         ?>
                     <tr>
@@ -119,7 +120,7 @@
                                 } else { ?>
                                    <img src="{{ asset( $submission->question->question_ur) }}" alt="" width="150vw" height="58vw">
                                 <?php } } ?>
-                        
+
                             </td>
                         <td>
                             <img src="{{ asset( $Opt_one) }}" alt="" width="150vw" height="58vw">
@@ -201,16 +202,16 @@
                     <?php } }  }?>
 
                 </table>
-                <table id="second-ans-col" class="second-column">
-                    <!-- This table will be populated dynamically based on the data length -->
-                </table>
+{{--                <table id="second-ans-col" class="second-column">--}}
+{{--                    <!-- This table will be populated dynamically based on the data length -->--}}
+{{--                </table>--}}
             </div>
         </div>
 
         <br>
         <br>
         <br>
-        <?php if($checkTestAttempt != null){  ?>  
+        <?php if($checkTestAttempt != null){  ?>
             <div style="margin-left: 25px">
                 <div>
                     <H4>Total Percentage: <B><?php
@@ -219,9 +220,9 @@
                          echo $percentage.'%('.$level.')';
                           ?></B></H4>
                 </div>
-        
+
             </div>
-            <?php }  ?>   
+            <?php }  ?>
 
     </div>
 </div>
@@ -234,15 +235,15 @@
     setTimeout(function(){
             $('#flash-message').css('display','none');
     }, 5000); // Hide after 5 seconds
-    
+
         $(document).ready(function() {
              // add_new_user category
 
-      
-              
-      
+
+
+
         });
-      
+
 </script> @endsection <script>
     document.addEventListener("DOMContentLoaded", function () {
         var ansTable = document.getElementById("ans-table");
