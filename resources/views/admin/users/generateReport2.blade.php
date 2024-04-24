@@ -483,6 +483,7 @@
                 <h1 style="color:#2196F3">1. Personality Analysis</h1>
                 <h2 align="left" style="color:#2196F3; padding: 0 20pt">Personality Type Report</h2>
                 <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                    
                         <?php echo nl2br($data['personalityTestContent']); ?>
                 </div>
             </div>
@@ -817,6 +818,96 @@
             }
         }]
     });
+
+
+
+
+
+//     Highcharts.chart('container44', {
+//     chart: {
+//         type: 'bar',
+//         // height: 400,
+//         // width: 170,
+//         align: 'left'
+//     },
+//     title: {
+//         text: "Numerical Rationality Test",
+//         align: 'right'
+//     },
+//     exporting: {
+//             enabled: false
+//         },
+//         credits: {
+//             enabled: false
+//         },
+//     subtitle: {
+//         text: null,
+//         align: 'left'
+//     },
+//     xAxis: {
+//         categories: ['Africa'],
+//         title: {
+//             text: null
+//         },
+//         gridLineWidth: 1,
+//         lineWidth: 0
+//     },
+//     yAxis: {
+//         min: 0,
+//         title: {
+//             text: 'Population (millions)',
+//             align: 'high'
+//         },
+//         labels: {
+//             overflow: 'justify'
+//         },
+//         gridLineWidth: 0
+//     },
+//     tooltip: {
+//         valueSuffix: ' millions'
+//     },
+//     plotOptions: {
+//         bar: {
+//             borderRadius: '50%',
+//             dataLabels: {
+//                 enabled: true
+//             },
+//             groupPadding: 0.1
+//         }
+//     },
+//     legend: {
+//         layout: 'vertical',
+//         align: 'right',
+//         verticalAlign: 'top',
+//         x: -40,
+//         y: 80,
+//         floating: true,
+//         borderWidth: 1,
+//         backgroundColor:
+//             Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
+//         shadow: true
+//     },
+//     credits: {
+//         enabled: false
+//     },
+//     series: [{
+//         name: 'Year 1990',
+//         data: [631, 727, 3202, 721]
+//     }, {
+//         name: 'Year 2000',
+//         data: [814, 841, 3714, 726]
+//     }, {
+//         name: 'Year 2018',
+//         data: [1276, 1007, 4561, 746]
+//     }]
+// });
+
+
+
+
+
+
+
 
 
     Highcharts.chart('container4', {
