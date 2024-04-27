@@ -78,8 +78,11 @@ class EndUserController extends Controller
             $random_password = rand(100000,999999);
             $updated_password=Hash::make($random_password);
 
+            $name = explode(' ',$request->name);
+            $FirstName = strtolower($name[0]);
             $random_user_id = rand(1,9999999);
-            $random_user_name = $request->name.'_'.$random_user_id;
+            // $random_user_name = $request->name.'_'.$random_user_id;
+            $random_user_name = $FirstName.'_'.$random_user_id;
             while (true) {
                $check = EndUser::where('user_name',$random_user_name)->first();
                if($check){
