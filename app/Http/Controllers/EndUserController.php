@@ -286,6 +286,8 @@ Password:  ".$random_password."";
             $test->questions_submitted =  0;
             $test->save();
        
+            $check_test_credit_user->used = 1;
+            $check_test_credit_user->update();
             // $check_quiz->used = 1;
             // $check_quiz->update();
             $result = $this->getTestQuestionLists($request);
@@ -4867,24 +4869,32 @@ Password:  ".$random_password."";
 try {
         $lang = get_lang($request);
         $allTests = Quiz::all();
+     
         $result_array = array();
         $user_id = Auth::id();
+      
         if(!$allTests->isEmpty()){
             foreach ($allTests as $key => $test) {
                 // $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',0)->latest()->first();
-                $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',0)->get();
-                // dd($check_credit);
+                $check_credit = QuizCredit::where('user_id',$user_id)->where('used',0)->get();
+          
                 if(!$check_credit->isEmpty()){
                     $credit_array_data = array();
+                    $credit_ids = array();
                     foreach ($check_credit as $key => $credit) {
-                        if($credit->used){
+                        $check_test_credit_user = TestCredit::where('test_id',$test->id)->where('credit_id',$credit->id)->first();
+                        if($check_test_credit_user){
+                            // dd($check_test_credit_user->used);
+                            $credit_ids[] = $credit->id;
+                            
+                        if($check_test_credit_user->used){
                             $is_used = "Yes";
                         }
                         else{
                             $is_used = "No";
                         }
     
-                        if($credit->free){
+                        if($check_test_credit_user->free){
                             $is_free = "Yes";
                         }
                         else{
@@ -4894,9 +4904,15 @@ try {
                             'id' => $credit->id,
                             'used' => $is_used,
                             'free' => $is_free,
+                            // 'used' => $check_test_credit_user->used,
+                            // 'free' => $check_test_credit_user->free
                         ];
+                        }
                     }
-                   
+                  
+                    $check_test_credit_availability = TestCredit::where('test_id',$test->id)->whereIn('credit_id',$credit_ids)->first();
+               
+                    if($check_test_credit_availability){
                     if($lang == 'en'){
                         $test_title = $test->title;
                         $test_desc = $test->description;
@@ -4924,9 +4940,11 @@ try {
                         // 'used' => $is_used,
                         // 'free' => $is_free,
                     ];
+                    }
                 }
              
             }
+            // dd($result_array);
             return response(['status' => 1,'data'=>$result_array]);  
         }
         else{
@@ -4950,18 +4968,41 @@ try {
         $result_array = array();
         $user_id = Auth::id();
         if(!$allTests->isEmpty()){
+            $user_id = Auth::id();
             foreach ($allTests as $key => $test) {
-              $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',1)->get();
+            //   $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',1)->get();
+            
+              $check_credit = QuizCredit::where('user_id',$user_id)->get();
+           
               if(!$check_credit->isEmpty()){
-                $mainStatus = 'Not Completed';
+                $creditIDs = array();
+              
+                foreach ($check_credit as $key => $valuetemp) {
+                    $check_credit_test = TestCredit::where('test_id',$test->id)->where('credit_id',$valuetemp->id)->where('used',1)->first();
+                    if($check_credit_test){
+                    $creditIDs[] = $valuetemp->id; 
+                    }
+                }
+               
+                $creditIDs = array_unique($creditIDs);
+               
+                if(!empty($creditIDs)){
+                 
                     $credit_array_data = array();
-                    foreach ($check_credit as $key => $credit) {
+                    $credit_ids = array();
+                    $mainStatus = 'Not Completed';
+                    foreach ($creditIDs as $key => $credit_id) {
                         $check_remaining_test = TestAttempt::where('test_id',$test->id)->where('user_id',$user_id)
-                        ->where('credit_id',$credit->id)->first();
+                        ->where('credit_id',$credit_id)->first();
   
-
+                        
                     if($check_remaining_test){
-                            if(!$check_remaining_test->is_complete){
+                                if(!$check_remaining_test->is_complete){
+                                 
+                                    $check_test_credit_user = TestCredit::where('test_id',$test->id)->where('credit_id',$credit_id)->first();
+                                    if($check_test_credit_user){
+                                    $credit_ids[] = $credit_id;
+                             
                                 $TestStatus = $check_remaining_test->is_complete;
                                 if($TestStatus){
                                     $Status = 'Completed';
@@ -4971,14 +5012,131 @@ try {
                                     $Status = 'Not Completed';
                                     $mainStatus ='Not Completed';
                                 }
-                            if($credit->used){
+                            if($check_test_credit_user->used){
                                 $is_used = "Yes";
                             }
                             else{
                                 $is_used = "No";
                             }
         
-                            if($credit->free){
+                            if($check_test_credit_user->free){
+                                $is_free = "Yes";
+                            }
+                            else{
+                                $is_free = "No";
+                            }
+                            $credit_array_data[] =[
+                                'id' => $credit_id,
+                                'attempt_id' => $check_remaining_test->id,
+                                'test_status' =>  $Status,
+                                'used' => $is_used,
+                                'free' => $is_free,       
+                            ];
+                        }
+                            }
+                    } 
+                    }
+                 
+                    $check_test_credit_availability = TestCredit::where('test_id',$test->id)->whereIn('credit_id',$credit_ids)->first();
+                    if($check_test_credit_availability){
+                    if($lang == 'en'){
+                        $test_title = $test->title;
+                        $test_desc = $test->description;
+                        $test_inst = $test->instruction;
+                    }
+                    else{
+                        $test_title = $test->title_ur;
+                        $test_desc = $test->description_ur;
+                        $test_inst = $test->instruction_ur;
+                    }
+
+                    ////////
+                 
+                    if(!empty( $credit_array_data)){
+                    $result_array[] =[
+                        'test_id' => $test->id,
+                        'test_title' => $test_title,
+                        'test_status' => $mainStatus,
+                        'test_description' => $test_desc,
+                        'test_instruction' => $test_inst,
+                        'test_type' => $test->type,
+                        'test_layout_type' => $test->test_type,
+                        'accepted_percentage' => $test->accepted_percentage,
+                        'allowed_time(min)' => $test->allowed_time,
+                        'test_credits' => $credit_array_data,
+                    ];
+                    }
+                }
+             
+                }
+           
+                }
+              
+            }
+            // dd($result_array);
+            // dd($result_array);
+            return response(['status' => 1,'data'=>$result_array]);  
+        }
+        else{
+            return response(['status' => 1,'message'=>__('No Data Found',[],$lang),'data'=>$result_array]); 
+        }
+     
+} catch (\Throwable $th) {
+   dd($th);
+    return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+}
+     
+    }
+
+
+
+
+
+
+
+
+    public function getResumeTestLists2(Request $request )
+    {
+try {
+        $lang = get_lang($request);
+        $allTests = Quiz::all();
+        $result_array = array();
+        $user_id = Auth::id();
+        if(!$allTests->isEmpty()){
+            foreach ($allTests as $key => $test) {
+            //   $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',1)->get();
+              $check_credit = QuizCredit::where('user_id',$user_id)->where('used',1)->get();
+              if(!$check_credit->isEmpty()){
+                $mainStatus = 'Not Completed';
+                    $credit_array_data = array();
+                    $credit_ids = array();
+                    foreach ($check_credit as $key => $credit) {
+                        $check_remaining_test = TestAttempt::where('test_id',$test->id)->where('user_id',$user_id)
+                        ->where('credit_id',$credit->id)->first();
+  
+                    if($check_remaining_test){
+                                if(!$check_remaining_test->is_complete){
+                                    $check_test_credit_user = TestCredit::where('test_id',$test->id)->where('credit_id',$credit->id)->first();
+                                    if($check_test_credit_user){
+                                    $credit_ids[] = $credit->id;
+                             
+                                $TestStatus = $check_remaining_test->is_complete;
+                                if($TestStatus){
+                                    $Status = 'Completed';
+                                    $mainStatus ='Completed';
+                                }
+                                else{
+                                    $Status = 'Not Completed';
+                                    $mainStatus ='Not Completed';
+                                }
+                            if($check_test_credit_user->used){
+                                $is_used = "Yes";
+                            }
+                            else{
+                                $is_used = "No";
+                            }
+        
+                            if($check_test_credit_user->free){
                                 $is_free = "Yes";
                             }
                             else{
@@ -4991,10 +5149,13 @@ try {
                                 'used' => $is_used,
                                 'free' => $is_free,       
                             ];
+                        }
                             }
                     } 
                     }
-                 
+                    
+                    $check_test_credit_availability = TestCredit::where('test_id',$test->id)->whereIn('credit_id',$credit_ids)->first();
+                    if($check_test_credit_availability){
                     if($lang == 'en'){
                         $test_title = $test->title;
                         $test_desc = $test->description;
@@ -5005,10 +5166,6 @@ try {
                         $test_desc = $test->description_ur;
                         $test_inst = $test->instruction_ur;
                     }
-
-                 
-               
-                  
 
                     ////////
                     if(!empty( $credit_array_data)){
@@ -5025,6 +5182,7 @@ try {
                         'test_credits' => $credit_array_data,
                     ];
                     }
+                }
                 }
              
             }

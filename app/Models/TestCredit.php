@@ -12,6 +12,8 @@ class TestCredit extends Model
     protected $fillable = [
         'test_id',
         'credit_id',
+        'used',
+        'free',
         'created_at',
         'updated_at'
     ];

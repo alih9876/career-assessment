@@ -886,8 +886,8 @@ public function storeCredit(Request $request){
     $created_by = Auth::id();
     $credit = QuizCredit::create([
         'user_id'  => $end_user_id,
-        'used' => 0,
-        'free'  => $free_credit,
+        // 'used' => 0,
+        // 'free'  => $free_credit,
         'created_at'=>Carbon::now(),
         'created_by'=>$created_by,
     ]);
@@ -895,6 +895,8 @@ public function storeCredit(Request $request){
         $test_credit = TestCredit::create([
             'test_id'  => (int)$quiz_id,
             'credit_id'  => $credit->id,
+            'used' => 0,
+            'free'  => $free_credit,
             'created_at'=>Carbon::now(),
         ]);
     }
