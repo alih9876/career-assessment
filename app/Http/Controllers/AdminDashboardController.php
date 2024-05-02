@@ -647,6 +647,27 @@ public function ajaxListSettings($id = null){
             <div>
             ';
         })
+        ->addColumn('isCompleted', function(TestCredit $quiz) use ($user_id){
+            $testID = $quiz->test_id;
+            $creditID = $quiz->credit_id;
+            $TestStatus = TestAttempt::where('user_id',$user_id)->where('test_id',$testID)->where('credit_id',$creditID)->first();
+            if($TestStatus){
+                $is_complete = $TestStatus->is_complete;
+                if($is_complete){
+                    $testStatus = "Completed"; 
+                }
+                else{
+                    $testStatus = "Not Completed";
+                }
+            }
+            else{
+                $testStatus = "Not Completed";
+            }
+            return '<div style="color:black">
+            '.$testStatus.'
+            <div>
+            ';
+        })
         ->addColumn('action', function(TestCredit $quiz) use($user_id){  
             return '<div style="color:white"> 
             <a href="'.route('admin.quiz.view.user.test_answer',[
@@ -662,7 +683,7 @@ public function ajaxListSettings($id = null){
     
 
     
-        ->rawColumns(['quiz','action'])
+        ->rawColumns(['quiz','isCompleted','action'])
     
         
         ->make(true);

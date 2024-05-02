@@ -44,6 +44,7 @@
                                                     <tr>
                                                         <th>Id</th>
                                                         <th>Test</th>
+                                                        <th>Status</th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
@@ -182,6 +183,7 @@
                 columns: [
                 { data: 'id', name: 'id' },
                 { data: 'quiz', name: 'quiz' },
+                { data: 'isCompleted', name: 'isCompleted' },
                 { data: 'action', name: 'action' },
                 ],
     

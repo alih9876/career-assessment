@@ -217,6 +217,7 @@ Password:  ".$random_password."";
             $test_id = $request->test_id;
             $credit_id = $request->credit_id;
         
+            // echo $credit_id;
             $check_credit = QuizCredit::where('id',$credit_id)->first();
             if($check_credit == null){
                 return response(['status' => 0,'message'=>__('Given Credit_id does not exists in records',[],$lang)]);    
@@ -227,11 +228,6 @@ Password:  ".$random_password."";
                 return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);    
             }
 
-
-            $check_quiz = QuizCredit::where('id',$credit_id)->where('used',0)->first();
-            if($check_quiz == null){
-                return response(['status' => 0,'message'=>__('Given Test Credit Is Already Used',[],$lang)]);    
-            }
 
             $check_quiz_question = QuizQuestion::where('quiz_id',$test_id)->first();
             if($check_quiz_question == null){
@@ -249,7 +245,14 @@ Password:  ".$random_password."";
              if($check_test_credit_user == null){
                 return response(['status' => 0,'message'=>__('Invalid Credit For Current Test',[],$lang)]);  
             }
+            $check_quiz =TestCredit::where('test_id',$test_id)->where('credit_id',$credit_id)->where('used',0)->first();
+            if($check_quiz == null){
+                return response(['status' => 0,'message'=>__('Given Test Credit Is Already Used',[],$lang)]);    
             }
+            }
+
+           
+
 
 /////////////////////////////////////////////
 
@@ -287,10 +290,13 @@ Password:  ".$random_password."";
             $test->is_complete =  0;
             $test->total_questions =  $check_quiz_questions_count->count();
             $test->questions_submitted =  0;
+            // dd($test);
             $test->save();
        
             $check_test_credit_user->used = 1;
             $check_test_credit_user->update();
+            $check_test_credit->used = 1;
+            $check_test_credit->update();
             // $check_quiz->used = 1;
             // $check_quiz->update();
             $result = $this->getTestQuestionLists($request);
@@ -670,7 +676,7 @@ Password:  ".$random_password."";
          
          
       
-
+        
             if($test_id !== 6 && $test_id !== 7){ 
                 $test = new TestSubmission;
                 $test->test_id = $test_id;
@@ -681,6 +687,7 @@ Password:  ".$random_password."";
                 $test->user_answer =  $net_user_answer;
                 $test->save();
             }
+      
             $check_right_answer = QuestionOption::where('id',$option_id)->first();
          
       
@@ -692,6 +699,27 @@ Password:  ".$random_password."";
             if($get_total_questions_count == $get_submitted_questions_count){
                 $check_user_attempt->is_complete = 1;
                 $TestCompletion = 1;
+                $check_submit_test_credit = TestCredit::where('test_id',$test_id)->where('credit_id',$credit_id)
+                ->where('used',1)->first();
+                $check_submit_test_credit->completed = 1;
+                $check_submit_test_credit->update();
+                $isNetWholeCompleted = 0;
+                $check_submit_test_credit_list = TestCredit::where('credit_id',$credit_id)
+                ->get();
+                if(!$check_submit_test_credit_list->isEmpty()){
+                    foreach ($check_submit_test_credit_list as $key => $creditList) {
+                        if($creditList->completed){
+                            $isNetWholeCompleted = 1;
+                        }
+                        else{
+                            $isNetWholeCompleted = 0; 
+                        }
+                    }
+                }
+                if($isNetWholeCompleted){
+                    $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
+                    $check_submit_quiz_credit->updated();
+                }
             }
             $check_user_attempt->question_id = $question_id;
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
@@ -2619,7 +2647,7 @@ Password:  ".$random_password."";
                 $check_user_attempt->nr_percent = $nrPercent;
         }
     else if($test_id === 6){   //Spatial TEST
-                  
+            $NetCheck = 0;
             $spatialObtained = $check_user_attempt->spatial_obtained;
             $spatialTotal = 65;
             $spatialReportLevel = null;
@@ -2630,6 +2658,10 @@ Password:  ".$random_password."";
             }
             if($get_submitted_questions_count === 1){// Spatial Test Question 1
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -2686,8 +2718,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 2){// Spatial Test Question 2
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -2744,8 +2781,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 3){// Spatial Test Question 3
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -2802,8 +2844,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 4){// Spatial Test Question 4
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -2860,8 +2907,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 5){// Spatial Test Question 5
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -2918,8 +2970,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 6){// Spatial Test Question 6
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -2976,8 +3033,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 7){// Spatial Test Question 7
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -3034,8 +3096,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 8){// Spatial Test Question 8
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -3092,8 +3159,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 9){// Spatial Test Question 9
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -3150,8 +3222,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 10){// Spatial Test Question 10
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -3208,8 +3285,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 11){// Spatial Test Question 11
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -3266,8 +3348,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 12){// Spatial Test Question 12
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -3324,8 +3411,13 @@ Password:  ".$random_password."";
                        $test_spatial->save();
                 }
             }
+            }
             else if($get_submitted_questions_count === 13){// Spatial Test Question 13 Last
                 $submittedArray = json_decode($net_user_answer);
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 foreach ($submittedArray as $key => $sub_ans) {
                     $test_spatial = new TestSubmission;
                     $test_spatial->test_id = $test_id;
@@ -3381,6 +3473,7 @@ Password:  ".$random_password."";
                     }
                        $test_spatial->save();
                 }
+            }
 
          
                 if($spatialObtained < 34){
@@ -4544,7 +4637,9 @@ Password:  ".$random_password."";
     else if($test_id === 9){// Core Value Test
         $IsCorrect = 0;
     }
+            if($NetCheck){
             $check_user_attempt->update();
+            }
             // dd($IsCorrect);
             if($test_id !== 6 && $test_id !== 7){  // Means tests are not spatial and 3d then it enters in condition
             $test->is_correct = $IsCorrect;
@@ -4662,7 +4757,7 @@ Password:  ".$random_password."";
             // $check_user_attempt =TestAttempt::where('id',$attempt_id)->where('user_id',$user_id)->first();
            
           
-
+// dd($result->original);
             return response(['status' => 1,'attempt_id'=>$attempt_id,'test_status'=>$TestStatus,'total_questions'=>$totalTestQuestions,'submitted_questions'=>$totalTestQuestionsSubmit,'start_time(Unix-TimeStamp)'=>$start_time,
             'elapsed_time(h:i:s)'=>$elapsed_time,'elapsed_question_id'=>$elapsed_question_id,'end_time(Unix-TimeStamp)'=>$end_time,'data'=> $result->original['data']]);   
         } catch (\Throwable $th) {
@@ -4698,6 +4793,7 @@ Password:  ".$random_password."";
                 return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
             }
          
+         
             // $check_quiz = QuizCredit::where('user_id',$user_id)->where('quiz_id',$test_id)->latest()->first();
             // if($check_quiz == null){
             //     return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
@@ -4719,7 +4815,7 @@ Password:  ".$random_password."";
             $getTestType = $check_quiz_exists->test_type; 
             // return response(['status' => 1,'data'=>$getTestType]);  
             // $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
-
+       
             if($getTestType == 'Multiple_CheckBox_Type' || $getTestType == 'Multiple_checkBox_type' || $getTestType == 'multiple_checkBox_type'){
                 $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
                 ->where('id','>=',$elapsed_question_id)->get();
@@ -4730,12 +4826,13 @@ Password:  ".$random_password."";
             else{
                 $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
                 ->where('id','>',$elapsed_question_id)->get();
+                // return response(['status'=> $check_quiz_questions]);
                 if( $check_quiz_questions->isEmpty()){
                     return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
                 }
             }
           
-        
+         
             // $check_user_attempt =TestAttempt::where('attempt_id',$attempt_id)->where('user_id',$user_id)->where('test_id',$test_id)->first();
          
 
@@ -4866,8 +4963,184 @@ Password:  ".$random_password."";
 
 
 
+    public function getUserTestAttempts(Request $request )
+    {
+        try {
+            $lang = get_lang($request);
+            $user_id = Auth::id();
+            $getAttempts = TestAttempt::where('user_id',$user_id)->get();
+            if(!$getAttempts->isEmpty()){
+                return response(['status' => 1,'data'=>$getAttempts]);  
+            }
+            else{
+                return response(['status' => 1,'message'=>"No Data Found"]);    
+            }
+        } catch (\Throwable $th) {
+            dd($th);
+            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+        }
+    }
+
+
+
+
+
+    public function getUserTestSubmissions(Request $request )
+    {
+        try {
+        
+            $lang = get_lang($request);
+            $messages = [
+                'test_id.required' => __('The Test_id field is required',[],$lang),
+                'test_id.numeric' => __('The Test_id field must be numeric',[],$lang),
+                'credit_id.required' => __('The Credit_id field is required',[],$lang),
+                'credit_id.numeric' => __('The Credit_id field must be numeric',[],$lang),
+            ];
+            $validator = Validator::make($request->all(), [
+                'test_id' => 'required|numeric',
+                'credit_id' => 'required|numeric',
+            ],$messages);
+            $data_array = array();
+            if($validator->fails()){
+                return response(['status'=>0,'error' => $validator->errors()],500);
+            }
+            $test_id = $request->test_id;
+            $check_quiz_exists = Quiz::where('id',$test_id)->first();
+            if($check_quiz_exists == null){
+                return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
+            }
+            $credit_id = $request->credit_id;
+            $check_quiz_credits = QuizCredit::where('id',$credit_id)->first();
+            if($check_quiz_credits == null){
+                return response(['status' => 0,'message'=>__('Given Credit_id does not exists in records',[],$lang)]);      
+            }
+
+            $user_id = Auth::id();
+            $getAttemptSubmissions = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)->where('credit_id',$credit_id)->get();
+            if(!$getAttemptSubmissions->isEmpty()){
+                return response(['status' => 1,'data'=>$getAttemptSubmissions]);  
+            }
+            else{
+                return response(['status' => 1,'message'=>"No Data Found"]);    
+            }
+        } catch (\Throwable $th) {
+            dd($th);
+            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+        }
+    }
+
 
     public function getTestLists(Request $request )
+    {
+try {
+        $lang = get_lang($request);
+        $allTests = Quiz::all();
+     
+        $result_array = array();
+        $user_id = Auth::id();
+      
+        if(!$allTests->isEmpty()){
+            foreach ($allTests as $key => $test) {
+                // $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',0)->latest()->first();
+                $check_credit = QuizCredit::where('user_id',$user_id)->where('completed',0)->first();
+                if($check_credit){
+                    $check_credit_2 = TestCredit::where('test_id',$test->id)->where('credit_id',$check_credit->id)->where('used',0)->first();
+                    if($check_credit_2){
+                    $credit_id =  $check_credit->id;
+                    $credit_array_data = array();
+                    $credit_ids = array();
+                    $check_test_credit_user = TestCredit::where('test_id',$test->id)->where('credit_id',$credit_id)->first();
+                    if($check_test_credit_user){
+                    
+                        $credit_ids[] = $credit_id;
+                        
+                    if($check_test_credit_user->used){
+                        $is_used = "Yes";
+                    }
+                    else{
+                        $is_used = "No";
+                    }
+
+                    if($check_test_credit_user->free){
+                        $is_free = "Yes";
+                    }
+                    else{
+                        $is_free = "No";
+                    }
+
+
+                    if($check_test_credit_user->completed){
+                        $isComplete = "Completed";
+                    }
+                    else{
+                        $isComplete = "Not Completed";
+                    }
+
+                    $credit_array_data[] =[
+                        'id' => $credit_id,
+                        'used' => $is_used,
+                        'free' => $is_free,
+                        'status' => $isComplete,
+                
+                    ];
+                    }
+
+                    $check_test_credit_availability = TestCredit::where('test_id',$test->id)->whereIn('credit_id',$credit_ids)->first();
+               
+                    if($check_test_credit_availability){
+                    if($lang == 'en'){
+                        $test_title = $test->title;
+                        $test_desc = $test->description;
+                        $test_inst = $test->instruction;
+                    }
+                    else{
+                        $test_title = $test->title_ur;
+                        $test_desc = $test->description_ur;
+                        $test_inst = $test->instruction_ur;
+                    }
+                    $check_quiz_questions_count = QuizQuestion::where('quiz_id',$test->id)->get();
+                    $totalTestQuestions = $check_quiz_questions_count->count();
+
+                    $result_array[] =[
+                        'test_id' => $test->id,
+                        'test_title' => $test_title,
+                        'total_questions' => $totalTestQuestions,
+                        'test_description' => $test_desc,
+                        'test_instruction' => $test_inst,
+                        'test_type' => $test->type,
+                        'test_layout_type' => $test->test_type,
+                        'accepted_percentage' => $test->accepted_percentage,
+                        'allowed_time(min)' => $test->allowed_time,
+                        'test_credits' => $credit_array_data,
+                    
+                    ];
+                    }
+                }
+                else{
+
+                }
+
+            }
+            }
+            // dd($result_array);
+            return response(['status' => 1,'data'=>$result_array]);  
+        }
+        else{
+            return response(['status' => 1,'message'=>__('No Data Found',[],$lang),'data'=>$result_array]); 
+        }
+     
+} catch (\Throwable $th) {
+   dd($th);
+    return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+}
+     
+    }
+
+
+
+
+
+    public function getTestListsBackUp(Request $request )
     {
 try {
         $lang = get_lang($request);
@@ -4903,10 +5176,20 @@ try {
                         else{
                             $is_free = "No";
                         }
+
+
+                        if($check_test_credit_user->completed){
+                            $isComplete = "Completed";
+                        }
+                        else{
+                            $isComplete = "Not Completed";
+                        }
+
                         $credit_array_data[] =[
                             'id' => $credit->id,
                             'used' => $is_used,
                             'free' => $is_free,
+                            'status' => $isComplete,
                             // 'used' => $check_test_credit_user->used,
                             // 'free' => $check_test_credit_user->free
                         ];
@@ -4964,6 +5247,130 @@ try {
 
 
     public function getResumeTestLists(Request $request )
+    {
+try {
+        $lang = get_lang($request);
+        $allTests = Quiz::all();
+        $result_array = array();
+        $user_id = Auth::id();
+        if(!$allTests->isEmpty()){
+            $user_id = Auth::id();
+            foreach ($allTests as $key => $test) {
+              $check_credit = QuizCredit::where('user_id',$user_id)->where('used',1)->latest()->first();
+              if($check_credit){
+                $creditIDs = array();
+                $check_credit_test = TestCredit::where('test_id',$test->id)->where('credit_id',$check_credit->id)->where('used',1)->first();
+                if($check_credit_test){
+                    $creditIDs[] = $check_credit->id; 
+                }
+                $creditIDs = array_unique($creditIDs);
+                if(!empty($creditIDs)){
+                    $credit_array_data = array();
+                    $credit_ids = array();
+                    $mainStatus = 'Not Completed';
+                    foreach ($creditIDs as $key => $credit_id) {
+                        $check_remaining_test = TestAttempt::where('test_id',$test->id)->where('user_id',$user_id)
+                        ->where('credit_id',$credit_id)->first();
+  
+                        
+                    if($check_remaining_test){
+                                if(!$check_remaining_test->is_complete){
+                                 
+                                    $check_test_credit_user = TestCredit::where('test_id',$test->id)->where('credit_id',$credit_id)->first();
+                                    if($check_test_credit_user){
+                                    $credit_ids[] = $credit_id;
+                             
+                                $TestStatus = $check_remaining_test->is_complete;
+                                if($TestStatus){
+                                    $Status = 'Completed';
+                                    $mainStatus ='Completed';
+                                }
+                                else{
+                                    $Status = 'Not Completed';
+                                    $mainStatus ='Not Completed';
+                                }
+                            if($check_test_credit_user->used){
+                                $is_used = "Yes";
+                            }
+                            else{
+                                $is_used = "No";
+                            }
+        
+                            if($check_test_credit_user->free){
+                                $is_free = "Yes";
+                            }
+                            else{
+                                $is_free = "No";
+                            }
+                            $credit_array_data[] =[
+                                'id' => $credit_id,
+                                'attempt_id' => $check_remaining_test->id,
+                                'test_status' =>  $Status,
+                                'used' => $is_used,
+                                'free' => $is_free,       
+                            ];
+                        }
+                            }
+                    } 
+                    }
+                 
+                    $check_test_credit_availability = TestCredit::where('test_id',$test->id)->whereIn('credit_id',$credit_ids)->first();
+                    if($check_test_credit_availability){
+                    if($lang == 'en'){
+                        $test_title = $test->title;
+                        $test_desc = $test->description;
+                        $test_inst = $test->instruction;
+                    }
+                    else{
+                        $test_title = $test->title_ur;
+                        $test_desc = $test->description_ur;
+                        $test_inst = $test->instruction_ur;
+                    }
+
+                    if(!empty( $credit_array_data)){
+                    $result_array[] =[
+                        'test_id' => $test->id,
+                        'test_title' => $test_title,
+                        'test_status' => $mainStatus,
+                        'test_description' => $test_desc,
+                        'test_instruction' => $test_inst,
+                        'test_type' => $test->type,
+                        'test_layout_type' => $test->test_type,
+                        'accepted_percentage' => $test->accepted_percentage,
+                        'allowed_time(min)' => $test->allowed_time,
+                        'test_credits' => $credit_array_data,
+                    ];
+                    }
+                }
+             
+                }
+              }
+              else{
+
+              }              
+            }
+            // dd($result_array);
+            // dd($result_array);
+            return response(['status' => 1,'data'=>$result_array]);  
+        }
+        else{
+            return response(['status' => 1,'message'=>__('No Data Found',[],$lang),'data'=>$result_array]); 
+        }
+     
+} catch (\Throwable $th) {
+   dd($th);
+    return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+}
+     
+    }
+
+
+
+
+
+
+
+    public function getResumeTestListsBackUp(Request $request )
     {
 try {
         $lang = get_lang($request);
@@ -5090,6 +5497,7 @@ try {
 }
      
     }
+
 
 
 

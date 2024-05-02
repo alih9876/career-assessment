@@ -14,6 +14,7 @@ class QuizCredit extends Model
         'user_id',
         'used',
         'free',
+        'completed',
         'option_c',
         'option_d',
         'correct_option',

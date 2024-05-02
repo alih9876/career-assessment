@@ -14,6 +14,7 @@ class TestCredit extends Model
         'credit_id',
         'used',
         'free',
+        'completed',
         'created_at',
         'updated_at'
     ];

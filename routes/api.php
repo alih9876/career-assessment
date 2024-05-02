@@ -40,6 +40,8 @@ Route::group([
     Route::post('submit_question', [EndUserController::class, 'submitQuestion'])->name('submitQuestion');
     Route::post('resume_test', [EndUserController::class, 'resumeTest'])->name('resumeTest');
     Route::post('get_test_questions_list', [EndUserController::class, 'getTestQuestionLists'])->name('getTestQuestionLists');
+    Route::get('get_user_test_attempts', [EndUserController::class, 'getUserTestAttempts'])->name('getUserTestAttempts');
+    Route::post('get_user_test_submissions', [EndUserController::class, 'getUserTestSubmissions'])->name('getUserTestSubmissions');
     // Route::post('get_resume_test_questions_list', [EndUserController::class, 'getResumeTestQuestionLists'])->name('getResumeTestQuestionLists');
   });
 
