@@ -169,6 +169,53 @@ class AdminDashboardController extends Controller
 
 
 
+    
+    public function destroyQuizCredit(Request $request)
+    {
+        $creditAttempts = TestAttempt::where('credit_id',$request->id)->get();   
+        $creditSubmissions = TestSubmission::where('credit_id',$request->id)->get();   
+        $creditTests = TestCredit::where('credit_id',$request->id)->get();   
+        if(!$creditSubmissions->isEmpty()){
+            foreach ($creditSubmissions as $key => $submission) {
+             $submission->delete();
+            }
+        }
+        if(!$creditAttempts->isEmpty()){
+            foreach ($creditAttempts as $key => $attempt) {
+             $attempt->delete();
+            }
+        }
+        if(!$creditTests->isEmpty()){
+            foreach ($creditTests as $key => $credit) {
+             $credit->delete();
+            }
+        }
+        $credit = QuizCredit::find($request->id);    
+        if($credit){
+             if($credit->delete()){
+                
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Credit Deleted Successfully!'
+                ]);
+             } 
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'something went wrong'
+            ]);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Credit not found'
+        ]);
+    }
+
+
+
+
+
 
 
     public function showuser($id)
@@ -552,12 +599,7 @@ public function ajaxListSettings($id = null){
             <div>
             ';
         })
-        ->addColumn('quiz', function(QuizCredit $quiz){
-            return '<div style="color:black">
-            '.$quiz->quiz->title.'
-            <div>
-            ';
-        })
+     
         ->addColumn('used', function(QuizCredit $quiz){
             if($quiz->used){
             return '<div style="color:black">
@@ -588,6 +630,28 @@ public function ajaxListSettings($id = null){
                 ';  
             }
         })
+        ->addColumn('complete', function(QuizCredit $quiz){
+            if($quiz->completed){
+            return '<div style="color:black">
+            Yes
+            <div>
+            ';
+            }
+            else{
+                return '<div style="color:black">
+                No
+                <div>
+                ';  
+            }
+        })
+        ->addColumn('total_tests', function(QuizCredit $quiz){
+            $CheckCountTest = TestCredit::where('credit_id',$quiz->id)->get();
+            $CheckCountTestInfo = $CheckCountTest->count();
+            return '<div style="color:black">
+            '.$CheckCountTestInfo.'
+            <div>
+            ';
+        })
 
         ->addColumn('created_by', function(QuizCredit $quiz){
             return '<div style="color:black">
@@ -595,9 +659,14 @@ public function ajaxListSettings($id = null){
             <div>
             ';
         })
+        ->addColumn('action', function(QuizCredit $quiz){  
+            return '<div style="color:white"> 
+            <a data-id='.$quiz->id.' href="#" class="badge badge-danger delete-credit">Delete</a>
+        
+        <div>';  
+        })
 
-    
-        ->rawColumns(['created_by','used','free','user','quiz'])
+        ->rawColumns(['created_by','used','free','user','complete','total_tests','action'])
     
         
         ->make(true);

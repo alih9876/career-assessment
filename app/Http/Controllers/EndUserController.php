@@ -279,6 +279,7 @@ Password:  ".$random_password."";
             // dd($test_duration);
             $check_quiz_questions_count = QuizQuestion::where('quiz_id',$test_id)->get();
             $totalTestQuestions = $check_quiz_questions_count->count();
+        
             $test = new TestAttempt;
             $test->test_id = $test_id;
             $test->user_id =  $user_id;
@@ -290,7 +291,7 @@ Password:  ".$random_password."";
             $test->is_complete =  0;
             $test->total_questions =  $check_quiz_questions_count->count();
             $test->questions_submitted =  0;
-            // dd($test);
+         
             $test->save();
        
             $check_test_credit_user->used = 1;
@@ -299,8 +300,9 @@ Password:  ".$random_password."";
             $check_test_credit->update();
             // $check_quiz->used = 1;
             // $check_quiz->update();
+       
             $result = $this->getTestQuestionLists($request);
-        //   dd($result);
+        //   dd($result->original);
 
           
             return response(['status' => 1,'attempt_id'=>$test->id,'total_questions'=>$totalTestQuestions,'data'=> $result->original['data']]);  
@@ -335,23 +337,43 @@ Password:  ".$random_password."";
             if($check_quiz_exists == null){
                 return response(['status' => 0,'message'=>__('Given Test_id does not exists in records',[],$lang)]);      
             }
-            $check_user = QuizCredit::where('user_id',$user_id)->latest()->first();
-            if($check_user == null){
+            // return response(['status' => $test_id]);  
+
+            // $check_user = QuizCredit::where('user_id',$user_id)->latest()->first();
+            // if($check_user == null){
+            //     return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+            // }
+            // else{
+            // $CreditID = $check_user->id;
+            // $check_user_credit = TestCredit::where('credit_id',$CreditID)->where('test_id',$test_id)->latest()->first();
+            //    if($check_user_credit == null){
+            //     return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+            //     }   
+            // }
+
+            $check_user = QuizCredit::where('user_id',$user_id)->get();
+            if($check_user->isEmpty()){
                 return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
             }
             else{
-            $CreditID = $check_user->id;
-            $check_user_credit = TestCredit::where('credit_id',$CreditID)->where('test_id',$test_id)->latest()->first();
-               if($check_user_credit == null){
-                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+                $existCheck = 0;
+                foreach ($check_user as $key => $valuetmp) {
+                    $CreditID = $valuetmp->id;
+                    $check_user_credit = TestCredit::where('credit_id',$CreditID)->where('test_id',$test_id)->latest()->first();
+                    if($check_user_credit){
+                        $existCheck = 1;  
+                    }
                 }
+                if($existCheck == 0){
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);   
+                } 
             }
 
             $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
             if( $check_quiz_questions->isEmpty()){
                 return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
             }
-       
+         
             $testType=$check_quiz_exists->test_type;
                 // return response(['status' => 0,'message'=>__( "AASDSDAS",[],$lang)]);  
             foreach ($check_quiz_questions as $key => $question) {
@@ -672,7 +694,7 @@ Password:  ".$random_password."";
           
 
      
-      
+  
          
          
       
@@ -704,34 +726,36 @@ Password:  ".$random_password."";
             $get_submitted_questions_count += 1;
          
             if($get_total_questions_count == $get_submitted_questions_count){
+             
                 $check_user_attempt->is_complete = 1;
                 $TestCompletion = 1;
                 $check_submit_test_credit = TestCredit::where('test_id',$test_id)->where('credit_id',$credit_id)
                 ->where('used',1)->first();
                 $check_submit_test_credit->completed = 1;
                 $check_submit_test_credit->update();
+                $isNetWholeCompletedCheck = 0;
                 $isNetWholeCompleted = 0;
                 $check_submit_test_credit_list = TestCredit::where('credit_id',$credit_id)
                 ->get();
-          
                 if(!$check_submit_test_credit_list->isEmpty()){
+                    $TOTALCOUNT = $check_submit_test_credit_list->count();
                     foreach ($check_submit_test_credit_list as $key => $creditList) {
                         if($creditList->completed){
-                            $isNetWholeCompleted = 1;
-                        }
-                        else{
-                            $isNetWholeCompleted = 0; 
+                            $isNetWholeCompleted += 1;
                         }
                     }
+                    if($TOTALCOUNT == $isNetWholeCompleted){
+                        $isNetWholeCompletedCheck =1;
+                    }
                 }
-           
-                if($isNetWholeCompleted){
-                    // dd($isNetWholeCompleted);
+              
+                if($isNetWholeCompletedCheck){
+                 
                     $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
                     $check_submit_quiz_credit->completed = 1;
                     $check_submit_quiz_credit->update();
                 }
-                // dd( $isNetWholeCompleted);
+              
             }
             $check_user_attempt->question_id = $question_id;
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
@@ -4757,7 +4781,7 @@ Password:  ".$random_password."";
             $test_id = $request->test_id;
             $attempt_id = $request->attempt_id;
         
-          
+        //   dd($test_id);
 
             $get_attempt = TestAttempt::where('id',$attempt_id)->first();
             if($get_attempt == null){
@@ -4863,19 +4887,26 @@ Password:  ".$random_password."";
             //     return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
             // }
 
-
-            $check_user = QuizCredit::where('user_id',$user_id)->latest()->first();
-            if($check_user == null){
+            // return response(['status'=>  $CreditID]);
+            // $check_user = QuizCredit::where('user_id',$user_id)->latest()->first();
+            $check_user = QuizCredit::where('user_id',$user_id)->get();
+            if($check_user->isEmpty()){
                 return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
             }
             else{
-            $CreditID = $check_user->id;
-            $check_user_credit = TestCredit::where('credit_id',$CreditID)->where('test_id',$test_id)->latest()->first();
-               if($check_user_credit == null){
-                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);    
+                $existCheck = 0;
+                foreach ($check_user as $key => $valuetmp) {
+                    $CreditID = $valuetmp->id;
+                    $check_user_credit = TestCredit::where('credit_id',$CreditID)->where('test_id',$test_id)->latest()->first();
+                    if($check_user_credit){
+                        $existCheck = 1;  
+                    }
                 }
+                if($existCheck == 0){
+                return response(['status' => 0,'message'=>__('Invalid Test_id For Current User',[],$lang)]);   
+                } 
             }
-
+      
             $getTestType = $check_quiz_exists->test_type; 
             // return response(['status' => 1,'data'=>$getTestType]);  
             // $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
@@ -4890,7 +4921,7 @@ Password:  ".$random_password."";
             else{
                 $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
                 ->where('id','>',$elapsed_question_id)->get();
-                // return response(['status'=> $check_quiz_questions]);
+         
                 if( $check_quiz_questions->isEmpty()){
                     return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
                 }

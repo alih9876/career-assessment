@@ -45,6 +45,7 @@ Route::get('/', function () {
     Route::get('/admin/show/setting/{id}',[AdminDashboardController::class,'showsetting'])->name('admin.setting.show');
     Route::get('/admin/edit/setting/{id}', [AdminDashboardController::class,'showEditSetting'])->name('admin.setting.edit.show');
     Route::delete('/admin/delete/setting',[AdminDashboardController::class,'destroysetting'])->name('admin.setting.delete');
+    Route::delete('/admin/delete/quiz_credit',[AdminDashboardController::class,'destroyQuizCredit'])->name('admin.quiz_credit.delete');
    
     Route::post('/admin/updatee/setting/{id}', [AdminDashboardController::class,'updateSetting'])->name('admin.setting.update');  
     

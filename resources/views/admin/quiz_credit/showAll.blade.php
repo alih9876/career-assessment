@@ -33,11 +33,12 @@
                                                     <tr>
                                                         <th>Id</th>
                                                         <th>User</th>
-                                                        <th>Quiz</th>
                                                         <th>Used</th>
                                                         <th>Free</th>
+                                                        <th>Completed</th>
+                                                        <th>Total Tests</th>
                                                         <th>Created By</th>
-                                                        {{-- <th>Action</th> --}}
+                                                        <th>Action</th>
                                                     </tr>
                                                 </thead>
                                                
@@ -175,11 +176,12 @@
                 columns: [
                 { data: 'id', name: 'id' },
                 { data: 'user', name: 'user' },
-                { data: 'quiz', name: 'quiz' },
                 { data: 'used', name: 'used' },
                 { data: 'free', name: 'free' },
+                { data: 'complete', name: 'complete' },
+                { data: 'total_tests', name: 'total_tests' },
                 { data: 'created_by', name: 'created_by' },
-                // { data: 'action', name: 'action' },
+                { data: 'action', name: 'action' },
                 ],
     
                 dom: 'lfrBtip',
@@ -194,7 +196,7 @@
           //   end list service
       
           
-          $('body').on('click','.delete-setting',function(){
+          $('body').on('click','.delete-credit',function(){
                 let _self = $(this);
                 swal({
                     title: 'Are you sure?',
@@ -208,7 +210,7 @@
 
                         swal(
                             'Deleted!',
-                            'Setting has been deleted.',
+                            'Credit has been deleted.',
                             'success'
                         )
                         let data = {
@@ -217,7 +219,7 @@
                         }
                         $.ajax({
                             type: 'delete',
-                            url:'{{ route("admin.setting.delete") }}',
+                            url:'{{ route("admin.quiz_credit.delete") }}',
                             data: data,
                             headers:
                             {
@@ -227,7 +229,7 @@
                                 $("#msg").html(data.msg);
                             }
                             }).always(function (data) {
-                                $('#setting_datatable').DataTable().draw(false);
+                                $('#quiz_credit_datatable').DataTable().draw(false);
                             });
                 })
             });
