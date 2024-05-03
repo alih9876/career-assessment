@@ -678,6 +678,11 @@ Password:  ".$random_password."";
       
         
             if($test_id !== 6 && $test_id !== 7){ 
+                $NetCheck = 0;
+                $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+                if($CheckSubmission == null){
+                    $NetCheck = 1;
                 $test = new TestSubmission;
                 $test->test_id = $test_id;
                 $test->user_id =  $user_id;
@@ -686,16 +691,18 @@ Password:  ".$random_password."";
                 $test->option_id =  $option_id;
                 $test->user_answer =  $net_user_answer;
                 $test->save();
+                }
             }
       
             $check_right_answer = QuestionOption::where('id',$option_id)->first();
          
-      
+     
           
             $TestCompletion = 0;
             $get_submitted_questions_count =  $check_user_attempt->questions_submitted;
             $get_total_questions_count =  $check_user_attempt->total_questions;
             $get_submitted_questions_count += 1;
+         
             if($get_total_questions_count == $get_submitted_questions_count){
                 $check_user_attempt->is_complete = 1;
                 $TestCompletion = 1;
@@ -706,6 +713,7 @@ Password:  ".$random_password."";
                 $isNetWholeCompleted = 0;
                 $check_submit_test_credit_list = TestCredit::where('credit_id',$credit_id)
                 ->get();
+          
                 if(!$check_submit_test_credit_list->isEmpty()){
                     foreach ($check_submit_test_credit_list as $key => $creditList) {
                         if($creditList->completed){
@@ -716,10 +724,14 @@ Password:  ".$random_password."";
                         }
                     }
                 }
+           
                 if($isNetWholeCompleted){
+                    // dd($isNetWholeCompleted);
                     $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
-                    $check_submit_quiz_credit->updated();
+                    $check_submit_quiz_credit->completed = 1;
+                    $check_submit_quiz_credit->update();
                 }
+                // dd( $isNetWholeCompleted);
             }
             $check_user_attempt->question_id = $question_id;
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
@@ -3505,7 +3517,7 @@ Password:  ".$random_password."";
             $check_user_attempt->spatial_percent = $spatialPercent;
     }
     else if($test_id === 7){   //3D TEST
-                  
+        $NetCheck = 0;
         $threeObtained = $check_user_attempt->three_d_obtained;
         $threeTotal = 30;
         $threeReportLevel = null;
@@ -3516,6 +3528,10 @@ Password:  ".$random_password."";
         }
         if($get_submitted_questions_count === 1){// 3D TEST Question 1
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3554,8 +3570,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 2){// 3D TEST Question 2
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3594,8 +3615,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 3){// 3D TEST Question 3
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3634,8 +3660,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 4){// 3D TEST Question 4
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3674,8 +3705,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 5){// 3D TEST Question 5
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3714,8 +3750,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 6){// 3D TEST Question 6
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3754,8 +3795,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 7){// 3D TEST Question 7
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3794,8 +3840,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 8){// 3D TEST Question 8
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3834,8 +3885,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 9){// 3D TEST Question 9
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3874,8 +3930,13 @@ Password:  ".$random_password."";
                    $test_three_d->save();
             }
         }
+        }
         elseif($get_submitted_questions_count === 10){// 3D TEST Question 10 LAST
             $submittedArray = json_decode($net_user_answer);
+            $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+            ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
+            if($CheckSubmission == null){
+                $NetCheck = 1;
             foreach ($submittedArray as $key => $sub_ans) {
                 $test_three_d = new TestSubmission;
                 $test_three_d->test_id = $test_id;
@@ -3913,6 +3974,7 @@ Password:  ".$random_password."";
                 }
                    $test_three_d->save();
             }
+        }
       
             if($threeObtained < 16){
                 $threeReportLevel = "Low";
@@ -4642,8 +4704,10 @@ Password:  ".$random_password."";
             }
             // dd($IsCorrect);
             if($test_id !== 6 && $test_id !== 7){  // Means tests are not spatial and 3d then it enters in condition
-            $test->is_correct = $IsCorrect;
-            $test->update();
+                if($NetCheck){
+                    $test->is_correct = $IsCorrect;
+                    $test->update();
+                }
             }
          
             if($get_test_info->test_type == 'Multiple_CheckBox_Type' || $get_test_info->test_type == 'Multiple_checkBox_type' || $get_test_info->test_type == 'multiple_checkBox_type'){
