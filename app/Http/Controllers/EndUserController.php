@@ -5125,6 +5125,204 @@ Password:  ".$random_password."";
     }
 
 
+
+
+
+
+    public function getCompletedTestLists(Request $request )
+    {
+try {
+        $lang = get_lang($request);
+        $result_array = array();
+        $user_id = Auth::id();
+        $completedCreditIDs = array();
+        $allCreditUsers =QuizCredit::where('user_id',$user_id)->where('used',1)->get();
+        if(!$allCreditUsers->isEmpty()){
+            foreach ($allCreditUsers as $key => $credit) {
+                $checkCompletedTestCredit =TestCredit::where('credit_id',$credit->id)->where('used',1)->where('completed',1)->first();
+                if($checkCompletedTestCredit){
+                    $completedCreditIDs[] = $credit->id;
+                }
+            }
+        }
+        if(!empty($completedCreditIDs)){
+            $creditTestDetails = array();
+            $completedCreditIDs = array_unique($completedCreditIDs);
+            foreach ($completedCreditIDs as $key => $creditID) {
+                $checkCreditCompletedAttempts = TestAttempt::where('user_id',$user_id)->where('credit_id',$creditID)
+                                                ->where('is_complete',1)->get();
+                if(!$checkCreditCompletedAttempts->isEmpty()){
+                    foreach ($checkCreditCompletedAttempts as $key => $value1) {
+                        $testMarkingDetails = array();
+                        $dateTimeStart = \DateTime::createFromFormat('U', $value1->start_time);
+                        $formattedDateTimeStart = $dateTimeStart->format('d-m-Y H:i:sa');
+                        $dateTimeEnd = \DateTime::createFromFormat('U', $value1->end_time);
+                        $formattedDateTimeEnd = $dateTimeEnd->format('d-m-Y H:i:sa');
+                        if($value1->is_complete){
+                            $testStatus = "Completed";
+                        }
+                        else{
+                            $testStatus = "Pending";
+                        }
+                        if($value1->test_id == 1){   //Personality Test
+                            $testMarkingDetails =[
+                                'EI'=>$value1->EI,
+                                'SN'=>$value1->SN,
+                                'TF'=>$value1->TF,
+                                'JP'=>$value1->JP,
+                                'ReportType'=>$value1->Personality_Report_Type,
+                            ];
+                        }
+                        else if($value1->test_id == 2){   //Emotional Test
+                            $testMarkingDetails =[
+                                'Self Awareness(%)'=>$value1->self_awareness_percent,
+                                'Self Confidence(%)'=>$value1->self_confidence_percent,
+                                'Self Control(%)'=>$value1->self_control_percent,
+                                'Empathy(%)'=>$value1->empaty_percent,
+                                'Motivation(%)'=>$value1->motivation_percent,
+                                'Social Competence(%)'=>$value1->social_competence_percent,
+                            ];
+                        }
+                        else if($value1->test_id == 3){   //Visual Test
+                            $testMarkingDetails =[
+                                'Vr Level'=>$value1->vr_percent.'% ('.$value1->vr_level.')',
+                            ];
+                        }
+                        else if($value1->test_id == 4){   //Figure Test
+                            $testMarkingDetails =[
+                                'Fw Level'=>$value1->fw_percent.'% ('.$value1->fw_level.')',
+                            ];
+                        }
+                        else if($value1->test_id == 5){   //Numerical Test
+                            $testMarkingDetails =[
+                                'Nr Level'=>$value1->nr_percent.'% ('.$value1->nr_level.')',
+                            ];
+                        }
+                        else if($value1->test_id == 6){   //Spatial Test
+                            $testMarkingDetails =[
+                                'Spatial Level'=>$value1->spatial_percent.'% ('.$value1->spatial_level.')',
+                            ];
+                        }
+                        else if($value1->test_id == 7){   //3D Test
+                            $testMarkingDetails =[
+                                'Three D Level'=>$value1->three_d_percent.'% ('.$value1->three_d_level.')',
+                            ];
+                        }
+                        else if($value1->test_id == 8){   //Carrier Test
+                        
+                            $numberFloat = (float)$value1->A;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrA = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->B;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrB = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->C;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrC = number_format($roundedNumber, 2);
+                    
+                            $numberFloat = (float)$value1->D;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrD = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->E;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrE = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->F;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrF = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->G;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrG = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->H;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrH = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->I;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrI = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->J;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrJ = number_format($roundedNumber, 2);
+
+                            $numberFloat = (float)$value1->K;
+                            $roundedNumber = round($numberFloat, 2);
+                            $roundedStrK = number_format($roundedNumber, 2);
+
+                            $testMarkingDetails =[
+                                'A'=>$roundedStrA,
+                                'B'=>$roundedStrB,
+                                'C'=>$roundedStrC,
+                                'D'=>$roundedStrD,
+                                'E'=>$roundedStrE,
+                                'F'=>$roundedStrF,
+                                'G'=>$roundedStrG,
+                                'H'=>$roundedStrH,
+                                'I'=>$roundedStrI,
+                                'J'=>$roundedStrJ,
+                                'K'=>$roundedStrK,
+                            ];
+                        }
+                        $creditTestDetails[] =[
+                            'attempt_id' => $value1->id,
+                            'test_id' => $value1->test_id,
+                            'test_title' => $value1->test->title,
+                            'test_type' => $value1->test->type,
+                            'test_allowed_time(min)' => $value1->test->allowed_time,
+                            'test_started' => $formattedDateTimeStart,
+                            'test_ended' => $formattedDateTimeEnd,
+                            'test_total_questions' => $value1->total_questions,
+                            'test_status' => $testStatus,
+                            'test_marking_details' =>  $testMarkingDetails,
+                        ];
+                    }
+                }
+          
+                $creditDetail = QuizCredit::where('id',$creditID)->first();
+                if($creditDetail['used']){
+                    $used = "Yes";
+                }
+                else{
+                    $used = "No";
+                }
+
+                if($creditDetail['free']){
+                    $free = "Yes";
+                }
+                else{
+                    $free = "No";
+                }
+
+                $result_array[] =[
+                    'credit_id' => $creditID,
+                    'credit_used' => $used,
+                    'credit_free' => $free,
+                    'credit_test_details' =>  $creditTestDetails,  
+                ];
+                // dd($value1);
+            }
+            return response(['status' => 1,'data'=>$result_array]);  
+        }
+        else{
+            return response(['status' => 1,'message'=>__('No Data Found',[],$lang),'data'=>$result_array]);  
+        }
+
+     
+} catch (\Throwable $th) {
+   dd($th);
+    return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+}
+     
+    }
+
+
+
+
     public function getTestLists(Request $request )
     {
 try {

@@ -27,7 +27,7 @@
                       
                             <div class="col-md-12">
                                 <input type="hidden" name="credit_id" id="credit_id" value="{{$credit_id}}">
-                                <?php if($isReportGenerated){ ?>
+                                <?php if($isReportGeneratedCheck){ ?>
                                 <a target='_blank' style="float:right" class="btn btn-primary" href="{{route('admin.user.generate.report',$credit_id)}}">Generate Report</a>
                                 <?php } ?>
                                 <!-- <h3 class="card-title" style=" display: inline-block;margin-bottom:-15px;">User List</h3> -->

@@ -321,22 +321,28 @@ function showAllQuizQuestions($quiz_id = null){
 function viewUserCredit($credit_id = null){
     $slug = 1;
     $baseUrl = URL::to('/');
-    $isReportGenerated = 1;
+    $isReportGenerated = 0;
+    $isReportGeneratedCheck = 0;
     $checkCreditTestAttempts = TestAttempt::where('credit_id',$credit_id)->get();
     if(!$checkCreditTestAttempts->isEmpty()){
+          $checkCount = TestCredit::where('credit_id',$credit_id)->get();
+          $checkCountUpdated = $checkCount->count();
         foreach ($checkCreditTestAttempts as $key => $test_credit) {
-            if(!$test_credit->is_complete){
-                $isReportGenerated = 0;
+            if($test_credit->is_complete){
+                $isReportGenerated += 1;
             }
+        }
+        if($checkCountUpdated == $isReportGenerated){
+            $isReportGeneratedCheck = 1;
         }
     }
     else{
         $isReportGenerated = 0;
     }
-    // dd($isReportGenerated);
+//   dd($isReportGeneratedCheck);
     // $user_credits = Payment::where('user_id',$user_id)->paginate(10);
     $site_config_settings = SiteConfig::all();
-    return view('admin.users.showAllCredits',compact('credit_id','isReportGenerated','slug','baseUrl','site_config_settings'));
+    return view('admin.users.showAllCredits',compact('credit_id','isReportGenerated','isReportGeneratedCheck','slug','baseUrl','site_config_settings'));
 }
 
 
@@ -1661,13 +1667,14 @@ public function ajaxQuizListUser($id = null){
 
     public function generateUserReport($credit_id){
      
-        $options = new Options();
-        $options->set('isRemoteEnabled', true);
+        // $options = new Options();
+        // $options->set('isRemoteEnabled', true);
         $data = ['foo' => 'bar']; // Data to pass to the view
         $ReportDate = date('d/m/Y');
         $checkPersonality = TestCredit::where('test_id',1)->where('credit_id',$credit_id)->first();
         $checkPersonalityTestAttempt = TestAttempt::where('test_id',1)->where('credit_id',$credit_id)->first();
         $checkPersonalityType = $checkPersonalityTestAttempt->Personality_Report_Type;
+        // dd($checkPersonalityType);
         if($checkPersonalityType === 'INTP'){
             $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
             $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','INTP_Profession')->first();
@@ -1675,6 +1682,148 @@ public function ajaxQuizListUser($id = null){
             $data['personalityTestContent'] = $dataPersonality->content_data;
             $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
         }
+        else if($checkPersonalityType === 'A1'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','A1_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'A2'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','A2_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'A3'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','A3_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'A4'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','A4_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'AG'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','AG_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ENTP'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ENTP_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ENFJ'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ENFJ_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ENFP'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ENFP_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ENTJ'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ENTJ_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ESFJ'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ESFJ_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ESFP'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ESFP_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ESTJ'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ESTJ_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ESTP'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ESTP_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'INFJ'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','INFJ_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'INFP'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','INFP_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'INTJ'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','INTJ_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'INTP'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','INTP_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ISFJ'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ISFJ_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ISFP'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ISFP_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+        else if($checkPersonalityType === 'ISTJ'){
+            $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
+            $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','ISTJ_Profession')->first();
+            $dataPersonalityProfessionArray =  explode(';',$dataPersonalityProfession->content_data);
+            $data['personalityTestContent'] = $dataPersonality->content_data;
+            $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
+        }
+    
+
         // dd($data['personalityTestProfessions']);
         if($checkPersonality){
             $isPersonality = 1;
@@ -2003,7 +2152,7 @@ public function ajaxQuizListUser($id = null){
         $data['isSpatial'] = $isSpatial;
         $data['isThree'] = $isThree;
         $data['reportDate'] = $ReportDate;
-        $pdf = new Dompdf();
+        // $pdf = new Dompdf();
     //   dd(public_path('assets/report_1.jpg'));
         $html = view('admin.users.generateReport2',["data" => $data])->render();
         return response()
