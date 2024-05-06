@@ -5145,13 +5145,14 @@ try {
                 }
             }
         }
+     
         if(!empty($completedCreditIDs)){
-            $creditTestDetails = array();
             $completedCreditIDs = array_unique($completedCreditIDs);
             foreach ($completedCreditIDs as $key => $creditID) {
                 $checkCreditCompletedAttempts = TestAttempt::where('user_id',$user_id)->where('credit_id',$creditID)
                                                 ->where('is_complete',1)->get();
                 if(!$checkCreditCompletedAttempts->isEmpty()){
+                    $creditTestDetails = array();
                     foreach ($checkCreditCompletedAttempts as $key => $value1) {
                         $testMarkingDetails = array();
                         $dateTimeStart = \DateTime::createFromFormat('U', $value1->start_time);
