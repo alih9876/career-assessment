@@ -253,7 +253,26 @@
                 object-fit: contain;
             }
 
-
+            .container2 {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center; /* Center align the content */
+        /* gap: 1px; Adjust as needed */
+    }
+    .string {
+        border: 1px solid #ccc;
+        padding: 10px; /* Add padding back if needed */
+        margin: 0; /* Remove margin */
+        white-space: nowrap; /* Prevent wrapping */
+        font-size: 21px
+    }
+    .iconimg {
+        display: block;
+        margin: auto; /* Center the image horizontally */
+        margin-bottom: 5px; /* Add space between image and text */
+        width: 50px; /* Set image width */
+        height: 50px; /* Set image height */
+    }
             @page {
                 margin: 0 0 20pt 0 !important;
                 padding: 0 !important;
@@ -434,21 +453,42 @@
             {{--            <div align="center">--}}
             {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
             {{--            </div>--}}
+<?php
 
+?>
+
+          
             <div align="center" style="page-break-before: always;">
                 <h1 style="color:#2196F3">Executive Summary</h1>
             </div>
             <?php if ($data['isPersonality']){ ?>
                 <div align="center">
                     <h1 style="color:#2196F3; padding-top: 30pt">Professions According To Personality</h1><br>
-    
+                       
                             <?php if (!empty($data['personalityTestProfessions'])){ ?>
-                        <ol align="left" style="margin-top: -10pt">
-                            <?php foreach ($data['personalityTestProfessions'] as $key => $value) { ?>
-    
-                            <li style="font-size:18pt; font-width: 600; padding: 0 20pt;"><?php echo $value; ?></li>
-    
-                        <?php }?>
+                                <div class="container2">
+
+                                        <?php foreach ($data['personalityTestProfessions'] as $key => $value) {
+                                            if($key > 2){
+                                                break;
+                                   }
+                                            ?>
+                                          <div class="string">
+                                         
+                                                <img class="iconimg" src="{{asset(settings($value))}}" alt="{{settings($value)}}">
+                                           
+                                            <?php echo $value; ?>
+                                        </div>
+                                     
+                
+                                    <?php }?>
+
+
+                                   
+
+
+                                </div>
+                      
                                                 </ol>
                         <?php  } ?>
     
@@ -485,7 +525,9 @@
                 <h2 align="left" style="color:#2196F3; padding: 0 20pt">Personality Type Report</h2>
                 <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                     
-                        <?php echo nl2br($data['personalityTestContent']); ?>
+                        <?php
+                             echo nl2br($data['personalityTestContent']); 
+                             ?>
                 </div>
             </div>
             {{--            <div align="center">--}}

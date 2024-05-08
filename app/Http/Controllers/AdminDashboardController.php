@@ -1934,6 +1934,13 @@ $personalityContentString =
 //    dd($data['personalityTestProfessions']);
         // dd($selectedBulletPoints2);
    
+        // <ol align="left" style="margin-top: -10pt">
+        // foreach ($data['personalityTestProfessions'] as $key => $value) { 
+          
+        // <li style="font-size:18pt; font-width: 600; padding: 0 20pt;"></li>
+
+  
+    
         if($checkPersonality){
             $isPersonality = 1;
         }
