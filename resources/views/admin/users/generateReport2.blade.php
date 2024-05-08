@@ -143,22 +143,26 @@
 
         @media print {
             header {
-                height: 26pt;
+                height: 74pt;
                 top: 0;
                 font-size: 12pt;
                 position: fixed;
                 width: 100%;
-                background: #2196F3;
                 filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.1));
             }
 
             .header-space {
-                height: 60pt;
+                height: 74pt;
                 top: 0;
                 font-size: 12pt;
                 display: flex;
                 justify-content: center;
                 position: relative;
+            }
+
+            .header-img{
+                width: 100vw;
+                height: 70pt;
             }
 
             footer {
@@ -168,7 +172,7 @@
                 bottom: 0;
                 font-size: 14pt;
                 position: fixed;
-                background: #2196F3;
+                background: #35b4ad;
                 width: 100%;
                 color: white;
                 padding-top: 4pt;
@@ -211,7 +215,7 @@
                 padding-top: 5.4pt;
                 padding-left: 8pt;
                 text-align: start;
-                background: #2196F3;
+                background: #35b4ad;
                 top: 32pt;
                 height: 14pt;
                 left: 0;
@@ -241,23 +245,25 @@
             .main-img {
                 width: 100vw;
                 height: 100vh;
-                margin: -72pt 0 -30pt -6pt;
+                margin: -90pt 0 -10pt -5pt;
                 position: relative;
                 z-index: 999999;
-                object-fit: cover;
             }
 
             .report-img {
-                width: 100vw;
-                height: 60vh;
+                width: 62vw;
                 object-fit: contain;
+                margin-top: -20pt;
             }
 
             .container2 {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center; /* Center align the content */
-        /* gap: 1px; Adjust as needed */
+        justify-content: flex-start;
+        width: 96%;
+        margin: 10pt auto;
+        word-break: break-all;
+        
     }
     .string {
         border: 1px solid #ccc;
@@ -275,7 +281,7 @@
     }
             @page {
                 margin: 0 0 20pt 0 !important;
-                padding: 0 !important;
+                padding: 0 0 20pt 0 !important;
             }
 
             * {
@@ -294,14 +300,9 @@
     <tr>
         <th>
             <div class="header-space">
-                <header></header>
-                <div class="dark-div"></div>
-                <div class="blue-div"></div>
-                <div class="header-text">Explore Career Compatibility - ECC Report</div>
-                <div class="line-div">
-                    <div class="white-div">
-                    </div>
-                </div>
+                <header>
+                    <img style="page-break-after: always;" class="header-img" src="{{ asset('images/header.png') }}" alt="Image" >
+                </header>
             </div>
         </th>
     </tr>
@@ -312,9 +313,9 @@
     <tbody>
     <tr>
         <td>
-            <img style="page-break-after: always;" class="main-img" src="{{ asset('assets/report_1.jpg') }}" alt="Image"
+            <img style="page-break-after: always;" class="main-img" src="{{ asset('images/first.png') }}" alt="Image"
                  height="600px" width="600px">
-            <div style="margin-top:400px; page-break-after: always;" align="center">
+            <div style="padding-top:20pt; page-break-after: always;" align="center">
                 <h2>Report Prepared For <br>
                     <span style="color:orange"><?php echo $data['userName']; ?></span><br>
                     <?php echo $data['reportDate']; ?><br>
@@ -322,16 +323,16 @@
                     <span style="color:green">Educational Services Pakistan</span>
                 </h2>
                 <br>
-                <img class="report-img" src="{{ asset('assets/report_2.jpg') }}" alt="Image">
+                <img class="report-img" src="{{ asset('images/second.png') }}" alt="Image">
             </div>
 
             <div style="page-break-after: always;" align="left">
-                <h2 style="color:#2196F3; padding: 0 20pt;">ACKNOWLEDGMENT</h2>
+                <h2 style="color:#35b4ad; padding: 0 20pt;">ACKNOWLEDGMENT</h2>
                 <p style="font-size: 14.6pt; text-align: justify; padding: 0 20pt;">Explore Career Compatibility (ECC) service has been initiated in the best favor of learners, parents, educational institutions, community and industries after getting inspired by the working of Carl Gustav Jung and Isabel Briggs Myers in personality typology, Daniel Goleman in emotional intelligence, Alfred Binet Ravens, David Wechsler, Louis Leon Thurstone, and Robert Sternberg in intelligence as well as Frank Parsons contribution in vocational counseling.</p>
             </div>
 
             <div align="left">
-                <h2 style="color:#2196F3; padding: 0 20pt;">INTRODUCTION TO EDUCATIONAL SERVICES PAKISTAN (ESP)</h2>
+                <h2 style="color:#35b4ad; padding: 0 20pt;">INTRODUCTION TO EDUCATIONAL SERVICES PAKISTAN (ESP)</h2>
                 <p style="font-size: 14.6pt; text-align: justify; padding: 0 20pt;">Educational Services Pakistan (ESP) is working to set
                     new educational standards by utilizing the invaluable experience of seasoned educationaists in the
                     fields of school development, curriculum, character building, project based learning, creative
@@ -358,7 +359,7 @@
             </div>
 
             <div style="page-break-after: always;" align="left">
-                <h2 style="color:#2196F3; padding: 0 20pt;">ESP CAREER EXPLORATION SERVICE</h2>
+                <h2 style="color:#35b4ad; padding: 0 20pt;">ESP CAREER EXPLORATION SERVICE</h2>
                 <p style="font-size: 14.6pt; text-align: justify; padding: 0 20pt;">ESP - ECC (Explore Career Compatibility) service is
                     committed in holistic development of learners exclusively in personality, intelligence, emotional
                     intelligence, and career development. Educational and professional development is the sole purpose
@@ -374,12 +375,12 @@
             {{--            </div>--}}
 
             <div align="center">
-                <h1 style="color:#2196F3">Content</h1>
+                <h1 style="color:#35b4ad">Content</h1>
             </div>
 
             <?php if ($data['isPersonality']){ ?>
             <div align="left">
-                <h2 style="color:#2196F3; padding: 0 20pt;">Personality Type Report</h2>
+                <h2 style="color:#35b4ad; padding: 0 20pt;">Personality Type Report</h2>
                 <ol style="font-size: 14.6pt; padding: 0 40pt;">
                     <li>Professions of Interest w.r.t. Your Personality</li>
                     <li>Your Personality Strengths</li>
@@ -391,7 +392,7 @@
 
             <?php if ($data['isEmotional']){ ?>
             <div align="left">
-                <h2 style="color:#2196F3; padding: 0 20pt;">Emotional Intelligence Report</h2>
+                <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Intelligence Report</h2>
                 <ul style="font-size: 14.6pt; padding: 0 40pt;">
                     <li>Definition of Emotional Intelligence
                     <li>Self-Awareness</li>
@@ -407,7 +408,7 @@
             <?php } ?>
 
             <div align="left">
-                <h2 style="color:#2196F3; padding: 0 20pt;">Intelligence Quotient Report</h2>
+                <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient Report</h2>
                 <ul style="font-size: 14.6pt; padding: 0 40pt;">
                     <li>Definition of Intelligence
                     <?php if ($data['isNumerical']){ ?>
@@ -459,11 +460,11 @@
 
           
             <div align="center" style="page-break-before: always;">
-                <h1 style="color:#2196F3">Executive Summary</h1>
+                <h1 style="color:#35b4ad">Executive Summary</h1>
             </div>
             <?php if ($data['isPersonality']){ ?>
                 <div align="center">
-                    <h1 style="color:#2196F3; padding-top: 30pt">Professions According To Personality</h1><br>
+                    <h1 style="color:#35b4ad; padding-top: 10pt">Professions According To Personality</h1><br>
                        
                             <?php if (!empty($data['personalityTestProfessions'])){ ?>
                                 <div class="container2">
@@ -473,11 +474,11 @@
                                                 break;
                                    }
                                             ?>
-                                          <div class="string">
+                                          <div class="string" style="width: 50%">
                                          
                                                 <img class="iconimg" src="{{asset(settings($value))}}" alt="{{settings($value)}}">
                                            
-                                            <?php echo $value; ?>
+                                            <span style="word-break: break-all;font-size: 14pt;"><?php echo $value; ?></span>
                                         </div>
                                      
                 
@@ -497,13 +498,13 @@
                 <?php } ?>
             <?php if ($data['isEmotional']){ ?>
             <div align="left">
-                <h2 style="color:#2196F3; padding: 0 20pt;">Emotional Quotient - EQ</h2><br>
+                <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Quotient - EQ</h2><br>
             </div>
-            <div style="margin-left:1px" align="center" id="container1"></div>
+            <div style="margin-left:1px;page-break-after: always;" align="center" id="container1"></div>
             <?php } ?>
             <?php if ($data['isNumerical'] || $data['isFigure'] || $data['isVisual'] || $data['isSpatial'] || $data['isThree']){ ?>
             <div align="left">
-                <h2 style="color:#2196F3; padding: 0 20pt;">Intelligence Quotient - IQ</h2><br>
+                <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient - IQ</h2><br>
             </div>
             <div style="margin-left:1px" align="center" id="container2"></div>
             <?php } ?>
@@ -521,8 +522,8 @@
 
             <?php if ($data['isPersonality']){ ?>
             <div style="page-break-before: always" align="center">
-                <h1 style="color:#2196F3">1. Personality Analysis</h1>
-                <h2 align="left" style="color:#2196F3; padding: 0 20pt">Personality Type Report</h2>
+                <h1 style="color:#35b4ad">1. Personality Analysis</h1>
+                <h2 align="left" style="color:#35b4ad; padding: 0 20pt">Personality Type Report</h2>
                 <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                     
                         <?php
@@ -538,10 +539,10 @@
 
             <?php if ($data['isEmotional']){ ?>
             <div style="page-break-before: always" align="center">
-                <h1 style="color:#2196F3">2. Emotional Analysis</h1>
+                <h1 style="color:#35b4ad">2. Emotional Analysis</h1>
             </div>
             <div style="margin-left:1px" align="center" id="container3"></div>
-            <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Emotional Intelligence</h2>
+            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Emotional Intelligence</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                 <?php if(!empty($data['emotionalTestContent'])){
                     foreach ($data['emotionalTestContent'] as $key => $value) {  ?>
@@ -555,11 +556,11 @@
             <?php } ?>
 
             <?php if ($data['isNumerical']){ ?>
-            <div style="page-break-before: always" align="center">>
-                <h1 style="color:#2196F3">3. Numerical Rationality Test</h1>
+            <div style="page-break-before: always" align="center">
+                <h1 style="color:#35b4ad">3. Numerical Rationality Test</h1>
             </div>
             <div style="margin-left:1px" align="center" id="container4"></div>
-            <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Numerical Reasoning Ability</h2>
+            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Numerical Reasoning Ability</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                 <?php if(!empty($data['numericalTestContent'])){
                     foreach ($data['numericalTestContent'] as $key => $value) {  ?>
@@ -574,11 +575,11 @@
 
             <?php if ($data['isFigure']){ ?>
             <div style="page-break-before: always" align="center">
-                <h1 style="color:#2196F3">4. Figurative Rationality Test</h1>
+                <h1 style="color:#35b4ad">4. Figurative Rationality Test</h1>
             </div>
             <div style="margin-left:1px" align="center" id="container5"></div>
 
-            <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Figure Work Ability</h2>
+            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Figure Work Ability</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                 <?php if(!empty($data['figureTestContent'])){
                     foreach ($data['figureTestContent'] as $key => $value) {  ?>
@@ -592,10 +593,10 @@
 
             <?php if ($data['isVisual']){ ?>
             <div style="page-break-before: always" align="center">
-                <h1 style="color:#2196F3">5. Visual Rationality Test</h1>
+                <h1 style="color:#35b4ad">5. Visual Rationality Test</h1>
             </div>
             <div style="margin-left:1px" align="center" id="container6"></div>
-            <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Visual Reasoning Ability</h2>
+            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Visual Reasoning Ability</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                     <?php if(!empty($data['visualTestContent'])){
                         foreach ($data['visualTestContent'] as $key => $value) {  ?>
@@ -609,10 +610,10 @@
 
             <?php if ($data['isSpatial']){ ?>
             <div style="page-break-before: always" align="center">
-                <h1 style="color:#2196F3">6. Spatial Rationality Test</h1>
+                <h1 style="color:#35b4ad">6. Spatial Rationality Test</h1>
             </div>
             <div style="margin-left:1px" align="center" id="container7"></div>
-            <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Spatial Recognition Ability</h2>
+            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Spatial Recognition Ability</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                     <?php if(!empty($data['spatialTestContent'])){
                         foreach ($data['spatialTestContent'] as $key => $value) {  ?>
@@ -626,10 +627,10 @@
 
             <?php if ($data['isThree']){ ?>
             <div style="page-break-before: always" align="center">
-                <h1 style="color:#2196F3">7. 3-D Rationality Test</h1>
+                <h1 style="color:#35b4ad">7. 3-D Rationality Test</h1>
             </div>
             <div style="margin-left:1px" align="center" id="container8"></div>
-            <h2 align="left" style="color:#2196F3; padding: 0 20pt;"><?php echo "Management Plan for Three Dimensional/Dimensions (3-D) Ability" ?></h2>
+            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;"><?php echo "Management Plan for Three Dimensional/Dimensions (3-D) Ability" ?></h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                 <h4>Definition of Pareidolia</h4>
                     <?php echo nl2br($data['threeTestContent']) ?>
