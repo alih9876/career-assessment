@@ -1822,9 +1822,118 @@ public function ajaxQuizListUser($id = null){
             $data['personalityTestContent'] = $dataPersonality->content_data;
             $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
         }
-    
+        $randPersonality = rand(6,10);
+        $sections = explode('<strong>', $dataPersonality->content_data);
+        $managementPlanSection = null;
+        $improvementAreaSection = null;
+        $definationSection = null;
+        $professionSection = null;
+        $traitAreaSection = null;
+        foreach ($sections as $section) {
+            if (strpos($section, 'Management Plan for Personality') !== false) {
+                $managementPlanSection = $section;
+                break;
+            }
+        }
+        foreach ($sections as $section) {
+            if (strpos($section, 'Areas of Improvement of Your Personality') !== false) {
+                $improvementAreaSection = $section;
+                break;
+            }
+        }
+        foreach ($sections as $section) {
+            if (strpos($section, 'Traits & Strengths of Your Personality') !== false) {
+                $traitAreaSection = $section;
+                break;
+            }
+        }
+        foreach ($sections as $section) {
+            if (strpos($section, 'Definition of Personality') !== false) {
+                $definationSection = $section;
+                break;
+            }
+        }
+        foreach ($sections as $section) {
+            if (strpos($section, 'Suitable Professions According to Your Personality') !== false) {
+                $professionSection = $section;
+                break;
+            }
+        }
+///////////////////////////////////////////////////////////////////////
+if($definationSection){
+    $content = explode('Definition of Personality</strong>', $definationSection);
+    $content1 = $content[1];
+}
+///////////////////////////////////////////////////////////////////
+if($professionSection){
+    $content = explode('Suitable Professions According to Your Personality</strong>', $professionSection);
+    $content4 = $content[1];
+}
+////////////////////////////////////////////////////////////////
+$bulletPoints = [];
+if ($traitAreaSection) {
+    preg_match_all('/⦁\s*(.*?)\n/', $traitAreaSection, $matches);
+    // Remove empty matches and trim whitespace
+    $bulletPoints = array_map('trim', array_filter($matches[1]));
+}
+$randomBulletPoints = array_rand($bulletPoints, min($randPersonality, count($bulletPoints)));
+$selectedBulletPoints2 = [];
+foreach ($randomBulletPoints as $index) {
+    $selectedBulletPoints2[] = $bulletPoints[$index];
+}
+$selectedBulletPoints2String = null;
+foreach ($selectedBulletPoints2 as $key => $Point2) {
+    $selectedBulletPoints2String .= $key+1 .'. '.$Point2.'<br>';
+}
+//////////////////////////////////////////////////////////////////////////
+$bulletPoints = [];
+if ($improvementAreaSection) {
+    preg_match_all('/⦁\s*(.*?)\n/', $improvementAreaSection, $matches);
+    // Remove empty matches and trim whitespace
+    $bulletPoints = array_map('trim', array_filter($matches[1]));
+}
+$randomBulletPoints = array_rand($bulletPoints, min($randPersonality, count($bulletPoints)));
+$selectedBulletPoints3 = [];
+foreach ($randomBulletPoints as $index) {
+    $selectedBulletPoints3[] = $bulletPoints[$index];
+}
+$selectedBulletPoints3String = null;
+foreach ($selectedBulletPoints3 as $key => $Point3) {
+    $selectedBulletPoints3String .= $key+1 .'. '.$Point3.'<br>';
+}
+/////////////////////////////////////////////////////////////////////////
+$bulletPoints = [];
+if ($managementPlanSection) {
+    preg_match_all('/\d+\.\s*(.*?)\n/', $managementPlanSection, $matches);
+    // Remove empty matches and trim whitespace
+    $bulletPoints = array_map('trim', array_filter($matches[1]));
+}
+$randomBulletPoints = array_rand($bulletPoints, min($randPersonality, count($bulletPoints)));
+$selectedBulletPoints5 = [];
+foreach ($randomBulletPoints as $index) {
+    $selectedBulletPoints5[] = $bulletPoints[$index];
+}
+$selectedBulletPoints5String = null;
+foreach ($selectedBulletPoints5 as $key => $Point5) {
+    $selectedBulletPoints5String .= $key+1 .'. '.$Point5.'<br>';
+}
+$personalityContentString =
+    '<strong>Definition of Personality</strong>'
+    .$content1.'<br>'
+    .'<strong>Traits & Strengths of Your Personality</strong><br>'
+    .$selectedBulletPoints2String.'<br>'
+    .'<strong>Improvement Areas of Your Personality</strong><br>'
+    .$selectedBulletPoints3String.'<br>'
+    .'<strong>Suitable Professions According to Your Personality</strong>'
+    .$content4.'<br>'
+    .'<strong>Management Plan for Personality</strong><br>'
+    .$selectedBulletPoints5String.'<br>';
 
-        // dd($data['personalityTestProfessions']);
+    // dd($content4);
+    $data['personalityTestContent'] = $personalityContentString;
+//    dd($data['personalityTestProfessions']);
+        // dd($selectedBulletPoints2);
+   
         if($checkPersonality){
             $isPersonality = 1;
         }
@@ -1858,7 +1967,12 @@ public function ajaxQuizListUser($id = null){
         $percentage_array_three = array();
         $percentage_level_array_three = array();
 
-        $data['emotionalTestContent'] = $dataEmotional->content_data;
+        $randEmotional = rand(6,10);
+        $recordsEmotional = preg_split('/\d+\.\s*/', $dataEmotional->content_data, -1, PREG_SPLIT_NO_EMPTY);
+        shuffle( $recordsEmotional);
+        $selectedRecordsEmotional = array_slice($recordsEmotional, 0, $randEmotional);
+        $data['emotionalTestContent'] = $selectedRecordsEmotional;
+        // $data['emotionalTestContent'] = $dataEmotional->content_data;
         if($checkEmotionalTestAttempt->self_awareness_level === 'Low'){
             $colors_array[] = '#FF0000';   
             $percentage_array[] = $checkEmotionalTestAttempt->self_awareness_percent;   
@@ -1995,7 +2109,12 @@ public function ajaxQuizListUser($id = null){
             $percentage_level_array_numerical[] = 'High';   
         }
         $dataNumerical = TestResultData::where('test_id',5)->where('content_name', $checkNumericalLevel)->first();
-        $data['numericalTestContent'] = $dataNumerical->content_data;
+        $randNumerical = rand(6,10);
+        $recordsNumerical = preg_split('/\d+\.\s*/', $dataNumerical->content_data, -1, PREG_SPLIT_NO_EMPTY);
+        shuffle( $recordsNumerical);
+        $selectedRecordsNumerical = array_slice($recordsNumerical, 0, $randNumerical);
+        $data['numericalTestContent'] = $selectedRecordsNumerical;
+        // $data['numericalTestContent'] = $dataNumerical->content_data;
         if($checkNumerical){
             $isNumerical = 1;
         }
@@ -2023,7 +2142,12 @@ public function ajaxQuizListUser($id = null){
             $percentage_level_array_visual[] = 'High';      
         }
         $dataVisual = TestResultData::where('test_id',3)->where('content_name', $checkVisualLevel)->first();
-        $data['visualTestContent'] = $dataVisual->content_data;
+        $randVisual = rand(6,10);
+        $recordsVisual = preg_split('/\d+\.\s*/', $dataVisual->content_data, -1, PREG_SPLIT_NO_EMPTY);
+        shuffle( $recordsVisual);
+        $selectedRecordsVisual = array_slice($recordsVisual, 0, $randVisual);
+        $data['visualTestContent'] = $selectedRecordsVisual;
+        // dd($data['spatialTestContent']);
         if($checkVisual){
             $isVisual = 1;
         }
@@ -2052,7 +2176,12 @@ public function ajaxQuizListUser($id = null){
             $percentage_level_array_spatial[] = 'High';     
         }
         $dataSpatial = TestResultData::where('test_id',6)->where('content_name', $checkSpatialLevel)->first();
-        $data['spatialTestContent'] = $dataSpatial->content_data;
+        $randSpatial = rand(6,10);
+        $recordsSpatial = preg_split('/\d+\.\s*/', $dataSpatial->content_data, -1, PREG_SPLIT_NO_EMPTY);
+        // shuffle( $recordsSpatial);
+        $selectedRecordsSpatial = array_slice($recordsSpatial, 0, $randSpatial);
+        $data['spatialTestContent'] = $selectedRecordsSpatial;
+        // dd($data['spatialTestContent']);
         if($checkSpatial){
             $isSpatial = 1;
         }
@@ -2080,7 +2209,11 @@ public function ajaxQuizListUser($id = null){
             $percentage_level_array_three[] = 'High';     
         }
         $dataThree = TestResultData::where('test_id',7)->where('content_name', $checkThreeLevel)->first();
-        $data['threeTestContent'] = $dataThree->content_data;
+    
+        $stringWithoutDefinition = preg_replace('/\s*Definition of Pareidolia\s*/', '', $dataThree->content_data);
+        $boldString = preg_replace('/(\d+\.)\s*(.*)/', '<strong>$1 $2</strong>', $stringWithoutDefinition);
+        $data['threeTestContent'] =  $boldString;
+  
         if($checkthree){
             $isThree = 1;
         }
@@ -2108,7 +2241,11 @@ public function ajaxQuizListUser($id = null){
             $percentage_level_array_figure[] = 'High';       
         }
         $dataFigure = TestResultData::where('test_id',4)->where('content_name', $checkFigureLevel)->first();
-        $data['figureTestContent'] = $dataFigure->content_data;
+        $randFigure = rand(6,10);
+        $recordsFigure = preg_split('/\d+\.\s*/', $dataFigure->content_data, -1, PREG_SPLIT_NO_EMPTY);
+        shuffle( $recordsFigure);
+        $selectedRecordsFigure = array_slice($recordsFigure, 0, $randFigure);
+        $data['figureTestContent'] = $selectedRecordsFigure;
         if($checkFigure){
             $isFigure = 1;
         }

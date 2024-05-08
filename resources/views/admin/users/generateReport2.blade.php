@@ -438,6 +438,23 @@
             <div align="center" style="page-break-before: always;">
                 <h1 style="color:#2196F3">Executive Summary</h1>
             </div>
+            <?php if ($data['isPersonality']){ ?>
+                <div align="center">
+                    <h1 style="color:#2196F3; padding-top: 30pt">Professions According To Personality</h1><br>
+    
+                            <?php if (!empty($data['personalityTestProfessions'])){ ?>
+                        <ol align="left" style="margin-top: -10pt">
+                            <?php foreach ($data['personalityTestProfessions'] as $key => $value) { ?>
+    
+                            <li style="font-size:18pt; font-width: 600; padding: 0 20pt;"><?php echo $value; ?></li>
+    
+                        <?php }?>
+                                                </ol>
+                        <?php  } ?>
+    
+                </div>
+    
+                <?php } ?>
             <?php if ($data['isEmotional']){ ?>
             <div align="left">
                 <h2 style="color:#2196F3; padding: 0 20pt;">Emotional Quotient - EQ</h2><br>
@@ -450,23 +467,7 @@
             </div>
             <div style="margin-left:1px" align="center" id="container2"></div>
             <?php } ?>
-            <?php if ($data['isPersonality']){ ?>
-            <div align="center">
-                <h1 style="color:#2196F3; padding-top: 30pt">Professions According To Personality</h1><br>
-
-                        <?php if (!empty($data['personalityTestProfessions'])){ ?>
-                    <ol align="left" style="margin-top: -10pt">
-                        <?php foreach ($data['personalityTestProfessions'] as $key => $value) { ?>
-
-                        <li style="font-size:18pt; font-width: 600; padding: 0 20pt;"><?php echo $value; ?></li>
-
-                    <?php }?>
-                                            </ol>
-                    <?php  } ?>
-
-            </div>
-
-            <?php } ?>
+       
             <?php if ($data['isCarrier']){ ?>
             {{-- <div align="center">
                 <h2>Professions According To Career Development and Interest</h2><br>
@@ -500,7 +501,11 @@
             <div style="margin-left:1px" align="center" id="container3"></div>
             <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Emotional Intelligence</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                    <?php echo nl2br($data['emotionalTestContent']) ?>
+                <?php if(!empty($data['emotionalTestContent'])){
+                    foreach ($data['emotionalTestContent'] as $key => $value) {  ?>
+                        <?php echo $key+1 .' '.nl2br($value) ?>
+                <?php } } ?>
+                   
             </div>
             {{--            <div align="center">--}}
             {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
@@ -514,7 +519,11 @@
             <div style="margin-left:1px" align="center" id="container4"></div>
             <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Numerical Reasoning Ability</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                    <?php echo nl2br($data['numericalTestContent']) ?>
+                <?php if(!empty($data['numericalTestContent'])){
+                    foreach ($data['numericalTestContent'] as $key => $value) {  ?>
+                        <?php echo $key+1 .' '.nl2br($value) ?>
+                <?php } } ?>
+                  
             </div>
             {{--            <div align="center">--}}
             {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
@@ -529,7 +538,10 @@
 
             <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Figure Work Ability</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                    <?php echo nl2br($data['figureTestContent']) ?>
+                <?php if(!empty($data['figureTestContent'])){
+                    foreach ($data['figureTestContent'] as $key => $value) {  ?>
+                        <?php echo $key+1 .' '.nl2br($value) ?>
+                <?php } } ?>
             </div>
             {{--            <div align="center">--}}
             {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
@@ -543,7 +555,10 @@
             <div style="margin-left:1px" align="center" id="container6"></div>
             <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Visual Reasoning Ability</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                    <?php echo nl2br($data['visualTestContent']) ?>
+                    <?php if(!empty($data['visualTestContent'])){
+                        foreach ($data['visualTestContent'] as $key => $value) {  ?>
+                            <?php echo $key+1 .' '.nl2br($value) ?>
+                    <?php } } ?>
             </div>
             {{--            <div align="center">--}}
             {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
@@ -557,7 +572,10 @@
             <div style="margin-left:1px" align="center" id="container7"></div>
             <h2 align="left" style="color:#2196F3; padding: 0 20pt;">Management Plan for Spatial Recognition Ability</h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                    <?php echo nl2br($data['spatialTestContent']) ?>
+                    <?php if(!empty($data['spatialTestContent'])){
+                        foreach ($data['spatialTestContent'] as $key => $value) {  ?>
+                            <?php echo $key+1 .' '.nl2br($value) ?>
+                    <?php } } ?>
             </div>
             {{--            <div align="center">--}}
             {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
@@ -571,6 +589,7 @@
             <div style="margin-left:1px" align="center" id="container8"></div>
             <h2 align="left" style="color:#2196F3; padding: 0 20pt;"><?php echo "Management Plan for Three Dimensional/Dimensions (3-D) Ability" ?></h2>
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                <h4>Definition of Pareidolia</h4>
                     <?php echo nl2br($data['threeTestContent']) ?>
             </div>
             {{--            <div align="center">--}}
