@@ -722,6 +722,12 @@ public function ajaxListSettings($id = null){
             <div>
             ';
         })
+        ->addColumn('quizPercent', function(TestCredit $quiz){
+            return '<div style="color:black">
+            '.$quiz->test->accepted_percentage.'%
+            <div>
+            ';
+        })
         ->addColumn('isCompleted', function(TestCredit $quiz) use ($user_id){
             $testID = $quiz->test_id;
             $creditID = $quiz->credit_id;
@@ -743,6 +749,49 @@ public function ajaxListSettings($id = null){
             <div>
             ';
         })
+        ->addColumn('isFinished', function(TestCredit $quiz) use ($user_id){
+            $testID = $quiz->test_id;
+            $creditID = $quiz->credit_id;
+            $TestStatus = TestAttempt::where('user_id',$user_id)->where('test_id',$testID)->where('credit_id',$creditID)->first();
+            if($TestStatus){
+                $is_unfinished = $TestStatus->is_unfinished;
+                if($is_unfinished){
+                    $testStatus = "UnFinished"; 
+                }
+                else{
+                    $testStatus = "Finished";
+                }
+            }
+            else{
+                $testStatus = "";
+            }
+            return '<div style="color:black">
+            '.$testStatus.'
+            <div>
+            ';
+        })
+        ->addColumn('Percentage', function(TestCredit $quiz) use ($user_id){
+            $testID = $quiz->test_id;
+            $creditID = $quiz->credit_id;
+            $TestStatus = TestAttempt::where('user_id',$user_id)->where('test_id',$testID)->where('credit_id',$creditID)->first();
+            if($TestStatus){
+                $percentage = $TestStatus->submission_percentage;
+                if($percentage){
+                    $testPercentage =  $percentage.'%'; 
+                }
+                else{
+                    $testPercentage = "";
+                }
+            }
+            else{
+                $testPercentage = "";
+            }
+            return '<div style="color:black">
+            '.$testPercentage.'
+            <div>
+            ';
+        })
+
         ->addColumn('action', function(TestCredit $quiz) use($user_id){  
             return '<div style="color:white"> 
             <a href="'.route('admin.quiz.view.user.test_answer',[
@@ -758,7 +807,7 @@ public function ajaxListSettings($id = null){
     
 
     
-        ->rawColumns(['quiz','isCompleted','action'])
+        ->rawColumns(['quiz','isCompleted','action','isFinished','Percentage','quizPercent'])
     
         
         ->make(true);
@@ -1674,7 +1723,9 @@ public function ajaxQuizListUser($id = null){
         $checkPersonality = TestCredit::where('test_id',1)->where('credit_id',$credit_id)->first();
         $checkPersonalityTestAttempt = TestAttempt::where('test_id',1)->where('credit_id',$credit_id)->first();
         $checkPersonalityType = $checkPersonalityTestAttempt->Personality_Report_Type;
-        // dd($checkPersonalityType);
+        $isPersonalityUnFinished = $checkPersonalityTestAttempt->is_unfinished;
+        $data['isPersonalityUnFinished'] = $isPersonalityUnFinished;
+      
         if($checkPersonalityType === 'INTP'){
             $dataPersonality = TestResultData::where('test_id',1)->where('content_name',$checkPersonalityType)->first();
             $dataPersonalityProfession = TestResultData::where('test_id',1)->where('content_name','INTP_Profession')->first();
@@ -1822,8 +1873,15 @@ public function ajaxQuizListUser($id = null){
             $data['personalityTestContent'] = $dataPersonality->content_data;
             $data['personalityTestProfessions'] = $dataPersonalityProfessionArray;
         }
+    
+        $cleanArray = array_map(function($value) {
+            return str_replace(["\r", "\n"], '', $value); // Remove \r and \n characters
+        }, $dataPersonalityProfessionArray);
+        $data['personalityTestProfessions'] = $cleanArray;
+        // dd( $data['personalityTestProfessions']);
         $randPersonality = rand(6,10);
         $sections = explode('<strong>', $dataPersonality->content_data);
+      
         $managementPlanSection = null;
         $improvementAreaSection = null;
         $definationSection = null;
@@ -1836,7 +1894,12 @@ public function ajaxQuizListUser($id = null){
             }
         }
         foreach ($sections as $section) {
+        
             if (strpos($section, 'Areas of Improvement of Your Personality') !== false) {
+                $improvementAreaSection = $section;
+                break;
+            }
+            else if(strpos($section, 'Improvement Areas of Your Personality') !== false){
                 $improvementAreaSection = $section;
                 break;
             }
@@ -1859,12 +1922,14 @@ public function ajaxQuizListUser($id = null){
                 break;
             }
         }
+  
 ///////////////////////////////////////////////////////////////////////
 if($definationSection){
     $content = explode('Definition of Personality</strong>', $definationSection);
     $content1 = $content[1];
 }
 ///////////////////////////////////////////////////////////////////
+
 if($professionSection){
     $content = explode('Suitable Professions According to Your Personality</strong>', $professionSection);
     $content4 = $content[1];
@@ -1885,6 +1950,7 @@ $selectedBulletPoints2String = null;
 foreach ($selectedBulletPoints2 as $key => $Point2) {
     $selectedBulletPoints2String .= $key+1 .'. '.$Point2.'<br>';
 }
+
 //////////////////////////////////////////////////////////////////////////
 $bulletPoints = [];
 if ($improvementAreaSection) {
@@ -1929,7 +1995,7 @@ $personalityContentString =
     .'<strong>Management Plan for Personality</strong><br>'
     .$selectedBulletPoints5String.'<br>';
 
-    // dd($content4);
+    // dd($personalityContentString);
     $data['personalityTestContent'] = $personalityContentString;
 //    dd($data['personalityTestProfessions']);
         // dd($selectedBulletPoints2);
@@ -1950,6 +2016,8 @@ $personalityContentString =
         $checkEmotional = TestCredit::where('test_id',2)->where('credit_id',$credit_id)->first();
         $checkEmotionalTestAttempt = TestAttempt::where('test_id',2)->where('credit_id',$credit_id)->first();
         $checkEmotionalLevel = $checkEmotionalTestAttempt->ei_level;
+        $isEmotionalUnFinished = $checkEmotionalTestAttempt->is_unfinished;
+        $data['isEmotionalUnFinished'] = $isEmotionalUnFinished;
      
         $dataEmotional = TestResultData::where('test_id',2)->where('content_name', $checkEmotionalLevel)->first();
         $colors_array = array();
@@ -1979,6 +2047,7 @@ $personalityContentString =
         shuffle( $recordsEmotional);
         $selectedRecordsEmotional = array_slice($recordsEmotional, 0, $randEmotional);
         $data['emotionalTestContent'] = $selectedRecordsEmotional;
+        // dd($data['emotionalTestContent']);
         // $data['emotionalTestContent'] = $dataEmotional->content_data;
         if($checkEmotionalTestAttempt->self_awareness_level === 'Low'){
             $colors_array[] = '#FF0000';   
@@ -2099,6 +2168,8 @@ $personalityContentString =
         $checkNumerical = TestCredit::where('test_id',5)->where('credit_id',$credit_id)->first();
         $checkNumericalTestAttempt = TestAttempt::where('test_id',5)->where('credit_id',$credit_id)->first();
         $checkNumericalLevel = $checkNumericalTestAttempt->nr_level;
+        $isNumericalUnFinished = $checkNumericalTestAttempt->is_unfinished;
+        $data['isNumericalUnFinished'] = $isNumericalUnFinished;
         if($checkNumericalLevel === 'Medium'){
             $colors_array_2[] = '#0000FF';   
             $percentage_array_2[] = $checkNumericalTestAttempt->nr_percent;   
@@ -2121,6 +2192,7 @@ $personalityContentString =
         shuffle( $recordsNumerical);
         $selectedRecordsNumerical = array_slice($recordsNumerical, 0, $randNumerical);
         $data['numericalTestContent'] = $selectedRecordsNumerical;
+  
         // $data['numericalTestContent'] = $dataNumerical->content_data;
         if($checkNumerical){
             $isNumerical = 1;
@@ -2132,6 +2204,8 @@ $personalityContentString =
         $checkVisual = TestCredit::where('test_id',3)->where('credit_id',$credit_id)->first();
         $checkVisualTestAttempt = TestAttempt::where('test_id',3)->where('credit_id',$credit_id)->first();
         $checkVisualLevel = $checkVisualTestAttempt->vr_level;
+        $isVisualUnFinished = $checkVisualTestAttempt->is_unfinished;
+        $data['isVisualUnFinished'] = $isVisualUnFinished;
         if($checkVisualLevel === 'Medium'){
             $colors_array_2[] = '#0000FF';   
             $percentage_array_2[] = $checkVisualTestAttempt->vr_percent;   
@@ -2154,7 +2228,8 @@ $personalityContentString =
         shuffle( $recordsVisual);
         $selectedRecordsVisual = array_slice($recordsVisual, 0, $randVisual);
         $data['visualTestContent'] = $selectedRecordsVisual;
-        // dd($data['spatialTestContent']);
+  
+     
         if($checkVisual){
             $isVisual = 1;
         }
@@ -2165,6 +2240,8 @@ $personalityContentString =
         $checkSpatial = TestCredit::where('test_id',6)->where('credit_id',$credit_id)->first();
         $checkSpatialTestAttempt = TestAttempt::where('test_id',6)->where('credit_id',$credit_id)->first();
         $checkSpatialLevel = $checkSpatialTestAttempt->spatial_level;
+        $isSpatialUnFinished = $checkSpatialTestAttempt->is_unfinished;
+        $data['isSpatialUnFinished'] = $isSpatialUnFinished;
         if($checkSpatialLevel === 'Medium'){
             $colors_array_2[] = '#0000FF';   
             $percentage_array_2[] = $checkSpatialTestAttempt->spatial_percent;   
@@ -2185,9 +2262,15 @@ $personalityContentString =
         $dataSpatial = TestResultData::where('test_id',6)->where('content_name', $checkSpatialLevel)->first();
         $randSpatial = rand(6,10);
         $recordsSpatial = preg_split('/\d+\.\s*/', $dataSpatial->content_data, -1, PREG_SPLIT_NO_EMPTY);
+  
         // shuffle( $recordsSpatial);
+        // dd($recordsSpatial);
+        
         $selectedRecordsSpatial = array_slice($recordsSpatial, 0, $randSpatial);
+        $selectedRecordsSpatial[1] = $selectedRecordsSpatial[0] . $selectedRecordsSpatial[1];
+        unset( $selectedRecordsSpatial[0]);
         $data['spatialTestContent'] = $selectedRecordsSpatial;
+    //   dd($data['spatialTestContent']);
         // dd($data['spatialTestContent']);
         if($checkSpatial){
             $isSpatial = 1;
@@ -2199,6 +2282,8 @@ $personalityContentString =
         $checkthree = TestCredit::where('test_id',7)->where('credit_id',$credit_id)->first();
         $checkThreeTestAttempt = TestAttempt::where('test_id',7)->where('credit_id',$credit_id)->first();
         $checkThreeLevel = $checkThreeTestAttempt->three_d_level;
+        $isThreeUnFinished = $checkThreeTestAttempt->is_unfinished;
+        $data['isThreeUnFinished'] = $isThreeUnFinished;
         if($checkThreeLevel === 'Medium'){
             $colors_array_2[] = '#0000FF';   
             $percentage_array_2[] = $checkThreeTestAttempt->three_d_percent;   
@@ -2218,9 +2303,9 @@ $personalityContentString =
         $dataThree = TestResultData::where('test_id',7)->where('content_name', $checkThreeLevel)->first();
     
         $stringWithoutDefinition = preg_replace('/\s*Definition of Pareidolia\s*/', '', $dataThree->content_data);
-        $boldString = preg_replace('/(\d+\.)\s*(.*)/', '<strong>$1 $2</strong>', $stringWithoutDefinition);
+        $boldString = preg_replace('/(\d+\.)\s*(.*)/', '$1 $2', $stringWithoutDefinition);
         $data['threeTestContent'] =  $boldString;
-  
+        // dd($boldString);
         if($checkthree){
             $isThree = 1;
         }
@@ -2231,6 +2316,8 @@ $personalityContentString =
         $checkFigure = TestCredit::where('test_id',4)->where('credit_id',$credit_id)->first();
         $checkFigureTestAttempt = TestAttempt::where('test_id',4)->where('credit_id',$credit_id)->first();
         $checkFigureLevel = $checkFigureTestAttempt->fw_level;
+        $isFigureUnFinished = $checkFigureTestAttempt->is_unfinished;
+        $data['isFigureUnFinished'] = $isFigureUnFinished;
         if($checkFigureLevel === 'Medium'){
             $colors_array_2[] = '#0000FF';   
             $percentage_array_2[] = $checkFigureTestAttempt->fw_percent;   

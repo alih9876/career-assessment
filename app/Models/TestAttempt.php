@@ -12,6 +12,7 @@ class TestAttempt extends Model
     protected $fillable = [
         'test_id',
         'user_id',
+        'submission_percentage',
         'credit_id',
         'question_id',
         'start_time',

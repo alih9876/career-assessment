@@ -160,6 +160,10 @@
                 position: relative;
             }
 
+            .small_text {
+                font-size: 16px;
+            }
+
             .header-img{
                 width: 100vw;
                 height: 70pt;
@@ -251,7 +255,7 @@
             }
 
             .report-img {
-                width: 62vw;
+                width: 46vw;
                 object-fit: contain;
                 margin-top: -20pt;
             }
@@ -315,8 +319,8 @@
         <td>
             <img style="page-break-after: always;" class="main-img" src="{{ asset('images/first.png') }}" alt="Image"
                  height="600px" width="600px">
-            <div style="padding-top:20pt; page-break-after: always;" align="center">
-                <h2>Report Prepared For <br>
+            <div style="padding-top:20pt;" align="center">
+                <h2 class="small_text">Report Prepared For <br>
                     <span style="color:orange"><?php echo $data['userName']; ?></span><br>
                     <?php echo $data['reportDate']; ?><br>
                     By <br>
@@ -326,19 +330,21 @@
                 <img class="report-img" src="{{ asset('images/second.png') }}" alt="Image">
             </div>
 
-            <div style="page-break-after: always;" align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">ACKNOWLEDGMENT</h2>
-                <p style="font-size: 14.6pt; text-align: justify; padding: 0 20pt;">Explore Career Compatibility (ECC) service has been initiated in the best favor of learners, parents, educational institutions, community and industries after getting inspired by the working of Carl Gustav Jung and Isabel Briggs Myers in personality typology, Daniel Goleman in emotional intelligence, Alfred Binet Ravens, David Wechsler, Louis Leon Thurstone, and Robert Sternberg in intelligence as well as Frank Parsons contribution in vocational counseling.</p>
+            <div style="padding-top:20pt;" align="left">
+                <h2 style="color:#35b4ad; padding: 0 20pt;">INTRODUCTION</h2>
+                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">
+                    <?php echo nl2br(settings('test_report_introduction')); ?>
+                </p>
             </div>
 
-            <div align="left">
+            {{-- <div align="left">
                 <h2 style="color:#35b4ad; padding: 0 20pt;">INTRODUCTION TO EDUCATIONAL SERVICES PAKISTAN (ESP)</h2>
-                <p style="font-size: 14.6pt; text-align: justify; padding: 0 20pt;">Educational Services Pakistan (ESP) is working to set
+                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">Educational Services Pakistan (ESP) is working to set
                     new educational standards by utilizing the invaluable experience of seasoned educationaists in the
                     fields of school development, curriculum, character building, project based learning, creative
                     writings and training. ESP provide consultancy in the light of latest educational and management
                     research and helps schools develop modern management systems.</p>
-                <p style="font-size: 14.6pt; text-align: justify; padding: 0 20pt;"> We are a community of innovative professionals
+                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;"> We are a community of innovative professionals
                     dedicated to improving education. We exist to improve learner’s achievement and institutional
                     performance. Our programs and services will meet both needs and enable all to succeed. We are
                     committed to reach, inspire, support and educate learners, educators and educational leadership
@@ -347,7 +353,7 @@
                     partners best by collaborating and learning with them. We identify effective practices across and
                     interpret and apply them in holistic education landscape.
                 </p>
-                <p style="font-size: 14.6pt; text-align: justify; padding: 0 20pt;"> Our success depends upon high-performing people,
+                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;"> Our success depends upon high-performing people,
                     working together towards achieving organizational goals. We value teamwork, integrity, effort and
                     commitment. We expect superior performance and accept responsibility for our actions and results.
                     Each of us will carry out our duties in a manner that enables all of us to succeed. To work with the
@@ -356,11 +362,11 @@
                     place in all aspects of life including communication, skills, technology and environment. We believe
                     accountability for results is an essential component of every successful organization.
                 </p>
-            </div>
+            </div> --}}
 
-            <div style="page-break-after: always;" align="left">
+            {{-- <div style="page-break-after: always;" align="left">
                 <h2 style="color:#35b4ad; padding: 0 20pt;">ESP CAREER EXPLORATION SERVICE</h2>
-                <p style="font-size: 14.6pt; text-align: justify; padding: 0 20pt;">ESP - ECC (Explore Career Compatibility) service is
+                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">ESP - ECC (Explore Career Compatibility) service is
                     committed in holistic development of learners exclusively in personality, intelligence, emotional
                     intelligence, and career development. Educational and professional development is the sole purpose
                     of this service. After standardized psychometric assessment of learners, we are providing result
@@ -368,7 +374,7 @@
                     quality services and confidentiality are hallmark of ESP - ECC service. ESP - ECC service deliver
                     training workshops, advocacy seminars, and awareness sessions to its various stakeholders
                     exclusively for learners, educationists and parents.</p><br>
-            </div>
+            </div> --}}
 
             {{--            <div align="center">--}}
             {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="130px" width="700px">--}}
@@ -378,7 +384,7 @@
                 <h1 style="color:#35b4ad">Content</h1>
             </div>
 
-            <?php if ($data['isPersonality']){ ?>
+            <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']){ ?>
             <div align="left">
                 <h2 style="color:#35b4ad; padding: 0 20pt;">Personality Type Report</h2>
                 <ol style="font-size: 14.6pt; padding: 0 40pt;">
@@ -390,7 +396,7 @@
             </div>
             <?php } ?>
 
-            <?php if ($data['isEmotional']){ ?>
+            <?php if ($data['isEmotional']&& !$data['isEmotionalUnFinished']){ ?>
             <div align="left">
                 <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Intelligence Report</h2>
                 <ul style="font-size: 14.6pt; padding: 0 40pt;">
@@ -411,23 +417,23 @@
                 <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient Report</h2>
                 <ul style="font-size: 14.6pt; padding: 0 40pt;">
                     <li>Definition of Intelligence
-                    <?php if ($data['isNumerical']){ ?>
+                    <?php if ($data['isNumerical'] && !$data['isNumericalUnFinished']){ ?>
                     <li>Numerical Reasoning Ability</li>
                     <li>Management Plan for Numerical Reasoning Ability</li>
                     <?php } ?>
-                    <?php if ($data['isFigure']){ ?>
+                    <?php if ($data['isFigure'] && !$data['isFigureUnFinished']){ ?>
                     <li>Figurative Work Ability</li>
                     <li>Management Plan for Figurative Work Ability</li>
                     <?php } ?>
-                    <?php if ($data['isVisual']){ ?>
+                    <?php if ($data['isVisual'] && !$data['isVisualUnFinished']){ ?>
                     <li>Visual Reasoning Ability</li>
                     <li>Management Plan for Visual Reasoning Ability</li>
                     <?php } ?>
-                    <?php if ($data['isSpatial']){ ?>
+                    <?php if ($data['isSpatial'] && !$data['isSpatialUnFinished']){ ?>
                     <li>Spatial Recognition Ability</li>
                     <li>Management Plan for Spatial Recognition Ability</li>
                     <?php } ?>
-                    <?php if ($data['isThree']){ ?>
+                    <?php if ($data['isThree'] && !$data['isThreeUnFinished']){ ?>
                     <li>Three Dimensional (3-D) Ability</li>
                     <li>Management Plan for Three Dimensional/Dimensions (3-D) Ability</li>
                     <?php } ?>
@@ -436,7 +442,7 @@
             </div>
 
 
-            <?php if ($data['isCarrier']){ ?>
+            <?php if ($data['isCarrier'] ){ ?>
             {{-- <div align="left">
                 <h4><u><i>Carrier Interest Report</u></i></h4>
                 <ul>
@@ -462,7 +468,7 @@
             <div align="center" style="page-break-before: always;">
                 <h1 style="color:#35b4ad">Executive Summary</h1>
             </div>
-            <?php if ($data['isPersonality']){ ?>
+            <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']){ ?>
                 <div align="center">
                     <h1 style="color:#35b4ad; padding-top: 10pt">Professions According To Personality</h1><br>
                        
@@ -496,7 +502,7 @@
                 </div>
     
                 <?php } ?>
-            <?php if ($data['isEmotional']){ ?>
+            <?php if ($data['isEmotional'] && !$data['isEmotionalUnFinished']){ ?>
             <div align="left">
                 <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Quotient - EQ</h2><br>
             </div>
@@ -520,7 +526,7 @@
 {{--            </div>--}}
 
 
-            <?php if ($data['isPersonality']){ ?>
+            <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']){ ?>
             <div style="page-break-before: always" align="center">
                 <h1 style="color:#35b4ad">1. Personality Analysis</h1>
                 <h2 align="left" style="color:#35b4ad; padding: 0 20pt">Personality Type Report</h2>
@@ -537,7 +543,7 @@
 
             <?php } ?>
 
-            <?php if ($data['isEmotional']){ ?>
+            <?php if ($data['isEmotional'] && !$data['isEmotionalUnFinished']){ ?>
             <div style="page-break-before: always" align="center">
                 <h1 style="color:#35b4ad">2. Emotional Analysis</h1>
             </div>
@@ -546,7 +552,7 @@
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                 <?php if(!empty($data['emotionalTestContent'])){
                     foreach ($data['emotionalTestContent'] as $key => $value) {  ?>
-                        <?php echo $key+1 .' '.nl2br($value) ?>
+                        <?php echo $key+1 .'. '.nl2br($value) ?>
                 <?php } } ?>
                    
             </div>
@@ -555,7 +561,7 @@
             {{--            </div>--}}
             <?php } ?>
 
-            <?php if ($data['isNumerical']){ ?>
+            <?php if ($data['isNumerical'] && !$data['isNumericalUnFinished']){ ?>
             <div style="page-break-before: always" align="center">
                 <h1 style="color:#35b4ad">3. Numerical Rationality Test</h1>
             </div>
@@ -564,7 +570,7 @@
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                 <?php if(!empty($data['numericalTestContent'])){
                     foreach ($data['numericalTestContent'] as $key => $value) {  ?>
-                        <?php echo $key+1 .' '.nl2br($value) ?>
+                        <?php echo $key+1 .'. '.nl2br($value) ?>
                 <?php } } ?>
                   
             </div>
@@ -573,7 +579,7 @@
             {{--            </div>--}}
             <?php } ?>
 
-            <?php if ($data['isFigure']){ ?>
+            <?php if ($data['isFigure'] && !$data['isFigureUnFinished']){ ?>
             <div style="page-break-before: always" align="center">
                 <h1 style="color:#35b4ad">4. Figurative Rationality Test</h1>
             </div>
@@ -583,7 +589,7 @@
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                 <?php if(!empty($data['figureTestContent'])){
                     foreach ($data['figureTestContent'] as $key => $value) {  ?>
-                        <?php echo $key+1 .' '.nl2br($value) ?>
+                        <?php echo $key+1 .'. '.nl2br($value) ?>
                 <?php } } ?>
             </div>
             {{--            <div align="center">--}}
@@ -591,7 +597,7 @@
             {{--            </div>--}}
             <?php } ?>
 
-            <?php if ($data['isVisual']){ ?>
+            <?php if ($data['isVisual'] && !$data['isVisualUnFinished']){ ?>
             <div style="page-break-before: always" align="center">
                 <h1 style="color:#35b4ad">5. Visual Rationality Test</h1>
             </div>
@@ -600,15 +606,13 @@
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                     <?php if(!empty($data['visualTestContent'])){
                         foreach ($data['visualTestContent'] as $key => $value) {  ?>
-                            <?php echo $key+1 .' '.nl2br($value) ?>
+                            <?php echo $key+1 .'. '.nl2br($value) ?>
                     <?php } } ?>
             </div>
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-            {{--            </div>--}}
+        
             <?php } ?>
 
-            <?php if ($data['isSpatial']){ ?>
+            <?php if ($data['isSpatial'] && !$data['isSpatialUnFinished']){ ?>
             <div style="page-break-before: always" align="center">
                 <h1 style="color:#35b4ad">6. Spatial Rationality Test</h1>
             </div>
@@ -617,7 +621,8 @@
             <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                     <?php if(!empty($data['spatialTestContent'])){
                         foreach ($data['spatialTestContent'] as $key => $value) {  ?>
-                            <?php echo $key+1 .' '.nl2br($value) ?>
+                           <?php echo  $key .'. '.nl2br($value); ?>
+                         
                     <?php } } ?>
             </div>
             {{--            <div align="center">--}}
@@ -625,7 +630,7 @@
             {{--            </div>--}}
             <?php } ?>
 
-            <?php if ($data['isThree']){ ?>
+            <?php if ($data['isThree'] && !$data['isThreeUnFinished']){ ?>
             <div style="page-break-before: always" align="center">
                 <h1 style="color:#35b4ad">7. 3-D Rationality Test</h1>
             </div>

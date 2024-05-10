@@ -15,9 +15,14 @@ use Intervention\Image\Facades\Image as Image; //to use Intervention/image  see 
 
 function settings($key)
 {
-
 $get_setting = SiteConfig::where('name',$key)->first();
+if($get_setting){
 $value = $get_setting->value;
+}
+else{
+    $value = null;
+}
+// dd($value);
 return $value;
 	// static $settings;
 	// if(is_null($settings))

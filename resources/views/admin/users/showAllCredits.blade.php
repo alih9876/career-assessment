@@ -44,7 +44,10 @@
                                                     <tr>
                                                         <th>Id</th>
                                                         <th>Test</th>
-                                                        <th>Status</th>
+                                                        <th>Accepted Percentage</th>
+                                                        <th>Completion Status</th>
+                                                        <th>Attempt Status</th>
+                                                        <th>Attempted Percentage</th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
@@ -183,7 +186,10 @@
                 columns: [
                 { data: 'id', name: 'id' },
                 { data: 'quiz', name: 'quiz' },
+                { data: 'quizPercent', name: 'quizPercent' },
                 { data: 'isCompleted', name: 'isCompleted' },
+                { data: 'isFinished', name: 'isFinished' },
+                { data: 'Percentage', name: 'Percentage' },
                 { data: 'action', name: 'action' },
                 ],
     
