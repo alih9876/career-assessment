@@ -326,23 +326,32 @@ function storeImage(Request $request,$filename){
 }
 
 
-function send_whatsapp_message($to_phone,$message_body){
+function send_whatsapp_message($to_phone,$message_body = '', $sid = '', $variables = []){
    
     try {
         $twilioSid = env('TWILIO_SID');
         $twilioAuthToken = env('TWILIO_AUTH_TOKE');
         $twilioPhoneNumber = env('TWILIO_PHONE_NUMBER');
-        
+        $twilioMessageSID = env('TWILIO_MESSAGE_SERVICE_SID');
         $twilio = new Client($twilioSid, $twilioAuthToken);
-        $message = $twilio->messages
-        ->create("whatsapp:" . $to_phone, // recipient's WhatsApp number
-                 [
-                     "from" => "whatsapp:" . $twilioPhoneNumber,
-                     "body" => $message_body,
+        // dd(json_encode($variables));
+
+       
+
+        $message = $twilio->messages->create("whatsapp:" . $to_phone, 
+                 [   
+                    "contentSid" => $sid,
+                    "from" => "whatsapp:" . $twilioPhoneNumber,
+                    "contentVariables" => json_encode($variables),  
+                    "messagingServiceSid" => $twilioMessageSID,
                  ]
+                 
         );
-        // dd( $message->sid);
-        return $message->sid;
+        // dd( $message->body);
+        // return $message->sid;
+        // return $message->sid;
+        dd($message->body);
+        return $message;
     } catch(Twilio\Exceptions\RestException $ex){
         dd($ex);
         return $ex; }

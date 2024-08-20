@@ -30,10 +30,36 @@ class EndUserController extends Controller
         $this->excel=$excel;
     }
 
+    public function testTwilio(Request $request )
+    {
+        $lang = get_lang($request);
+            $random_password = rand(100000,999999);
+            $random_user_id = rand(1,9999999);
+            $name = explode(' ',$request->name);
+            $FirstName = strtolower($name[0]);
+            $random_user_name = $FirstName.'_'.$random_user_id;
+
+         
+$messages_body_one = "Dear ".$request->name.",\nYour Registration Has Been Successfully Done.\nUser ID:  ".$random_user_name."\n
+Password:  ".$random_password;
+
+$variables = [
+    "1" => $request->name,
+    "2" => $random_user_name,
+    "3" => sprintf("%d", $random_password),
+];
+
+        $response_one = send_whatsapp_message($request->phone,$messages_body_one, "HX9a656cd0cfd8d002b8a3cbca7f945f48", $variables);
+        return response()->json(["status"=>true, 'data'=>$response_one]);
+
+    }
     public function userSignupApi(Request $request )
     {
+
+    
         try {
             $lang = get_lang($request);
+       
             $messages = [
                 'name.required' => __('The name field is required',[],$lang),
                 'father_name.required' => __('The father name field is required',[],$lang),
@@ -93,20 +119,31 @@ class EndUserController extends Controller
                     break;
                }
             }
-            $messages_body_one = "Dear ".$request->name.",
-Your Registration Has Been Successfully Done.
-User ID:  ".$random_user_name."
-Password:  ".$random_password."";
+         
+$messages_body_one = "Dear ".$request->name.",\nYour Registration Has Been Successfully Done.\nUser ID:  ".$random_user_name."\n
+Password:  ".$random_password;
 
-            $response_one = send_whatsapp_message($request->phone,$messages_body_one);
+$variables = [
+    "1" => $request->name,
+    "2" => $random_user_name,
+    "3" => sprintf("%d", $random_password),
+];
+
+            $response_one = send_whatsapp_message($request->phone,$messages_body_one, "HX9a656cd0cfd8d002b8a3cbca7f945f48", $variables);
+            // exit;
+        
             if($lang == 'en'){
                 $pay_instruction =settings('payment_instructions_en');
+                $pay_instruction = str_replace("{{1}}", $random_user_name, $pay_instruction);
+                $pay_instruction = str_replace("{{1}}", $request->name, $pay_instruction);
                 $te_instruction =settings('test_guidelines_en');
 
              
             }
             else{
                 $pay_instruction =settings('payment_instructions_ur');
+                $pay_instruction = str_replace("{{4}}", $random_user_name, $pay_instruction);
+                $pay_instruction = str_replace("{{5}}", $request->name, $pay_instruction);
                 $te_instruction =settings('test_guidelines_ur');
            
             }

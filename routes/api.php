@@ -24,6 +24,8 @@ use App\Http\Controllers\EndUserController;
 
 Route::post('signup', [EndUserController::class, 'userSignupApi'])->name('signup');
 
+Route::post('test_twilio', [EndUserController::class, 'testTwilio'])->name('test_twilio');
+
 Route::post('login', [EndUserController::class, 'userLoginApi'])->name('login');
 
 Route::post('import_personality_test_data', [EndUserController::class, 'importPersonality'])->name('importPersonality');
