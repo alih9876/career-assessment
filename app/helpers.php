@@ -334,24 +334,20 @@ function send_whatsapp_message($to_phone,$message_body = '', $sid = '', $variabl
         $twilioPhoneNumber = env('TWILIO_PHONE_NUMBER');
         $twilioMessageSID = env('TWILIO_MESSAGE_SERVICE_SID');
         $twilio = new Client($twilioSid, $twilioAuthToken);
-        // dd(json_encode($variables));
-
-       
-
+    
         $message = $twilio->messages->create("whatsapp:" . $to_phone, 
                  [   
-                    "contentSid" => $sid,
+                    // "contentSid" => $sid,
                     "from" => "whatsapp:" . $twilioPhoneNumber,
-                    "contentVariables" => json_encode($variables),  
-                    "messagingServiceSid" => $twilioMessageSID,
+                    "body" => $message_body
+                    // "contentVariables" => json_encode($variables),  
+                    // "messagingServiceSid" => $twilioMessageSID,
                  ]
                  
         );
-        // dd( $message->body);
-        // return $message->sid;
-        // return $message->sid;
-        dd($message->body);
-        return $message;
+    
+        // return $message;
+        return $message->body;
     } catch(Twilio\Exceptions\RestException $ex){
         dd($ex);
         return $ex; }
