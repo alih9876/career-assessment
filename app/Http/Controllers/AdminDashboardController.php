@@ -1170,75 +1170,71 @@ public function createUser(Request $request){
             }
          }
     
-//          $messages_body_one = "Dear ".$request->name.",
-// Your Registration Has Been Successfully Done.
-// User ID:  ".$random_user_name."
-// Password:  ".$random_password."";
+
 
 $messages_body_one = "Dear ".$request->name.",
 Your Registration Has Been Successfully Done.
 User ID:  ".$random_user_name."
 Password:  ".$random_password;
       
-         $response_one = send_whatsapp_message($request->phone,$messages_body_one);
-      
-        //  if($lang == 'en'){
-        //     $pay_instruction =settings('payment_instructions_en');
-        //     $te_instruction =settings('test_guidelines_en');
-         
+$variables = [
+    '1' => $request->name,
+    '2' => "https://portal.iae-d.com",
+    '3' => $random_user_name,
+    '4' => (String)$random_password
+   ];
 
-        // }
-        // else{
-        //     $pay_instruction =settings('payment_instructions_ur');
-        //     $te_instruction =settings('test_guidelines_ur');
+$response_one = send_whatsapp_message($request->phone,$messages_body_one, "HX5700f9510bf1b10462f7fa54ec73a996", $variables);
+// $response_one = send_whatsapp_message($request->phone,$messages_body_one);
 
-        
-        // }
         if($lang == 'en'){
-               $messages_body_two = "Instructions,
-For the test Fee at IAED Portal, 
-Please send online or submit via bank Rs. ".settings('test_payment')." at following details 
+               $messages_body_two = "";
+               $variables = [
+                '1' => settings('test_payment'),
+                '2' => "Meezan Bank",
+                '3' => "Muhammad Mugheer Ashraf",
+                '4' => "IBAN A/c # : ",
+                '5' => "PK25 MEZN 0003 150103965329 and A/C # 03150103965329",
+                '6' => settings('payment_number'),
+                '7' => $random_user_name,
+                '8' => $request->name,
+                '9' => settings('payment_number'),
+               ];
+            
+            $response_two = send_whatsapp_message($request->phone,$messages_body_two, "HXd846590c1a9626136e1713f9edacac0e", $variables);
+            // $response_two = send_whatsapp_message($request->phone,$messages_body_two);
 
-".settings('account_details')."
-
-Once the payment is sent, please share the payment receipt at ".settings('payment_number')."  and include the reference details, such as your user ID which is ".$random_user_name." and your full name which is ".$request->name.", and complete the payment by 3 days. 
-For inquiries, contact us at ".settings('payment_number')."
-Thank you for your trust on IAED.";
-            $response_two = send_whatsapp_message($request->phone,$messages_body_two);
-
-            $messages_body_three = "Hello ".$request->name.",
-
-When attempting the test, carefully read through all provided instructions before starting. 
-Ensure a stable internet connection and use a compatible browser (Google Chrome) for optimal performance during the test.
-Answer each question to the best of your ability, keeping an eye on any time constraints that may apply. 
-It's crucial NOT TO USE external resources or seek assistance from others during the test.
-
-Good Luck
-Team IAED.";
-            $response_three = send_whatsapp_message($request->phone,$messages_body_three);
+            $messages_body_three = "";
+            $variables = [
+                '1' => $request->name,
+               ];
+            
+            $response_three = send_whatsapp_message($request->phone,$messages_body_three, "HX7b7057f9b64f30b4da4a6cc5b077ab79", $variables);
+            // $response_three = send_whatsapp_message($request->phone,$messages_body_three);
         }
         else{
-$messages_body_two = "ادائیگی کی ہدایات،
-پورٹل پر ٹیسٹ کی ادائیگی کے لیے IAED
-".settings('test_payment')."براہ کرم آن لائن بھیجیں یا بینک کے ذریعے جمع کروائیں۔
- مندرجہ ذیل تفصیلات پر 
-".settings('account_details')."
+$messages_body_two = "";
+$variables = [
+    '1' => settings('test_payment'),
+    '2' => "Meezan Bank",
+    '3' => "Muhammad Mugheer Ashraf",
+    '4' => "IBAN A/c # : ",
+    '5' => "PK25 MEZN 0003 150103965329 and A/C # 03150103965329",
+    '6' => settings('payment_number'),
+    '7' => $random_user_name,
+    '8' => $request->name,
+    '9' => settings('payment_number'),
+   ];
+  $response_two = send_whatsapp_message($request->phone,$messages_body_two, "HXd846590c1a9626136e1713f9edacac0e", $variables);
+//   $response_two = send_whatsapp_message($request->phone,$messages_body_two);
 
-ادائیگی بھیجنے کے بعد، براہ کرم ادائیگی کی رسید کو ".settings('payment_number')." پر شیئر کریں اور حوالہ کی تفصیلات شامل کریں، جیسے کہ آپ کی صارف ID جو کہ ".$random_user_name." ہے اور آپ کا پورا نام جو کہ ".$request->name." ہے، اور 3 تک ادائیگی مکمل کریں۔ دن۔ 
-پوچھ گچھ کے لیے، ہم سے ".settings('payment_number')." پر رابطہ کریں۔ 
-IAED پر آپ کے اعتماد کا شکریہ۔";
-
-                $response_two = send_whatsapp_message($request->phone,$messages_body_two);
-
-                $messages_body_three = "محترم ".$request->name."
-ٹیسٹ شروع کرنے سے پہلے تمام فراہم کردہ ہدایات کو احتیاط سے پڑھیں۔
- ایک مستحکم انٹرنیٹ کنکشن کو یقینی بنائیں اور ٹیسٹ کے دوران بہترین کارکردگی کے لیے ایک ہم آہنگ براؤزر (گوگل کروم) استعمال کریں۔
- ہر سوال کا اپنی بہترین صلاحیت کے مطابق جواب دیں، 
-وقت پر نظر رکھیں جو کہ ٹائمر سے معلوم ہوگا۔
- ٹیسٹ کے دوران بیرونی وسائل کا استعمال یا دوسروں سے مدد حاصل مت کریں۔شکریہ
-
-ٹیم IAED";
-                $response_three = send_whatsapp_message($request->phone,$messages_body_three);
+                $messages_body_three = "";
+                $variables = [
+                    '1' => $request->name,
+                   ];
+                
+                $response_three = send_whatsapp_message($request->phone,$messages_body_three, "HX5c7017a060c6fe1fe6da01f28a21d15b", $variables);
+                // $response_three = send_whatsapp_message($request->phone,$messages_body_three);
         }
       
 
