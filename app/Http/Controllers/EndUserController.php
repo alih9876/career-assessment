@@ -143,12 +143,12 @@ Password:  ".$random_password;
 
 $variables = [
     '1' => $request->name,
-    '2' => "https://portal.iae-d.com",
+    '2' => env('TWILIO_WEBSITE'),
     '3' => $random_user_name,
     '4' => (String)$random_password
    ];
 
-$response_one = send_whatsapp_message($request->phone,$messages_body_one, "HX5700f9510bf1b10462f7fa54ec73a996", $variables);
+$response_one = send_whatsapp_message($request->phone,$messages_body_one, "HX8866b4ce859d2acade3e3f89868b5c9f", $variables);
 
             if($lang == 'en'){
 
@@ -189,7 +189,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
     '8' => $request->name,
     '9' => settings('payment_number'),
    ];
-  $response_two = send_whatsapp_message($request->phone,$messages_body_two, "HXd846590c1a9626136e1713f9edacac0e", $variables);
+  $response_two = send_whatsapp_message($request->phone,$messages_body_two, "HXfed816ffee9bd5a0442709021ecea38a", $variables);
                 // $response_two = send_whatsapp_message($request->phone,$messages_body_two);
 
                 $messages_body_three = "";
@@ -620,18 +620,20 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
       
             $check_submit = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)->where('credit_id',$credit_id)
             ->where('question_id',$question_id)->first();
-       
+        
             if($check_submit){
                 return response(['status' => 0,'message'=>__('Question Already Submitted',[],$lang)]);  
             }
-          
+     
             $check_question_position = QuizQuestion::where('id',$question_id)->where('quiz_id',$test_id)->pluck('id')->first();
+     
             $allQuestionValues = QuizQuestion::where('quiz_id',$test_id)->pluck('id');
             $positionNumber = $allQuestionValues->search($check_question_position);
             $positionNumber += 1;
-
+          
 
             $get_test_info = Quiz::where('id',$test_id)->first();
+      
             if($get_test_info->test_type == 'MCQs Type' || $get_test_info->test_type == 'mcqs_type' || $get_test_info->test_type == 'MCQS_type'){
                 $net_user_answer = null;
                 $messages = [
@@ -687,7 +689,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     return $value !== null;
                 });
          
-            if($positionNumber == 1){
+                if($positionNumber == 1){
                 if (count($filteredArray) < 10) {
                     return response(['status' => 0,'message'=>__('Please Select At Least 10 From Given Options',[],$lang)]);  
                 }
@@ -784,35 +786,44 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
   
          
          
-      
-        
-            if($test_id !== 6 && $test_id !== 7){ 
+          
+         
+            if($test_id != 6 && $test_id != 7){ 
                 $NetCheck = 0;
                 $CheckSubmission = TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
                 ->where('credit_id',$credit_id)->where('question_id',$question_id)->first();
                 if($CheckSubmission == null){
                     $NetCheck = 1;
-                $test = new TestSubmission;
-                $test->test_id = $test_id;
-                $test->user_id =  $user_id;
-                $test->credit_id =  $credit_id;
-                $test->question_id =  $question_id;
-                $test->option_id =  $option_id;
-                $test->user_answer =  $net_user_answer;
-                $test->save();
+                // $test = new TestSubmission;
+                // $test->test_id = $test_id;
+                // $test->user_id =  $user_id;
+                // $test->credit_id =  $credit_id;
+                // $test->question_id =  $question_id;
+                // $test->option_id =  $option_id;
+                // $test->user_answer =  $net_user_answer;
+                // $test->save();
+                }
+                else{
+                    $NetCheck = 0; 
+                    $NetCheckError = __("Given Question Already Has Been Submitted(Line: 808)",[],$lang); 
+                    return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500); 
                 }
             }
-      
+       
             $check_right_answer = QuestionOption::where('id',$option_id)->first();
-         
+       
      
           
             $TestCompletion = 0;
             $get_submitted_questions_count =  $check_user_attempt->questions_submitted;
             $get_total_questions_count =  $check_user_attempt->total_questions;
             $get_submitted_questions_count += 1;
-     
+          
+            // $check_user_attempt->questions_submitted = 15;
+            // $check_user_attempt->update();
+            // dd($check_user_attempt);
             $isfinished = 0;
+    
             if($get_total_questions_count == $get_submitted_questions_count){
                 $getQuizAcceptedPercentage = Quiz::where('id',$test_id)->first();
                 $QuizAcceptedPercentage =  $getQuizAcceptedPercentage->accepted_percentage;
@@ -855,9 +866,14 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 }
               
             }
+       
             $check_user_attempt->question_id = $question_id;
             $check_user_attempt->questions_submitted = $get_submitted_questions_count;
-            if($test_id === 1){   // Personality Test
+        
+         
+            if($test_id == 1){   // Personality Test
+                $NetCheck = 1;
+                $IsCorrect = 0; 
                 $EES = $check_user_attempt->EES;
                 $IES = $check_user_attempt->IES;
                 $SES = $check_user_attempt->SES;
@@ -895,8 +911,9 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 if($PES == null){
                     $PES = 0;
                 }
-             
-                if($get_submitted_questions_count === 1){// Personality Test Question 1
+          
+                if($get_submitted_questions_count == 1){// Personality Test Question 1
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -906,7 +923,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 2){// Personality Test Question 2
+                else if($get_submitted_questions_count == 2){// Personality Test Question 2
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -916,7 +934,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 3){// Personality Test Question 3
+                else if($get_submitted_questions_count == 3){// Personality Test Question 3
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -926,7 +945,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 4){// Personality Test Question 4
+                else if($get_submitted_questions_count == 4){// Personality Test Question 4
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -936,7 +956,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 5){// Personality Test Question 5
+                else if($get_submitted_questions_count == 5){// Personality Test Question 5
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -946,7 +967,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 6){// Personality Test Question 6
+                else if($get_submitted_questions_count == 6){// Personality Test Question 6
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -956,7 +978,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 7){// Personality Test Question 7
+                else if($get_submitted_questions_count == 7){// Personality Test Question 7
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -966,7 +989,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 8){// Personality Test Question 8
+                else if($get_submitted_questions_count == 8){// Personality Test Question 8
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -976,7 +1000,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 9){// Personality Test Question 9
+                else if($get_submitted_questions_count == 9){// Personality Test Question 9
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -986,7 +1011,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 10){// Personality Test Question 10
+                else if($get_submitted_questions_count == 10){// Personality Test Question 10
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -996,7 +1022,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 11){// Personality Test Question 11
+                else if($get_submitted_questions_count == 11){// Personality Test Question 11
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1006,7 +1033,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 12){// Personality Test Question 12
+                else if($get_submitted_questions_count == 12){// Personality Test Question 12
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1016,7 +1044,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 13){// Personality Test Question 13
+                else if($get_submitted_questions_count == 13){// Personality Test Question 13
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1026,7 +1055,9 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 14){// Personality Test Question 14
+                else if($get_submitted_questions_count == 14){// Personality Test Question 14
+                 
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1036,7 +1067,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 15){// Personality Test Question 15
+                else if($get_submitted_questions_count == 15){// Personality Test Question 15
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1046,7 +1078,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 16){// Personality Test Question 16
+                else if($get_submitted_questions_count == 16){// Personality Test Question 16
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1056,7 +1089,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 17){// Personality Test Question 17
+                else if($get_submitted_questions_count == 17){// Personality Test Question 17
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1066,7 +1100,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 18){// Personality Test Question 18
+                else if($get_submitted_questions_count == 18){// Personality Test Question 18
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1076,7 +1111,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 19){// Personality Test Question 19
+                else if($get_submitted_questions_count == 19){// Personality Test Question 19
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1086,7 +1122,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 20){// Personality Test Question 20
+                else if($get_submitted_questions_count == 20){// Personality Test Question 20
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1096,7 +1133,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 21){// Personality Test Question 21
+                else if($get_submitted_questions_count == 21){// Personality Test Question 21
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1106,7 +1144,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 22){// Personality Test Question 22
+                else if($get_submitted_questions_count == 22){// Personality Test Question 22
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1116,7 +1155,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 23){// Personality Test Question 23
+                else if($get_submitted_questions_count == 23){// Personality Test Question 23
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1126,7 +1166,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 24){// Personality Test Question 24
+                else if($get_submitted_questions_count == 24){// Personality Test Question 24
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1136,7 +1177,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 25){// Personality Test Question 25
+                else if($get_submitted_questions_count == 25){// Personality Test Question 25
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1146,7 +1188,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 26){// Personality Test Question 26
+                else if($get_submitted_questions_count == 26){// Personality Test Question 26
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1156,7 +1199,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 27){// Personality Test Question 27
+                else if($get_submitted_questions_count == 27){// Personality Test Question 27
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1166,7 +1210,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 28){// Personality Test Question 28
+                else if($get_submitted_questions_count == 28){// Personality Test Question 28
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1176,7 +1221,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 29){// Personality Test Question 29
+                else if($get_submitted_questions_count == 29){// Personality Test Question 29
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1186,7 +1232,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 30){// Personality Test Question 30
+                else if($get_submitted_questions_count == 30){// Personality Test Question 30
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1196,7 +1243,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 31){// Personality Test Question 31
+                else if($get_submitted_questions_count == 31){// Personality Test Question 31
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1206,7 +1254,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 32){// Personality Test Question 32
+                else if($get_submitted_questions_count == 32){// Personality Test Question 32
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1216,7 +1265,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 33){// Personality Test Question 33
+                else if($get_submitted_questions_count == 33){// Personality Test Question 33
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1226,7 +1276,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 34){// Personality Test Question 34
+                else if($get_submitted_questions_count == 34){// Personality Test Question 34
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1236,7 +1287,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 35){// Personality Test Question 35
+                else if($get_submitted_questions_count == 35){// Personality Test Question 35
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1246,7 +1298,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 36){// Personality Test Question 36
+                else if($get_submitted_questions_count == 36){// Personality Test Question 36
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1256,7 +1309,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 37){// Personality Test Question 37
+                else if($get_submitted_questions_count == 37){// Personality Test Question 37
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1266,7 +1320,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 38){// Personality Test Question 38
+                else if($get_submitted_questions_count == 38){// Personality Test Question 38
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1276,7 +1331,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 39){// Personality Test Question 39
+                else if($get_submitted_questions_count == 39){// Personality Test Question 39
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1286,7 +1342,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 40){// Personality Test Question 40
+                else if($get_submitted_questions_count == 40){// Personality Test Question 40
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1296,7 +1353,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 41){// Personality Test Question 41
+                else if($get_submitted_questions_count == 41){// Personality Test Question 41
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1306,7 +1364,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 42){// Personality Test Question 42
+                else if($get_submitted_questions_count == 42){// Personality Test Question 42
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1316,7 +1375,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 43){// Personality Test Question 43
+                else if($get_submitted_questions_count == 43){// Personality Test Question 43
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1326,7 +1386,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 44){// Personality Test Question 44
+                else if($get_submitted_questions_count == 44){// Personality Test Question 44
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1336,7 +1397,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 45){// Personality Test Question 45
+                else if($get_submitted_questions_count == 45){// Personality Test Question 45
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1346,7 +1408,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 46){// Personality Test Question 46
+                else if($get_submitted_questions_count == 46){// Personality Test Question 46
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1356,7 +1419,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 47){// Personality Test Question 47
+                else if($get_submitted_questions_count == 47){// Personality Test Question 47
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1366,7 +1430,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 48){// Personality Test Question 48
+                else if($get_submitted_questions_count == 48){// Personality Test Question 48
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1376,7 +1441,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 49){// Personality Test Question 49
+                else if($get_submitted_questions_count == 49){// Personality Test Question 49
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1386,7 +1452,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 50){// Personality Test Question 50
+                else if($get_submitted_questions_count == 50){// Personality Test Question 50
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1396,7 +1463,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 51){// Personality Test Question 51
+                else if($get_submitted_questions_count == 51){// Personality Test Question 51
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1406,7 +1474,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 52){// Personality Test Question 52
+                else if($get_submitted_questions_count == 52){// Personality Test Question 52
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1416,7 +1485,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 53){// Personality Test Question 53
+                else if($get_submitted_questions_count == 53){// Personality Test Question 53
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1426,7 +1496,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 54){// Personality Test Question 54
+                else if($get_submitted_questions_count == 54){// Personality Test Question 54
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1436,7 +1507,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 55){// Personality Test Question 55
+                else if($get_submitted_questions_count == 55){// Personality Test Question 55
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1446,7 +1518,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 56){// Personality Test Question 56
+                else if($get_submitted_questions_count == 56){// Personality Test Question 56
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1456,7 +1529,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 57){// Personality Test Question 57
+                else if($get_submitted_questions_count == 57){// Personality Test Question 57
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1466,7 +1540,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 58){// Personality Test Question 58
+                else if($get_submitted_questions_count == 58){// Personality Test Question 58
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1476,7 +1551,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 59){// Personality Test Question 59
+                else if($get_submitted_questions_count == 59){// Personality Test Question 59
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1486,7 +1562,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 60){// Personality Test Question 60
+                else if($get_submitted_questions_count == 60){// Personality Test Question 60
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1496,7 +1573,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $PES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 61){// Personality Test Question 61
+                else if($get_submitted_questions_count == 61){// Personality Test Question 61
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1506,7 +1584,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 62){// Personality Test Question 62
+                else if($get_submitted_questions_count == 62){// Personality Test Question 62
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1516,7 +1595,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $NES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 63){// Personality Test Question 63
+                else if($get_submitted_questions_count == 63){// Personality Test Question 63
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1526,7 +1606,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $FES += 1;
                     }
                 }
-                else if($get_submitted_questions_count === 64){// Personality Test Question 64 Last
+                else if($get_submitted_questions_count == 64){// Personality Test Question 64 Last
+                         $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     if($optionValue === 'A'){
@@ -1637,6 +1718,11 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         }
                     }
                 }
+                else{
+                    $NetCheck = 0; 
+                    $NetCheckError = __("Something Went Wrong(Line: 1720)",[],$lang); 
+                    return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500); 
+                }
                 $check_user_attempt->EES = $EES;
                 $check_user_attempt->IES = $IES;
                 $check_user_attempt->SES = $SES;
@@ -1651,7 +1737,9 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $check_user_attempt->JP = $JP;
                 $check_user_attempt->Personality_Report_Type = $Personality_Report_Type;
             }
-            else if($test_id === 2){   // Emotional Test
+            else if($test_id == 2){   // Emotional Test
+                $NetCheck = 1;
+                $IsCorrect = 0;
                 $selfAwareness = $check_user_attempt->self_awareness;
                 $selfConfidence = $check_user_attempt->self_confidence;
                 $selfControl = $check_user_attempt->self_control;
@@ -1694,181 +1782,211 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $selfAwareness = 0;
                 }
               
-                if($get_submitted_questions_count === 1){// Emotional Test Question 1
+                if($get_submitted_questions_count == 1){// Emotional Test Question 1
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfAwareness += $optionValue;
                 }
-                else if($get_submitted_questions_count === 2){// Emotional Test Question 2
+                else if($get_submitted_questions_count == 2){// Emotional Test Question 2
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfConfidence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 3){// Emotional Test Question 3
+                else if($get_submitted_questions_count == 3){// Emotional Test Question 3
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfControl += $optionValue;
                 }
-                else if($get_submitted_questions_count === 4){// Emotional Test Question 4
+                else if($get_submitted_questions_count == 4){// Emotional Test Question 4
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $empaty += $optionValue;
                 }
-                else if($get_submitted_questions_count === 5){// Emotional Test Question 5
+                else if($get_submitted_questions_count == 5){// Emotional Test Question 5
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $motivation += $optionValue;
                 }
-                else if($get_submitted_questions_count === 6){// Emotional Test Question 6
+                else if($get_submitted_questions_count == 6){// Emotional Test Question 6
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $socialCompetence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 7){// Emotional Test Question 7
+                else if($get_submitted_questions_count == 7){// Emotional Test Question 7
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfAwareness += $optionValue;
                 }
-                else if($get_submitted_questions_count === 8){// Emotional Test Question 8
+                else if($get_submitted_questions_count == 8){// Emotional Test Question 8
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfConfidence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 9){// Emotional Test Question 9
+                else if($get_submitted_questions_count == 9){// Emotional Test Question 9
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfControl += $optionValue;
                 }
-                else if($get_submitted_questions_count === 10){// Emotional Test Question 10
+                else if($get_submitted_questions_count == 10){// Emotional Test Question 10
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $empaty += $optionValue;
                 }
-                else if($get_submitted_questions_count === 11){// Emotional Test Question 11
+                else if($get_submitted_questions_count == 11){// Emotional Test Question 11
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $motivation += $optionValue;
                 }
-                else if($get_submitted_questions_count === 12){// Emotional Test Question 12
+                else if($get_submitted_questions_count == 12){// Emotional Test Question 12
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $socialCompetence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 13){// Emotional Test Question 13
+                else if($get_submitted_questions_count == 13){// Emotional Test Question 13
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfAwareness += $optionValue;
                 }
-                else if($get_submitted_questions_count === 14){// Emotional Test Question 14
+                else if($get_submitted_questions_count == 14){// Emotional Test Question 14
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfConfidence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 15){// Emotional Test Question 15
+                else if($get_submitted_questions_count == 15){// Emotional Test Question 15
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfControl += $optionValue;
                 }
-                else if($get_submitted_questions_count === 16){// Emotional Test Question 16
+                else if($get_submitted_questions_count == 16){// Emotional Test Question 16
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $empaty += $optionValue;
                 }
-                else if($get_submitted_questions_count === 17){// Emotional Test Question 17
+                else if($get_submitted_questions_count == 17){// Emotional Test Question 17
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $motivation += $optionValue;
                 }
-                else if($get_submitted_questions_count === 18){// Emotional Test Question 18
+                else if($get_submitted_questions_count == 18){// Emotional Test Question 18
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $socialCompetence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 19){// Emotional Test Question 19
+                else if($get_submitted_questions_count == 19){// Emotional Test Question 19
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfAwareness += $optionValue;
                 }
-                else if($get_submitted_questions_count === 20){// Emotional Test Question 20
+                else if($get_submitted_questions_count == 20){// Emotional Test Question 20
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfConfidence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 21){// Emotional Test Question 21
+                else if($get_submitted_questions_count == 21){// Emotional Test Question 21
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfControl += $optionValue;
                 }
-                else if($get_submitted_questions_count === 22){// Emotional Test Question 22
+                else if($get_submitted_questions_count == 22){// Emotional Test Question 22
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $empaty += $optionValue;
                 }
-                else if($get_submitted_questions_count === 23){// Emotional Test Question 23
+                else if($get_submitted_questions_count == 23){// Emotional Test Question 23
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $motivation += $optionValue;
                 }
-                else if($get_submitted_questions_count === 24){// Emotional Test Question 24
+                else if($get_submitted_questions_count == 24){// Emotional Test Question 24
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $socialCompetence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 25){// Emotional Test Question 25
+                else if($get_submitted_questions_count == 25){// Emotional Test Question 25
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfAwareness += $optionValue;
                 }
-                else if($get_submitted_questions_count === 26){// Emotional Test Question 26
+                else if($get_submitted_questions_count == 26){// Emotional Test Question 26
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfConfidence += $optionValue;
                 }
-                else if($get_submitted_questions_count === 27){// Emotional Test Question 27
+                else if($get_submitted_questions_count == 27){// Emotional Test Question 27
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $selfControl += $optionValue;
                 }
-                else if($get_submitted_questions_count === 28){// Emotional Test Question 28
+                else if($get_submitted_questions_count == 28){// Emotional Test Question 28
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $empaty += $optionValue;
                 }
-                else if($get_submitted_questions_count === 29){// Emotional Test Question 29
+                else if($get_submitted_questions_count == 29){// Emotional Test Question 29
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
                     $motivation += $optionValue;
                 }
-                else if($get_submitted_questions_count === 30){// Emotional Test Question 30 Last
+                else if($get_submitted_questions_count == 30){// Emotional Test Question 30 Last
+                    $NetCheck = 1;
                     $IsCorrect = 0; 
                     $optionValue = $check_right_answer->label;
                     $optionValue = (int)$optionValue;
@@ -1956,6 +2074,11 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $socialCompetencePercentage = ($socialCompetence/25)*100;
 
                 }
+                else{
+                    $NetCheck = 0; 
+                    $NetCheckError = __("Something Went Wrong(Line: 2079)",[],$lang); 
+                    return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500); 
+                }
                 $eiTotal = $selfAwareness+$selfConfidence+$selfControl+$empaty+$motivation+$socialCompetence;
                 $check_user_attempt->self_awareness = $selfAwareness;
                 $check_user_attempt->self_confidence = $selfConfidence;
@@ -1978,7 +2101,9 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $check_user_attempt->motivation_percent = $motivationPercentage;
                 $check_user_attempt->social_competence_percent = $socialCompetencePercentage;
             }
-            else if($test_id === 3){   // Visual Test
+            else if($test_id == 3){   // Visual Test
+                $NetCheck = 1;
+                $IsCorrect = 0;
                 $vrObtained = $check_user_attempt->vr_obtained;
                 $vrTotal = 24;
                 $vrReportLevel = null;
@@ -1987,7 +2112,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 if($vrObtained == null){
                     $vrObtained = 0;
                 }
-                if($get_submitted_questions_count === 1){// Visual Test Question 1
+                if($get_submitted_questions_count == 1){// Visual Test Question 1
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "D"){
                         $vrObtained += 1;
@@ -1997,7 +2123,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 2){// Visual Test Question 2
+                else if($get_submitted_questions_count == 2){// Visual Test Question 2
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "B"){
                         $vrObtained += 1;
@@ -2007,7 +2134,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 3){// Visual Test Question 3
+                else if($get_submitted_questions_count == 3){// Visual Test Question 3
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "A"){
                         $vrObtained += 1;
@@ -2017,7 +2145,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 4){// Visual Test Question 4
+                else if($get_submitted_questions_count == 4){// Visual Test Question 4
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "E"){
                         $vrObtained += 1;
@@ -2027,7 +2156,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 5){// Visual Test Question 5
+                else if($get_submitted_questions_count == 5){// Visual Test Question 5
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "C"){
                         $vrObtained += 1;
@@ -2037,7 +2167,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 6){// Visual Test Question 6
+                else if($get_submitted_questions_count == 6){// Visual Test Question 6
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "C"){
                         $vrObtained += 1;
@@ -2047,7 +2178,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 7){// Visual Test Question 7
+                else if($get_submitted_questions_count == 7){// Visual Test Question 7
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "C"){
                         $vrObtained += 1;
@@ -2057,7 +2189,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 8){// Visual Test Question 8
+                else if($get_submitted_questions_count == 8){// Visual Test Question 8
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "A"){
                         $vrObtained += 1;
@@ -2067,7 +2200,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 9){// Visual Test Question 9
+                else if($get_submitted_questions_count == 9){// Visual Test Question 9
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "C"){
                         $vrObtained += 1;
@@ -2077,7 +2211,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 10){// Visual Test Question 10
+                else if($get_submitted_questions_count == 10){// Visual Test Question 10
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "A"){
                         $vrObtained += 1;
@@ -2087,7 +2222,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 11){// Visual Test Question 11
+                else if($get_submitted_questions_count == 11){// Visual Test Question 11
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "B"){
                         $vrObtained += 1;
@@ -2097,7 +2233,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 12){// Visual Test Question 12
+                else if($get_submitted_questions_count == 12){// Visual Test Question 12
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "A"){
                         $vrObtained += 1;
@@ -2107,7 +2244,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 13){// Visual Test Question 13
+                else if($get_submitted_questions_count == 13){// Visual Test Question 13
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "D"){
                         $vrObtained += 1;
@@ -2117,7 +2255,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 14){// Visual Test Question 14
+                else if($get_submitted_questions_count == 14){// Visual Test Question 14
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "D"){
                         $vrObtained += 1;
@@ -2127,7 +2266,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 15){// Visual Test Question 15
+                else if($get_submitted_questions_count == 15){// Visual Test Question 15
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "C"){
                         $vrObtained += 1;
@@ -2137,7 +2277,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 16){// Visual Test Question 16
+                else if($get_submitted_questions_count == 16){// Visual Test Question 16
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "A"){
                         $vrObtained += 1;
@@ -2147,7 +2288,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 17){// Visual Test Question 17
+                else if($get_submitted_questions_count == 17){// Visual Test Question 17
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "D"){
                         $vrObtained += 1;
@@ -2157,7 +2299,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 18){// Visual Test Question 18
+                else if($get_submitted_questions_count == 18){// Visual Test Question 18
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "D"){
                         $vrObtained += 1;
@@ -2167,7 +2310,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 19){// Visual Test Question 19
+                else if($get_submitted_questions_count == 19){// Visual Test Question 19
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "A"){
                         $vrObtained += 1;
@@ -2177,7 +2321,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 20){// Visual Test Question 20
+                else if($get_submitted_questions_count == 20){// Visual Test Question 20
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "B"){
                         $vrObtained += 1;
@@ -2187,7 +2332,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 21){// Visual Test Question 21
+                else if($get_submitted_questions_count == 21){// Visual Test Question 21
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "D"){
                         $vrObtained += 1;
@@ -2197,7 +2343,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 22){// Visual Test Question 22
+                else if($get_submitted_questions_count == 22){// Visual Test Question 22
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "A"){
                         $vrObtained += 1;
@@ -2207,7 +2354,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 23){// Visual Test Question 23
+                else if($get_submitted_questions_count == 23){// Visual Test Question 23
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "A"){
                         $vrObtained += 1;
@@ -2217,7 +2365,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 24){// Visual Test Question 24 Last
+                else if($get_submitted_questions_count == 24){// Visual Test Question 24 Last
+                    $NetCheck = 1;
                     $optionLabel = $check_right_answer->label;
                     if($optionLabel === "C"){
                         $vrObtained += 1;
@@ -2248,14 +2397,20 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     }
                     $vrPercent = ($vrObtained/$vrTotal)*100;
                 }
+                else{
+                    $NetCheck = 0; 
+                    $NetCheckError = __("Something Went Wrong(Line: 2402)",[],$lang); 
+                    return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);  
+                }
                 $check_user_attempt->vr_obtained = $vrObtained;
                 $check_user_attempt->vr_total = $vrTotal;
                 $check_user_attempt->vr_report_level = $vrReportLevel;
                 $check_user_attempt->vr_level = $vrLevel;
                 $check_user_attempt->vr_percent = $vrPercent;
             }
-            else if($test_id === 4){   //FIgure WORK TEST
-                  
+            else if($test_id == 4){   //FIgure WORK TEST
+                    $NetCheck = 1;
+                    $IsCorrect = 0;
                     $fwObtained = $check_user_attempt->fw_obtained;
                     $fwTotal = 30;
                     $fwReportLevel = null;
@@ -2264,7 +2419,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     if($fwObtained == null){
                         $fwObtained = 0;
                     }
-                    if($get_submitted_questions_count === 1){// Figure Test Question 1
+                    if($get_submitted_questions_count == 1){// Figure Test Question 1
+                        $NetCheck = 1;
                         if($net_user_answer === "5"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2274,7 +2430,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         }
                     }
                  
-                    else if($get_submitted_questions_count === 2){// Figure Test Question 2
+                    else if($get_submitted_questions_count == 2){// Figure Test Question 2
+                        $NetCheck = 1;
                         if($net_user_answer === "4"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2283,7 +2440,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 3){// Visual Test Question 3
+                    else if($get_submitted_questions_count == 3){// Visual Test Question 3
+                        $NetCheck = 1;
                         if($net_user_answer === "2"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2292,7 +2450,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 4){// Visual Test Question 4
+                    else if($get_submitted_questions_count == 4){// Visual Test Question 4
+                        $NetCheck = 1;
                         if($net_user_answer === "1.3"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2301,7 +2460,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 5){// Visual Test Question 5
+                    else if($get_submitted_questions_count == 5){// Visual Test Question 5
+                        $NetCheck = 1;
                         if($net_user_answer === "3"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2310,7 +2470,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 6){// Visual Test Question 6
+                    else if($get_submitted_questions_count == 6){// Visual Test Question 6
+                        $NetCheck = 1;
                         if($net_user_answer === "50"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2319,7 +2480,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 7){// Figure Test Question 7
+                    else if($get_submitted_questions_count == 7){// Figure Test Question 7
+                        $NetCheck = 1;
                         if($net_user_answer === "2"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2328,7 +2490,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 8){// Figure Test Question 8
+                    else if($get_submitted_questions_count == 8){// Figure Test Question 8
+                        $NetCheck = 1;
                         if($net_user_answer === "4"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2337,7 +2500,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 9){// Figure Test Question 9
+                    else if($get_submitted_questions_count == 9){// Figure Test Question 9
+                        $NetCheck = 1;
                         if($net_user_answer === "130"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2346,7 +2510,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 10){// Figure Test Question 10
+                    else if($get_submitted_questions_count == 10){// Figure Test Question 10
+                        $NetCheck = 1;
                         if($net_user_answer === "3"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2355,7 +2520,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 11){// Figure Test Question 11
+                    else if($get_submitted_questions_count == 11){// Figure Test Question 11
+                        $NetCheck = 1;
                         if($net_user_answer === "4"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2364,7 +2530,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 12){// Figure Test Question 12
+                    else if($get_submitted_questions_count == 12){// Figure Test Question 12
+                        $NetCheck = 1;
                         if($net_user_answer === "5.27"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2373,7 +2540,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 13){// Figure Test Question 13
+                    else if($get_submitted_questions_count == 13){// Figure Test Question 13
+                        $NetCheck = 1;
                         if($net_user_answer === "13"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2382,7 +2550,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 14){// Figure Test Question 14
+                    else if($get_submitted_questions_count == 14){// Figure Test Question 14
+                        $NetCheck = 1;
                         if($net_user_answer === "0.11"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2391,7 +2560,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 15){// Figure Test Question 15
+                    else if($get_submitted_questions_count == 15){// Figure Test Question 15
+                        $NetCheck = 1;
                         if($net_user_answer === "22.5"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2400,7 +2570,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 16){// Figure Test Question 16
+                    else if($get_submitted_questions_count == 16){// Figure Test Question 16
+                        $NetCheck = 1;
                         if($net_user_answer === "6"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2409,7 +2580,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 17){// Figure Test Question 17
+                    else if($get_submitted_questions_count == 17){// Figure Test Question 17
+                        $NetCheck = 1;
                         if($net_user_answer === "2.89"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2418,7 +2590,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 18){// Figure Test Question 18
+                    else if($get_submitted_questions_count == 18){// Figure Test Question 18
+                        $NetCheck = 1;
                         if($net_user_answer === "0.64"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2427,7 +2600,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 19){// Figure Test Question 19
+                    else if($get_submitted_questions_count == 19){// Figure Test Question 19
+                        $NetCheck = 1;
                         if($net_user_answer === "7.5"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2436,7 +2610,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 20){// Figure Test Question 20
+                    else if($get_submitted_questions_count == 20){// Figure Test Question 20
+                        $NetCheck = 1;
                         if($net_user_answer === "45"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2445,7 +2620,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 21){// Figure Test Question 21
+                    else if($get_submitted_questions_count == 21){// Figure Test Question 21
+                        $NetCheck = 1;
                         if($net_user_answer === "1.0625"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2454,7 +2630,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 22){// Figure Test Question 22
+                    else if($get_submitted_questions_count == 22){// Figure Test Question 22
+                        $NetCheck = 1;
                         if($net_user_answer === "0.0014"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2463,7 +2640,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 23){// Figure Test Question 23
+                    else if($get_submitted_questions_count == 23){// Figure Test Question 23
+                        $NetCheck = 1;
                         if($net_user_answer === "493"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2472,7 +2650,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 24){// Figure Test Question 24
+                    else if($get_submitted_questions_count == 24){// Figure Test Question 24
+                        $NetCheck = 1;
                         if($net_user_answer === "4.9"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2481,7 +2660,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 25){// Figure Test Question 25
+                    else if($get_submitted_questions_count == 25){// Figure Test Question 25
+                        $NetCheck = 1;
                         if($net_user_answer === "0.75"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2490,7 +2670,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 26){// Figure Test Question 26
+                    else if($get_submitted_questions_count == 26){// Figure Test Question 26
+                        $NetCheck = 1;
                         if($net_user_answer === "0.3"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2499,7 +2680,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 27){// Figure Test Question 27
+                    else if($get_submitted_questions_count == 27){// Figure Test Question 27
+                        $NetCheck = 1;
                         if($net_user_answer === "0.25"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2508,7 +2690,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 28){// Figure Test Question 28
+                    else if($get_submitted_questions_count == 28){// Figure Test Question 28
+                        $NetCheck = 1;
                         if($net_user_answer === "8"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2517,7 +2700,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 29){// Figure Test Question 29
+                    else if($get_submitted_questions_count == 29){// Figure Test Question 29
+                        $NetCheck = 1;
                         if($net_user_answer === "400"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2526,7 +2710,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $IsCorrect = 0; 
                         }
                     }
-                    else if($get_submitted_questions_count === 30){// Figure Test Question 30 Last
+                    else if($get_submitted_questions_count == 30){// Figure Test Question 30 Last
+                        $NetCheck = 1;
                         if($net_user_answer === "315"){
                             $fwObtained += 1;
                             $IsCorrect = 1;
@@ -2556,14 +2741,20 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         }
                     $fwPercent = ($fwObtained/$fwTotal)*100;
                     }
+                    else{
+                        $NetCheck = 0; 
+                        $NetCheckError = __("Something Went Wrong(Line: 2746)",[],$lang); 
+                        return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);   
+                    }
                     $check_user_attempt->fw_obtained = $fwObtained;
                     $check_user_attempt->fw_total = $fwTotal;
                     $check_user_attempt->fw_report_level = $fwReportLevel;
                     $check_user_attempt->fw_level = $fwLevel;
                     $check_user_attempt->fw_percent = $fwPercent;
             }
-        else if($test_id === 5){   //Numerical TEST
-                  
+        else if($test_id == 5){   //Numerical TEST
+                $NetCheck = 1;
+                $IsCorrect = 0;
                 $nrObtained = $check_user_attempt->nr_obtained;
                 $nrTotal = 20;
                 $nrReportLevel = null;
@@ -2572,7 +2763,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 if($nrObtained == null){
                     $nrObtained = 0;
                 }
-                if($get_submitted_questions_count === 1){// Numerical Test Question 1
+                if($get_submitted_questions_count == 1){// Numerical Test Question 1
+                    $NetCheck = 1;
                     if($net_user_answer === "3"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2582,7 +2774,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     }
                 }
              
-                else if($get_submitted_questions_count === 2){// NUMERICAL Test Question 2
+                else if($get_submitted_questions_count == 2){// NUMERICAL Test Question 2
+                    $NetCheck = 1;
                     if($net_user_answer === "8"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2591,7 +2784,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 3){// NUMERICAL Test Question 3
+                else if($get_submitted_questions_count == 3){// NUMERICAL Test Question 3
+                    $NetCheck = 1;
                     if($net_user_answer === "3"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2600,7 +2794,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 4){// NUMERICAL Test Question 4
+                else if($get_submitted_questions_count == 4){// NUMERICAL Test Question 4
+                    $NetCheck = 1;
                     if($net_user_answer === "16"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2609,7 +2804,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 5){// NUMERICAL Test Question 5
+                else if($get_submitted_questions_count == 5){// NUMERICAL Test Question 5
+                    $NetCheck = 1;
                     if($net_user_answer === "8"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2618,7 +2814,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 6){// Numerical Test Question 6
+                else if($get_submitted_questions_count == 6){// Numerical Test Question 6
+                    $NetCheck = 1;
                     if($net_user_answer === "18"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2627,7 +2824,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 7){// Numerical Test Question 7
+                else if($get_submitted_questions_count == 7){// Numerical Test Question 7
+                    $NetCheck = 1;
                     if($net_user_answer === "12"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2636,7 +2834,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 8){// Numerical Test Question 8
+                else if($get_submitted_questions_count == 8){// Numerical Test Question 8
+                    $NetCheck = 1;
                     if($net_user_answer === "8"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2645,7 +2844,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 9){// Numerical Test Question 9
+                else if($get_submitted_questions_count == 9){// Numerical Test Question 9
+                    $NetCheck = 1;
                     if($net_user_answer === "34"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2654,7 +2854,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 10){// Numerical Test Question 10
+                else if($get_submitted_questions_count == 10){// Numerical Test Question 10
+                    $NetCheck = 1;
                     if($net_user_answer === "19"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2663,7 +2864,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 11){// Numerical Test Question 11
+                else if($get_submitted_questions_count == 11){// Numerical Test Question 11
+                    $NetCheck = 1;
                     if($net_user_answer === "16"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2672,7 +2874,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 12){// Numerical Test Question 12
+                else if($get_submitted_questions_count == 12){// Numerical Test Question 12
+                    $NetCheck = 1;
                     if($net_user_answer === "20"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2681,7 +2884,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 13){// Numerical Test Question 13
+                else if($get_submitted_questions_count == 13){// Numerical Test Question 13
+                    $NetCheck = 1;
                     if($net_user_answer === "10"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2690,7 +2894,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 14){// Numerical Test Question 14
+                else if($get_submitted_questions_count == 14){// Numerical Test Question 14
+                    $NetCheck = 1;
                     if($net_user_answer === "19"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2699,7 +2904,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 15){// Numerical Test Question 15
+                else if($get_submitted_questions_count == 15){// Numerical Test Question 15
+                    $NetCheck = 1;
                     if($net_user_answer === "16"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2708,7 +2914,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 16){// Numerical Test Question 16
+                else if($get_submitted_questions_count == 16){// Numerical Test Question 16
+                    $NetCheck = 1;
                     if($net_user_answer === "9"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2717,7 +2924,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 17){// Numerical Test Question 17
+                else if($get_submitted_questions_count == 17){// Numerical Test Question 17
+                    $NetCheck = 1;
                     if($net_user_answer === "9"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2726,7 +2934,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 18){// Numerical Test Question 18
+                else if($get_submitted_questions_count == 18){// Numerical Test Question 18
+                    $NetCheck = 1;
                     if($net_user_answer === "24"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2735,7 +2944,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 19){// Numerical Test Question 19
+                else if($get_submitted_questions_count == 19){// Numerical Test Question 19
+                    $NetCheck = 1;
                     if($net_user_answer === "5"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2744,7 +2954,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $IsCorrect = 0; 
                     }
                 }
-                else if($get_submitted_questions_count === 20){// Numerical Test Question 20 Last
+                else if($get_submitted_questions_count == 20){// Numerical Test Question 20 Last
+                    $NetCheck = 1;
                     if($net_user_answer === "31"){
                         $nrObtained += 1;
                         $IsCorrect = 1;
@@ -2774,13 +2985,18 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     }
                     $nrPercent = ($nrObtained/$nrTotal)*100;
                 }
+                else{
+                    $NetCheck = 0; 
+                    $NetCheckError = __("Something Went Wrong(Line: 2990)",[],$lang); 
+                    return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);   
+                }
                 $check_user_attempt->nr_obtained = $nrObtained;
                 $check_user_attempt->nr_total = $nrTotal;
                 $check_user_attempt->nr_report_level = $nrReportLevel;
                 $check_user_attempt->nr_level = $nrLevel;
                 $check_user_attempt->nr_percent = $nrPercent;
         }
-    else if($test_id === 6){   //Spatial TEST
+    else if($test_id == 6){   //Spatial TEST
             $NetCheck = 0;
             $spatialObtained = $check_user_attempt->spatial_obtained;
             $spatialTotal = 65;
@@ -3638,7 +3854,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             $check_user_attempt->spatial_level = $spatialLevel;
             $check_user_attempt->spatial_percent = $spatialPercent;
     }
-    else if($test_id === 7){   //3D TEST
+    else if($test_id == 7){   //3D TEST
         $NetCheck = 0;
         $threeObtained = $check_user_attempt->three_d_obtained;
         $threeTotal = 30;
@@ -4140,7 +4356,9 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
        
               
     }
-    else if($test_id === 8){   // Carrier Test
+    else if($test_id == 8){   // Carrier Test
+        $NetCheck = 1;
+        $IsCorrect = 0;
         $As = $check_user_attempt->As;
         $Bs = $check_user_attempt->Bs;
         $Cs = $check_user_attempt->Cs;
@@ -4197,7 +4415,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             $Ks = 0;
         }
       
-        if($get_submitted_questions_count === 1){// Carrier Test Question 1
+        if($get_submitted_questions_count == 1){// Carrier Test Question 1
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'B'){
@@ -4207,7 +4425,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Es += 1;
             }
         }
-        else if($get_submitted_questions_count === 2){// Carrier Test Question 2
+        else if($get_submitted_questions_count == 2){// Carrier Test Question 2
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'H'){
@@ -4217,7 +4435,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Js += 1;
             }
         }
-        else if($get_submitted_questions_count === 3){// Carrier Test Question 3
+        else if($get_submitted_questions_count == 3){// Carrier Test Question 3
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'G'){
@@ -4227,7 +4445,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Bs += 1;
             }
         }
-        else if($get_submitted_questions_count === 4){// Carrier Test Question 4
+        else if($get_submitted_questions_count == 4){// Carrier Test Question 4
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'A'){
@@ -4237,7 +4455,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Cs += 1;
             }
         }
-        else if($get_submitted_questions_count === 5){// Carrier Test Question 5
+        else if($get_submitted_questions_count == 5){// Carrier Test Question 5
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'D'){
@@ -4247,7 +4465,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Gs += 1;
             }
         }
-        else if($get_submitted_questions_count === 6){// Carrier Test Question 6
+        else if($get_submitted_questions_count == 6){// Carrier Test Question 6
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'G'){
@@ -4257,7 +4475,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $As += 1;
             }
         }
-        else if($get_submitted_questions_count === 7){// Carrier Test Question 7
+        else if($get_submitted_questions_count == 7){// Carrier Test Question 7
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'G'){
@@ -4267,7 +4485,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Hs += 1;
             }
         }
-        else if($get_submitted_questions_count === 8){// Carrier Test Question 8
+        else if($get_submitted_questions_count == 8){// Carrier Test Question 8
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'E'){
@@ -4278,7 +4496,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             }
            
         }
-        else if($get_submitted_questions_count === 9){// Carrier Test Question 9
+        else if($get_submitted_questions_count == 9){// Carrier Test Question 9
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'A'){
@@ -4288,7 +4506,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ds += 1;
             }    
         }
-        else if($get_submitted_questions_count === 10){// Carrier Test Question 10
+        else if($get_submitted_questions_count == 10){// Carrier Test Question 10
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'C'){
@@ -4298,7 +4516,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ds += 1;
             }    
         }
-        else if($get_submitted_questions_count === 11){// Carrier Test Question 11
+        else if($get_submitted_questions_count == 11){// Carrier Test Question 11
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'G'){
@@ -4308,7 +4526,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Hs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 12){// Carrier Test Question 12
+        else if($get_submitted_questions_count == 12){// Carrier Test Question 12
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'A'){
@@ -4318,7 +4536,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Es += 1;
             }    
         }
-        else if($get_submitted_questions_count === 13){// Carrier Test Question 13
+        else if($get_submitted_questions_count == 13){// Carrier Test Question 13
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'K'){
@@ -4328,7 +4546,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Gs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 14){// Carrier Test Question 14
+        else if($get_submitted_questions_count == 14){// Carrier Test Question 14
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'E'){
@@ -4338,7 +4556,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ds += 1;
             }    
         }
-        else if($get_submitted_questions_count === 15){// Carrier Test Question 15
+        else if($get_submitted_questions_count == 15){// Carrier Test Question 15
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4348,7 +4566,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Bs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 16){// Carrier Test Question 16
+        else if($get_submitted_questions_count == 16){// Carrier Test Question 16
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'C'){
@@ -4358,7 +4576,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ds += 1;
             }    
         }
-        else if($get_submitted_questions_count === 17){// Carrier Test Question 17
+        else if($get_submitted_questions_count == 17){// Carrier Test Question 17
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'A'){
@@ -4368,7 +4586,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Is += 1;
             }    
         }
-        else if($get_submitted_questions_count === 18){// Carrier Test Question 18
+        else if($get_submitted_questions_count == 18){// Carrier Test Question 18
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'F'){
@@ -4378,7 +4596,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Hs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 19){// Carrier Test Question 19
+        else if($get_submitted_questions_count == 19){// Carrier Test Question 19
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'H'){
@@ -4388,7 +4606,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Fs += 1;
             }  
         }
-        else if($get_submitted_questions_count === 20){// Carrier Test Question 20
+        else if($get_submitted_questions_count == 20){// Carrier Test Question 20
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'I'){
@@ -4398,7 +4616,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Es += 1;
             }  
         }
-        else if($get_submitted_questions_count === 21){// Carrier Test Question 21
+        else if($get_submitted_questions_count == 21){// Carrier Test Question 21
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'C'){
@@ -4408,7 +4626,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Js += 1;
             }  
         }
-        else if($get_submitted_questions_count === 22){// Carrier Test Question 22
+        else if($get_submitted_questions_count == 22){// Carrier Test Question 22
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'B'){
@@ -4418,7 +4636,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ds += 1;
             }  
         }
-        else if($get_submitted_questions_count === 23){// Carrier Test Question 23
+        else if($get_submitted_questions_count == 23){// Carrier Test Question 23
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'A'){
@@ -4428,7 +4646,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Gs += 1;
             }  
         }
-        else if($get_submitted_questions_count === 24){// Carrier Test Question 24
+        else if($get_submitted_questions_count == 24){// Carrier Test Question 24
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'A'){
@@ -4438,7 +4656,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Cs += 1;
             }  
         }
-        else if($get_submitted_questions_count === 25){// Carrier Test Question 25
+        else if($get_submitted_questions_count == 25){// Carrier Test Question 25
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'H'){
@@ -4448,7 +4666,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ks += 1;
             }  
         }
-        else if($get_submitted_questions_count === 26){// Carrier Test Question 26
+        else if($get_submitted_questions_count == 26){// Carrier Test Question 26
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4458,7 +4676,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ds += 1;
             }  
         }
-        else if($get_submitted_questions_count === 27){// Carrier Test Question 27
+        else if($get_submitted_questions_count == 27){// Carrier Test Question 27
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'C'){
@@ -4468,7 +4686,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Bs += 1;
             }  
         }
-        else if($get_submitted_questions_count === 28){// Carrier Test Question 28
+        else if($get_submitted_questions_count == 28){// Carrier Test Question 28
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'G'){
@@ -4478,7 +4696,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $As += 1;
             }  
         }
-        else if($get_submitted_questions_count === 29){// Carrier Test Question 29
+        else if($get_submitted_questions_count == 29){// Carrier Test Question 29
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'K'){
@@ -4488,7 +4706,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Is += 1;
             }  
         }
-        else if($get_submitted_questions_count === 30){// Carrier Test Question 30
+        else if($get_submitted_questions_count == 30){// Carrier Test Question 30
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'H'){
@@ -4508,7 +4726,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Is += 1;
             }  
         }
-        else if($get_submitted_questions_count === 32){// Carrier Test Question 32
+        else if($get_submitted_questions_count == 32){// Carrier Test Question 32
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'B'){
@@ -4518,7 +4736,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Fs += 1;
             }  
         }
-        else if($get_submitted_questions_count === 33){// Carrier Test Question 33
+        else if($get_submitted_questions_count == 33){// Carrier Test Question 33
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'G'){
@@ -4528,7 +4746,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ks += 1;
             }  
         }
-        else if($get_submitted_questions_count === 34){// Carrier Test Question 34
+        else if($get_submitted_questions_count == 34){// Carrier Test Question 34
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'D'){
@@ -4538,7 +4756,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ks += 1;
             }  
         }
-        else if($get_submitted_questions_count === 35){// Carrier Test Question 35
+        else if($get_submitted_questions_count == 35){// Carrier Test Question 35
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'F'){
@@ -4548,7 +4766,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Es += 1;
             }  
         }
-        else if($get_submitted_questions_count === 36){// Carrier Test Question 36
+        else if($get_submitted_questions_count == 36){// Carrier Test Question 36
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4558,7 +4776,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $As += 1;
             }  
         }
-        else if($get_submitted_questions_count === 37){// Carrier Test Question 37
+        else if($get_submitted_questions_count == 37){// Carrier Test Question 37
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'B'){
@@ -4568,7 +4786,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $As += 1;
             }  
         }
-        else if($get_submitted_questions_count === 38){// Carrier Test Question 38
+        else if($get_submitted_questions_count == 38){// Carrier Test Question 38
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'B'){
@@ -4578,7 +4796,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Is += 1;
             }  
         }
-        else if($get_submitted_questions_count === 39){// Carrier Test Question 39
+        else if($get_submitted_questions_count == 39){// Carrier Test Question 39
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'H'){
@@ -4588,7 +4806,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ds += 1;
             }  
         }
-        else if($get_submitted_questions_count === 40){// Carrier Test Question 40
+        else if($get_submitted_questions_count == 40){// Carrier Test Question 40
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'F'){
@@ -4598,7 +4816,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Hs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 41){// Carrier Test Question 41
+        else if($get_submitted_questions_count == 41){// Carrier Test Question 41
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'B'){
@@ -4608,7 +4826,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Is += 1;
             }    
         }
-        else if($get_submitted_questions_count === 42){// Carrier Test Question 42
+        else if($get_submitted_questions_count == 42){// Carrier Test Question 42
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4618,7 +4836,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ks += 1;
             }    
         }
-        else if($get_submitted_questions_count === 43){// Carrier Test Question 43
+        else if($get_submitted_questions_count == 43){// Carrier Test Question 43
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'C'){
@@ -4628,7 +4846,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Fs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 44){// Carrier Test Question 44
+        else if($get_submitted_questions_count == 44){// Carrier Test Question 44
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'H'){
@@ -4638,7 +4856,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Fs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 45){// Carrier Test Question 45
+        else if($get_submitted_questions_count == 45){// Carrier Test Question 45
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'I'){
@@ -4648,7 +4866,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Bs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 46){// Carrier Test Question 46
+        else if($get_submitted_questions_count == 46){// Carrier Test Question 46
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'K'){
@@ -4658,7 +4876,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Cs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 47){// Carrier Test Question 47
+        else if($get_submitted_questions_count == 47){// Carrier Test Question 47
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4668,7 +4886,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Es += 1;
             }    
         }
-        else if($get_submitted_questions_count === 48){// Carrier Test Question 48
+        else if($get_submitted_questions_count == 48){// Carrier Test Question 48
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4678,7 +4896,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Is += 1;
             }    
         }
-        else if($get_submitted_questions_count === 49){// Carrier Test Question 49
+        else if($get_submitted_questions_count == 49){// Carrier Test Question 49
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'K'){
@@ -4688,7 +4906,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Es += 1;
             }    
         }
-        else if($get_submitted_questions_count === 50){// Carrier Test Question 50
+        else if($get_submitted_questions_count == 50){// Carrier Test Question 50
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'F'){
@@ -4698,7 +4916,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Hs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 51){// Carrier Test Question 51
+        else if($get_submitted_questions_count == 51){// Carrier Test Question 51
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'B'){
@@ -4708,7 +4926,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Cs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 52){// Carrier Test Question 52
+        else if($get_submitted_questions_count == 52){// Carrier Test Question 52
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'I'){
@@ -4718,7 +4936,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Ks += 1;
             }    
         }
-        else if($get_submitted_questions_count === 53){// Carrier Test Question 53
+        else if($get_submitted_questions_count == 53){// Carrier Test Question 53
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'D'){
@@ -4728,7 +4946,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Fs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 54){// Carrier Test Question 54
+        else if($get_submitted_questions_count == 54){// Carrier Test Question 54
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'D'){
@@ -4738,7 +4956,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Cs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 55){// Carrier Test Question 55
+        else if($get_submitted_questions_count == 55){// Carrier Test Question 55
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'E'){
@@ -4748,7 +4966,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Fs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 56){// Carrier Test Question 56
+        else if($get_submitted_questions_count == 56){// Carrier Test Question 56
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'E'){
@@ -4758,7 +4976,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Cs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 57){// Carrier Test Question 57
+        else if($get_submitted_questions_count == 57){// Carrier Test Question 57
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'K'){
@@ -4768,7 +4986,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Is += 1;
             }    
         }
-        else if($get_submitted_questions_count === 58){// Carrier Test Question 58
+        else if($get_submitted_questions_count == 58){// Carrier Test Question 58
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4778,7 +4996,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $Hs += 1;
             }    
         }
-        else if($get_submitted_questions_count === 59){// Carrier Test Question 59
+        else if($get_submitted_questions_count == 59){// Carrier Test Question 59
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4789,7 +5007,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             }    
         }
         
-        else if($get_submitted_questions_count === 60){// Carrier Test Question 60 Last
+        else if($get_submitted_questions_count == 60){// Carrier Test Question 60 Last
             $IsCorrect = 0; 
             $optionValue = $check_right_answer->label;
             if($optionValue === 'J'){
@@ -4809,6 +5027,11 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             $I = $Is/11;
             $J = $Js/11;
             $K = $Ks/11;
+        }
+        else{
+            $NetCheck = 0; 
+            $NetCheckError = __("Something Went Wrong(Line: 5033)",[],$lang); 
+            return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);   
         }
         $check_user_attempt->As = $As;
         $check_user_attempt->Bs = $Bs;
@@ -4833,37 +5056,56 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
         $check_user_attempt->J = $J;
         $check_user_attempt->K = $K;
     }
-    else if($test_id === 9){// Core Value Test
+    else if($test_id == 9){
+        // Core Value Test
         $IsCorrect = 0;
     }
-            if($NetCheck){
+    else{
+        $NetCheck = 0; 
+        $NetCheckError = __("Undefined Variable test_id(Line: 4855)",[],$lang); 
+        return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);
+    }
+ 
+        if($NetCheck){
             $check_user_attempt->update();
-            }
             // dd($IsCorrect);
             if($test_id !== 6 && $test_id !== 7){  // Means tests are not spatial and 3d then it enters in condition
                 if($NetCheck){
+                    $test = new TestSubmission;
+                    $test->test_id = $test_id;
+                    $test->user_id =  $user_id;
+                    $test->credit_id =  $credit_id;
+                    $test->question_id =  $question_id;
+                    $test->option_id =  $option_id;
+                    $test->user_answer =  $net_user_answer;
+                    // $test->save();
                     $test->is_correct = $IsCorrect;
-                    $test->update();
+                    $test->save();
                 }
             }
+        }
+        else{
+            $NetCheckError = __("Question Not Submitted Something Went Wrong(Line: 4939)",[],$lang); 
+            return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);  
+        }
          
             if($get_test_info->test_type == 'Multiple_CheckBox_Type' || $get_test_info->test_type == 'Multiple_checkBox_type' || $get_test_info->test_type == 'multiple_checkBox_type'){
                 if($positionNumber == 1){
-                return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang),'data'=>$response_data]);  
+                return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang),'data'=>$response_data],200);  
                 }
                 else{
-                    return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang)]);   
+                    return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang)],200);   
                 }
             }
             else{
-                return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang)]);  
+                return response(['status' => 1,'message'=>__('Question Submitted Successfully',[],$lang)],200);  
             }
          
         
         } catch (\Throwable $th) {
    
-            dd($th);
-            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+         
+            return response(['status' => 0,'message'=>__($th->getMessage(),[],$lang)],500); 
         }
     }
 
@@ -5747,6 +5989,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             // if($is_unfinished){
             //     return response(['status' => 0,'message'=>__('Test Time Already Expired',[],$lang)]);    
             // }
+       
             if($getTestType == 'Multiple_CheckBox_Type' || $getTestType == 'Multiple_checkBox_type' || $getTestType == 'multiple_checkBox_type'){
                 if($check_user_attempt->questions_submitted == 1){
                     $check_user_submission =TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
@@ -5762,7 +6005,6 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             else{
                 $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id); 
             }
-                // dd($result);
             // $result = $this->getTestQuestionLists($request);
          
         //   dd($result->original['data']);
@@ -6072,14 +6314,16 @@ try {
                 }
             }
         }
-     
+ 
         if(!empty($completedCreditIDs)){
             $completedCreditIDs = array_unique($completedCreditIDs);
             foreach ($completedCreditIDs as $key => $creditID) {
+                $creditTestDetails = array();
                 $checkCreditCompletedAttempts = TestAttempt::where('user_id',$user_id)->where('credit_id',$creditID)
                                                 ->where('is_complete',1)->get();
+                                             
                 if(!$checkCreditCompletedAttempts->isEmpty()){
-                    $creditTestDetails = array();
+                    // $creditTestDetails = array();
                     foreach ($checkCreditCompletedAttempts as $key => $value1) {
                         $testMarkingDetails = array();
                         $dateTimeStart = \DateTime::createFromFormat('U', $value1->start_time);
@@ -6154,8 +6398,9 @@ try {
 
      
 } catch (\Throwable $th) {
-   dd($th);
-    return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+    // dd($th);
+    // return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+    return response(['status' => 0,'message'=>__($th->getMessage(),[],$lang)],500); 
 }
      
     }
@@ -6171,13 +6416,20 @@ try {
      
         $result_array = array();
         $user_id = Auth::id();
-      
+     
         if(!$allTests->isEmpty()){
             foreach ($allTests as $key => $test) {
                 // $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',0)->latest()->first();
-                $check_credit = QuizCredit::where('user_id',$user_id)->where('completed',0)->first();
+                $check_credit = QuizCredit::where('user_id',$user_id)->where('completed',0)
+                ->whereHas('test_credits', function ($innerQuery){
+                })->first();
+                // $check_credit = QuizCredit::where('user_id',$user_id)->orderBy('id','desc')->get();
+                // $check_credit = QuizCredit::orderBy('id','desc')->get();
+                // dd($check_credit);
                 if($check_credit){
                     $check_credit_2 = TestCredit::where('test_id',$test->id)->where('credit_id',$check_credit->id)->where('used',0)->first();
+                    // $check_credit_2 = TestCredit::orderBy('id','desc')->get();
+                  
                     if($check_credit_2){
                     $credit_id =  $check_credit->id;
                     $credit_array_data = array();
@@ -6219,7 +6471,7 @@ try {
                     }
 
                     $check_test_credit_availability = TestCredit::where('test_id',$test->id)->whereIn('credit_id',$credit_ids)->first();
-               
+           
                     if($check_test_credit_availability){
                     if($lang == 'en'){
                         $test_title = $test->title;
@@ -6247,6 +6499,7 @@ try {
                         'test_credits' => $credit_array_data,
                     
                     ];
+                  
                     }
                 }
                 else{
@@ -6361,9 +6614,9 @@ try {
                     ];
                     }
                 }
-             
+            
             }
-            // dd($result_array);
+          
             return response(['status' => 1,'data'=>$result_array]);  
         }
         else{

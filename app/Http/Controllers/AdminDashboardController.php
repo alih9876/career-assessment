@@ -1068,30 +1068,81 @@ public function storeCredit(Request $request){
             'created_at'=>Carbon::now(),
         ]);
     }
-
-    if($lang == 'en'){
-        $free_instruction =settings('free_credits_message_en');
-        $paid_instruction =settings('paid_credits_message_en');
-
-     
-    }
-    else{
-        $free_instruction =settings('free_credits_message_ur');
-        $paid_instruction =settings('paid_credits_message_ur');
-   
-    }
     $check_user = EndUser::where('id',$end_user_id)->first();
     $mobile_phone = $check_user->phone;
-    if($free_credit == null || !$free_credit){
-        if($paid_instruction != null){
-            $response_one = send_whatsapp_message($mobile_phone,$paid_instruction);
+
+    if( $check_user){
+        $user_name = $check_user->name;
+    }
+    else{
+        $user_name = 'User';
+    }
+    if($lang == 'en'){
+        // $free_instruction =settings('free_credits_message_en');
+        // $paid_instruction =settings('paid_credits_message_en');
+        if($free_credit == null || !$free_credit){
+            $paid_instruction = "";
+            $paid_variables = [
+                '1' => $user_name,
+                '2' => env('TWILIO_WEBSITE'),
+            ];
+            $response_paid = send_whatsapp_message($mobile_phone,$paid_instruction, "HXeb170e06a7f361859ddb025fb44c2cb5", $paid_variables);
+            $test_guide = "";
+            $guide_variables = [
+                '1' => $user_name,
+            ];
+            
+            $response_guide = send_whatsapp_message($mobile_phone,$test_guide, "HX7b7057f9b64f30b4da4a6cc5b077ab79", $guide_variables);
+        }
+        else{
+            $free_instruction = "";
+            $free_variables = [
+                '1' => $user_name,
+                '2' => env('TWILIO_WEBSITE'),
+            ];
+  
+            $response_free = send_whatsapp_message($mobile_phone,$free_instruction, "HXfb642c79d99b90b8240771565b6635f8", $free_variables);
+            $test_guide = "";
+            $guide_variables = [
+                '1' => $user_name,
+            ];
+            
+            $response_guide = send_whatsapp_message($mobile_phone,$test_guide, "HX7b7057f9b64f30b4da4a6cc5b077ab79", $guide_variables);
         }
     }
     else{
-        if($free_instruction != null){
-            $response_two = send_whatsapp_message($mobile_phone,$free_instruction);
+        if($free_credit == null || !$free_credit){
+            $paid_instruction = "";
+            $paid_variables = [
+                '1' => $user_name,
+                '2' => env('TWILIO_WEBSITE'),
+            ];
+            $response_paid = send_whatsapp_message($mobile_phone,$paid_instruction, "HX6f351ee05487fa3bd5e2e3145ba45f65", $paid_variables);
+            $test_guide = "";
+            $guide_variables = [
+                '1' => $user_name,
+            ];
+            
+            $response_guide = send_whatsapp_message($mobile_phone,$test_guide, "HX5c7017a060c6fe1fe6da01f28a21d15b", $guide_variables);
         }
+        else{
+            $free_instruction = "";
+            $free_variables = [
+                '1' => $user_name,
+                '2' => env('TWILIO_WEBSITE'),
+            ];
+            $response_free = send_whatsapp_message($mobile_phone,$free_instruction, "HXb909f62031e3d62cef9168b10f8b7b85", $free_variables);
+            $test_guide = "";
+            $guide_variables = [
+                '1' => $user_name,
+            ];
+            
+            $response_guide = send_whatsapp_message($mobile_phone,$test_guide, "HX5c7017a060c6fe1fe6da01f28a21d15b", $guide_variables);
+        }
+   
     }
+  
+  
     
     $check_user->is_paid = 1;
     $check_user->update();
@@ -1179,12 +1230,12 @@ Password:  ".$random_password;
       
 $variables = [
     '1' => $request->name,
-    '2' => "https://portal.iae-d.com",
+    '2' => env('TWILIO_WEBSITE'),
     '3' => $random_user_name,
     '4' => (String)$random_password
    ];
 
-$response_one = send_whatsapp_message($request->phone,$messages_body_one, "HX5700f9510bf1b10462f7fa54ec73a996", $variables);
+$response_one = send_whatsapp_message($request->phone,$messages_body_one, "HX8866b4ce859d2acade3e3f89868b5c9f", $variables);
 // $response_one = send_whatsapp_message($request->phone,$messages_body_one);
 
         if($lang == 'en'){
@@ -1225,7 +1276,7 @@ $variables = [
     '8' => $request->name,
     '9' => settings('payment_number'),
    ];
-  $response_two = send_whatsapp_message($request->phone,$messages_body_two, "HXd846590c1a9626136e1713f9edacac0e", $variables);
+   $response_two = send_whatsapp_message($request->phone,$messages_body_two, "HXfed816ffee9bd5a0442709021ecea38a", $variables);
 //   $response_two = send_whatsapp_message($request->phone,$messages_body_two);
 
                 $messages_body_three = "";
