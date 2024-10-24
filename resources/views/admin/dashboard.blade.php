@@ -123,9 +123,9 @@
                                          @foreach ($payments as $payment)
                                         <tr>
                                             <th scope="row">{{++$i}}</th>
-                                            <td>{{$payment->user->name}}</td>
+                                            <td>{{$payment->user?->name}}</td>
                                             <td>{{$payment->total_amount}}</td>
-                                            <td>{{$payment->creator->name}}</td>
+                                            <td>{{$payment->creator?->name}}</td>
                                             <td>
                                                 <a href="{{route('admin.payment.show',$payment->id)}}" class="text-success mr-2">
                                                     <i class="nav-icon fa fa-eye font-weight-bold"></i>

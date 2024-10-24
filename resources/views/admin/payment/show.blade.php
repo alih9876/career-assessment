@@ -25,7 +25,7 @@
                                
                                     <input id="name" type="text" placeholder="Enter  name"
                                         class="form-control @error('name') is-invalid @enderror"
-                                        name="name" value="{{$payment->user->name}}" readonly autocomplete="name"
+                                        name="name" value="{{$payment->user?->name}}" readonly autocomplete="name"
                                         autofocus>
 
                                     @error('name')

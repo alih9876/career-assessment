@@ -823,6 +823,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             // $check_user_attempt->update();
             // dd($check_user_attempt);
             $isfinished = 0;
+            $submit_percentage = null;
     
             if($get_total_questions_count == $get_submitted_questions_count){
                 $getQuizAcceptedPercentage = Quiz::where('id',$test_id)->first();
@@ -831,40 +832,15 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $submit_percentage = (int)$submit_percentage;
                 if($submit_percentage >= $QuizAcceptedPercentage){   // FINISHED TEST
                     $isfinished = 1;
+                    $check_user_attempt->is_unfinished = 0;
                 }
                 else{     //UNFINISHED TEST
                     $isfinished = 0;
+                    $check_user_attempt->is_unfinished = 1;
                 }
-          
                 $check_user_attempt->is_complete = 1;
                 $TestCompletion = 1;
-                $check_submit_test_credit = TestCredit::where('test_id',$test_id)->where('credit_id',$credit_id)
-                ->where('used',1)->first();
-                $check_submit_test_credit->completed = 1;
-                $check_submit_test_credit->update();
-                $isNetWholeCompletedCheck = 0;
-                $isNetWholeCompleted = 0;
-                $check_submit_test_credit_list = TestCredit::where('credit_id',$credit_id)
-                ->get();
-                if(!$check_submit_test_credit_list->isEmpty()){
-                    $TOTALCOUNT = $check_submit_test_credit_list->count();
-                    foreach ($check_submit_test_credit_list as $key => $creditList) {
-                        if($creditList->completed){
-                            $isNetWholeCompleted += 1;
-                        }
-                    }
-                    if($TOTALCOUNT == $isNetWholeCompleted){
-                        $isNetWholeCompletedCheck =1;
-                    }
-                }
-              
-                if($isNetWholeCompletedCheck){
-                 
-                    $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
-                    $check_submit_quiz_credit->completed = 1;
-                    $check_submit_quiz_credit->update();
-                }
-              
+
             }
        
             $check_user_attempt->question_id = $question_id;
@@ -1717,12 +1693,38 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             }
                         }
                     }
+
+
+
+                    $check_user_attempt->submission_percentage = $submit_percentage;
+                    if($isfinished){
+                        $check_user_attempt->is_unfinished = 0; 
+                    }
+                    else{
+                        $check_user_attempt->is_unfinished = 1; 
+                        $EES= null;
+                        $IES= null;
+                        $SES= null;
+                        $NES= null;
+                        $TES= null;
+                        $FES= null;
+                        $JES= null;
+                        $PES= null;
+                        $EI= null;
+                        $SN= null;
+                        $TF= null;
+                        $JP= null;
+                        $Personality_Report_Type= null;
+                    }
                 }
                 else{
                     $NetCheck = 0; 
                     $NetCheckError = __("Something Went Wrong(Line: 1720)",[],$lang); 
                     return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500); 
                 }
+
+               
+
                 $check_user_attempt->EES = $EES;
                 $check_user_attempt->IES = $IES;
                 $check_user_attempt->SES = $SES;
@@ -2073,12 +2075,44 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $motivationPercentage = ($motivation/25)*100;
                     $socialCompetencePercentage = ($socialCompetence/25)*100;
 
+
+
+                $check_user_attempt->submission_percentage = $submit_percentage;
+                if($isfinished){
+                    $check_user_attempt->is_unfinished = 0; 
+                }
+                else{
+                    $check_user_attempt->is_unfinished = 1; 
+                    $selfAwareness = null;
+                    $selfConfidence = null;
+                    $selfControl = null;
+                    $empaty = null;
+                    $motivation = null;
+                    $socialCompetence = null;
+                    $eiTotal = null;
+                    $selfAwarenessLevel = null;
+                    $selfConfidenceLevel = null;
+                    $selfControlLevel = null;
+                    $empathyLevel = null;
+                    $motivationLevel = null;
+                    $socialCompetenceLevel = null;
+                    $eiLevel = null;
+                    $selfAwarenessPercentage = null;
+                    $selfConfidencePercentage = null;
+                    $selfControlPercentage = null;
+                    $empathyPercentage = null;
+                    $motivationPercentage = null;
+                    $socialCompetencePercentage = null;
+                }
+
                 }
                 else{
                     $NetCheck = 0; 
                     $NetCheckError = __("Something Went Wrong(Line: 2079)",[],$lang); 
                     return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500); 
                 }
+
+               
                 $eiTotal = $selfAwareness+$selfConfidence+$selfControl+$empaty+$motivation+$socialCompetence;
                 $check_user_attempt->self_awareness = $selfAwareness;
                 $check_user_attempt->self_confidence = $selfConfidence;
@@ -2396,12 +2430,29 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $vrLevel = "High";
                     }
                     $vrPercent = ($vrObtained/$vrTotal)*100;
+
+
+                      $check_user_attempt->submission_percentage = $submit_percentage;
+                if($isfinished){
+                    $check_user_attempt->is_unfinished = 0; 
+                }
+                else{
+                    $check_user_attempt->is_unfinished = 1; 
+                    $vrObtained = null;
+                    $vrTotal = null;
+                    $vrReportLevel = null;
+                    $vrLevel = null;
+                    $vrPercent = null;
+                }
                 }
                 else{
                     $NetCheck = 0; 
                     $NetCheckError = __("Something Went Wrong(Line: 2402)",[],$lang); 
                     return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);  
                 }
+
+              
+
                 $check_user_attempt->vr_obtained = $vrObtained;
                 $check_user_attempt->vr_total = $vrTotal;
                 $check_user_attempt->vr_report_level = $vrReportLevel;
@@ -2740,12 +2791,30 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $fwLevel = "High";
                         }
                     $fwPercent = ($fwObtained/$fwTotal)*100;
+
+
+
+                     $check_user_attempt->submission_percentage = $submit_percentage;
+                    if($isfinished){
+                        $check_user_attempt->is_unfinished = 0; 
+                    }
+                    else{
+                        $check_user_attempt->is_unfinished = 1; 
+                        $fwObtained = null;
+                        $fwTotal = null;
+                        $fwReportLevel = null;
+                        $fwLevel = null;
+                        $fwPercent = null;
+                    }
                     }
                     else{
                         $NetCheck = 0; 
                         $NetCheckError = __("Something Went Wrong(Line: 2746)",[],$lang); 
                         return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);   
                     }
+
+                   
+
                     $check_user_attempt->fw_obtained = $fwObtained;
                     $check_user_attempt->fw_total = $fwTotal;
                     $check_user_attempt->fw_report_level = $fwReportLevel;
@@ -2984,12 +3053,28 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $nrLevel = "High";
                     }
                     $nrPercent = ($nrObtained/$nrTotal)*100;
+
+                     $check_user_attempt->submission_percentage = $submit_percentage;
+                if($isfinished){
+                    $check_user_attempt->is_unfinished = 0; 
+                }
+                else{
+                    $check_user_attempt->is_unfinished = 1; 
+                    $nrObtained = null;
+                    $nrTotal = null;
+                    $nrReportLevel = null;
+                    $nrLevel = null;
+                    $nrPercent = null;
+                }
                 }
                 else{
                     $NetCheck = 0; 
                     $NetCheckError = __("Something Went Wrong(Line: 2990)",[],$lang); 
                     return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);   
                 }
+
+               
+
                 $check_user_attempt->nr_obtained = $nrObtained;
                 $check_user_attempt->nr_total = $nrTotal;
                 $check_user_attempt->nr_report_level = $nrReportLevel;
@@ -3846,14 +3931,28 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $spatialLevel = "High";
                 }
                 $spatialPercent = ($spatialObtained/$spatialTotal)*100;
-            }
 
+                   $check_user_attempt->submission_percentage = $submit_percentage;
+            if($isfinished){
+                $check_user_attempt->is_unfinished = 0; 
+            }
+            else{
+                $check_user_attempt->is_unfinished = 1; 
+                $spatialObtained = null;
+                $spatialTotal = null;
+                $spatialReportLevel = null;
+                $spatialLevel = null;
+                $spatialPercent = null;
+            }
+            }
+         
             $check_user_attempt->spatial_obtained = $spatialObtained;
             $check_user_attempt->spatial_total = $spatialTotal;
             $check_user_attempt->spatial_report_level = $spatialReportLevel;
             $check_user_attempt->spatial_level = $spatialLevel;
             $check_user_attempt->spatial_percent = $spatialPercent;
     }
+
     else if($test_id == 7){   //3D TEST
         $NetCheck = 0;
         $threeObtained = $check_user_attempt->three_d_obtained;
@@ -4342,7 +4441,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $check_user_attempt->is_unfinished = 1; 
                 $threeObtained = null;
                 $threeTotal = null;
-                $threeReportTotal = null;
+                $threeReportLevel = null;
                 $threeLevel = null;
                 $threePercent = null;
             }
@@ -5027,12 +5126,43 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             $I = $Is/11;
             $J = $Js/11;
             $K = $Ks/11;
+
+            $check_user_attempt->submission_percentage = $submit_percentage;
+            if($isfinished){
+                $check_user_attempt->is_unfinished = 0; 
+            }
+            else{
+                $check_user_attempt->is_unfinished = 1; 
+                $As = null;
+                $Bs = null;
+                $Cs = null;
+                $Ds = null;
+                $Es = null;
+                $Fs = null;
+                $Gs = null;
+                $Hs = null;
+                $Is = null;
+                $Js = null;
+                $Ks = null;
+                $A = null;
+                $B = null;
+                $C = null;
+                $D = null;
+                $E = null;
+                $F = null;
+                $G = null;
+                $H = null;
+                $I = null;
+                $J = null;
+                $K = null;
+            }
         }
         else{
             $NetCheck = 0; 
             $NetCheckError = __("Something Went Wrong(Line: 5033)",[],$lang); 
             return response(['status' => 0,'message'=>__($NetCheckError,[],$lang)],500);   
         }
+           
         $check_user_attempt->As = $As;
         $check_user_attempt->Bs = $Bs;
         $check_user_attempt->Cs = $Cs;
@@ -5057,6 +5187,13 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
         $check_user_attempt->K = $K;
     }
     else if($test_id == 9){
+        $check_user_attempt->submission_percentage = $submit_percentage;
+            if($isfinished){
+                $check_user_attempt->is_unfinished = 0; 
+            }
+            else{
+                $check_user_attempt->is_unfinished = 1; 
+            }
         // Core Value Test
         $IsCorrect = 0;
     }
@@ -5067,6 +5204,34 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
     }
  
         if($NetCheck){
+            if($get_total_questions_count == $get_submitted_questions_count){
+                $check_submit_test_credit = TestCredit::where('test_id',$test_id)->where('credit_id',$credit_id)
+                ->where('used',1)->first();
+                $check_submit_test_credit->completed = 1;
+                $check_submit_test_credit->update();
+                $isNetWholeCompletedCheck = 0;
+                $isNetWholeCompleted = 0;
+                $check_submit_test_credit_list = TestCredit::where('credit_id',$credit_id)
+                ->get();
+                if(!$check_submit_test_credit_list->isEmpty()){
+                    $TOTALCOUNT = $check_submit_test_credit_list->count();
+                    foreach ($check_submit_test_credit_list as $key => $creditList) {
+                        if($creditList->completed){
+                            $isNetWholeCompleted += 1;
+                        }
+                    }
+                    if($TOTALCOUNT == $isNetWholeCompleted){
+                        $isNetWholeCompletedCheck =1;
+                    }
+                }
+                if($isNetWholeCompletedCheck){
+                 
+                    $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
+                    $check_submit_quiz_credit->completed = 1;
+                    $check_submit_quiz_credit->update();
+                } 
+            }
+
             $check_user_attempt->update();
             // dd($IsCorrect);
             if($test_id !== 6 && $test_id !== 7){  // Means tests are not spatial and 3d then it enters in condition
@@ -5115,6 +5280,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
     public function endTestTime(Request $request)
     {
         try {
+            $TestCompletion = 0;
             $lang = get_lang($request);
             $messages = [
                 'attempt_id.required' => __('The Attempt_id field is required',[],$lang),
@@ -6013,8 +6179,9 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             $totalTestQuestionsSubmit = $check_user_attempt->questions_submitted;
             // $check_user_attempt =TestAttempt::where('id',$attempt_id)->where('user_id',$user_id)->first();
            
-          
-// dd($result->original);
+            // $get_attempt->question_id = 97;
+            // $get_attempt->update();
+// dd($get_attempt);
             return response(['status' => 1,'attempt_id'=>$attempt_id,'test_status'=>$TestStatus,'total_questions'=>$totalTestQuestions,'submitted_questions'=>$totalTestQuestionsSubmit,'start_time(Unix-TimeStamp)'=>$start_time,
             'elapsed_time(h:i:s)'=>$elapsed_time,'elapsed_question_id'=>$elapsed_question_id,'end_time(Unix-TimeStamp)'=>$end_time,'data'=> $result->original['data']]);   
         } catch (\Throwable $th) {
@@ -6092,12 +6259,13 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 ->where('id','>',$elapsed_question_id)->get();
          
                 if( $check_quiz_questions->isEmpty()){
+                    // $check_user_attempt =TestAttempt::where('attempt_id',$attempt_id)->where('user_id',$user_id)->where('test_id',$test_id)->first();
                     return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
                 }
             }
           
          
-            // $check_user_attempt =TestAttempt::where('attempt_id',$attempt_id)->where('user_id',$user_id)->where('test_id',$test_id)->first();
+         
          
 
             $testType = $check_quiz_exists->test_type;
@@ -6398,7 +6566,7 @@ try {
 
      
 } catch (\Throwable $th) {
-    // dd($th);
+    dd($th);
     // return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
     return response(['status' => 0,'message'=>__($th->getMessage(),[],$lang)],500); 
 }
@@ -6436,7 +6604,6 @@ try {
                     $credit_ids = array();
                     $check_test_credit_user = TestCredit::where('test_id',$test->id)->where('credit_id',$credit_id)->first();
                     if($check_test_credit_user){
-                    
                         $credit_ids[] = $credit_id;
                         
                     if($check_test_credit_user->used){
