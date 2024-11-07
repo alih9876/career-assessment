@@ -825,11 +825,13 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             $isfinished = 0;
             $submit_percentage = null;
     
+         
             if($get_total_questions_count == $get_submitted_questions_count){
                 $getQuizAcceptedPercentage = Quiz::where('id',$test_id)->first();
                 $QuizAcceptedPercentage =  $getQuizAcceptedPercentage->accepted_percentage;
                 $submit_percentage = ($get_submitted_questions_count/$get_total_questions_count)*100;
                 $submit_percentage = (int)$submit_percentage;
+          
                 if($submit_percentage >= $QuizAcceptedPercentage){   // FINISHED TEST
                     $isfinished = 1;
                     $check_user_attempt->is_unfinished = 0;
@@ -843,8 +845,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
 
             }
        
-            $check_user_attempt->question_id = $question_id;
-            $check_user_attempt->questions_submitted = $get_submitted_questions_count;
+        
         
          
             if($test_id == 1){   // Personality Test
@@ -3082,6 +3083,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $check_user_attempt->nr_percent = $nrPercent;
         }
     else if($test_id == 6){   //Spatial TEST
+        $IsCorrect = 0;
             $NetCheck = 0;
             $spatialObtained = $check_user_attempt->spatial_obtained;
             $spatialTotal = 65;
@@ -3952,8 +3954,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             $check_user_attempt->spatial_level = $spatialLevel;
             $check_user_attempt->spatial_percent = $spatialPercent;
     }
-
     else if($test_id == 7){   //3D TEST
+        $IsCorrect = 0;
         $NetCheck = 0;
         $threeObtained = $check_user_attempt->three_d_obtained;
         $threeTotal = 30;
@@ -5187,6 +5189,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
         $check_user_attempt->K = $K;
     }
     else if($test_id == 9){
+        $IsCorrect = 0;
+        if($get_total_questions_count == $get_submitted_questions_count){
         $check_user_attempt->submission_percentage = $submit_percentage;
             if($isfinished){
                 $check_user_attempt->is_unfinished = 0; 
@@ -5194,8 +5198,9 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             else{
                 $check_user_attempt->is_unfinished = 1; 
             }
+        }
         // Core Value Test
-        $IsCorrect = 0;
+   
     }
     else{
         $NetCheck = 0; 
@@ -5232,6 +5237,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 } 
             }
 
+            $check_user_attempt->question_id = $question_id;
+            $check_user_attempt->questions_submitted = $get_submitted_questions_count;
             $check_user_attempt->update();
             // dd($IsCorrect);
             if($test_id !== 6 && $test_id !== 7){  // Means tests are not spatial and 3d then it enters in condition
@@ -5280,6 +5287,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
     public function endTestTime(Request $request)
     {
         try {
+         
             $TestCompletion = 0;
             $lang = get_lang($request);
             $messages = [
@@ -5293,7 +5301,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             if($validator->fails()){
                 return response(['status'=>0,'error' => $validator->errors()],500);
             }
-
+       
             $user_id = Auth::id();
             $attempt_id = $request->attempt_id;
             $get_attempt = TestAttempt::where('id',$attempt_id)->first();
@@ -5344,7 +5352,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->completed = 1;
                         $check_submit_quiz_credit->update();
                     }
-                    if($testID === 1){   //Personality Test
+                    if($testID == 1){   //Personality Test
                         $EES = $check_user_attempt->EES;
                         $IES = $check_user_attempt->IES;
                         $SES = $check_user_attempt->SES;
@@ -5475,7 +5483,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->submission_percentage = $average;
                         $check_user_attempt->update();    
         }
-                    else if($testID === 2){   //Emotional Test
+                    else if($testID == 2){   //Emotional Test
                         $selfAwareness = $check_user_attempt->self_awareness;
                         $selfConfidence = $check_user_attempt->self_confidence;
                         $selfControl = $check_user_attempt->self_control;
@@ -5601,7 +5609,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->submission_percentage = $average;
                         $check_user_attempt->update();    
         }
-                    else if($testID === 3){   //Visual Test
+                    else if($testID == 3){   //Visual Test
                         $vrObtained = $check_user_attempt->vr_obtained;
                         $vrTotal = $check_user_attempt->vr_total;
                         $vrReportLevel = null;
@@ -5637,7 +5645,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->submission_percentage = $average;
                         $check_user_attempt->update();    
         }
-                    else if($testID === 4){   //Figure Test
+                    else if($testID == 4){   //Figure Test
                         $fwObtained = $check_user_attempt->fw_obtained;
                         $fwTotal = $check_user_attempt->fw_total;
                         $fwReportLevel = null;
@@ -5672,7 +5680,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->fw_percent = $fwPercent;
                         $check_user_attempt->update();    
         }
-                    else if($testID === 5){   //Numerical Test
+                    else if($testID == 5){   //Numerical Test
                         $nrObtained = $check_user_attempt->nr_obtained;
                         $nrTotal = $check_user_attempt->nr_total;
                         $nrReportLevel = null;
@@ -5708,7 +5716,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->nr_percent = $nrPercent;  
                         $check_user_attempt->update();    
         }
-                    else if($testID === 6){   //Spatial Test
+                    else if($testID == 6){   //Spatial Test
                         $spatialObtained = $check_user_attempt->spatial_obtained;
                         $spatialTotal = $check_user_attempt->spatial_total;
                         $spatialReportLevel = null;
@@ -5744,7 +5752,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->spatial_percent = $spatialPercent;  
                         $check_user_attempt->update();    
         }
-                    else if($testID === 7){   //3D TEST
+                    else if($testID == 7){   //3D TEST
                         $threeObtained = $check_user_attempt->three_d_obtained;
                         $threeTotal = $check_user_attempt->three_d_total;
                         $threeReportLevel = null;
@@ -5779,7 +5787,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->three_d_percent = $threePercent;  
                         $check_user_attempt->update();    
                     }
-                    else if($testID === 8){   //CARRIER TEST
+                    else if($testID == 8){   //CARRIER TEST
                             $As = $check_user_attempt->As;
                             $Bs = $check_user_attempt->Bs;
                             $Cs = $check_user_attempt->Cs;
@@ -5839,7 +5847,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $check_user_attempt->submission_percentage = $average;
                             $check_user_attempt->update();    
                     }
-                    elseif($testID === 9){   //CORE TEST
+                    elseif($testID == 9){   //CORE TEST
                         $check_user_attempt->submission_percentage = $average;      
                         $check_user_attempt->update();    
                     }
@@ -5872,7 +5880,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->completed = 1;
                         $check_submit_quiz_credit->update();
                     }
-                    if($testID === 1){   //Personality Test
+                    if($testID == 1){   //Personality Test
                         $EES = $check_user_attempt->EES;
                         $IES = $check_user_attempt->IES;
                         $SES = $check_user_attempt->SES;
@@ -5905,7 +5913,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->submission_percentage = $average;
                         $check_user_attempt->update();    
         }
-                    else if($testID === 2){   //Emotional Test
+                    else if($testID == 2){   //Emotional Test
                         $selfAwareness = $check_user_attempt->self_awareness;
                         $selfConfidence = $check_user_attempt->self_confidence;
                         $selfControl = $check_user_attempt->self_control;
@@ -5951,7 +5959,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->submission_percentage = $average;
                         $check_user_attempt->update();    
         }
-                    else if($testID === 3){   //Visual Test
+                    else if($testID == 3){   //Visual Test
                         $vrObtained = $check_user_attempt->vr_obtained;
                         $vrTotal = $check_user_attempt->vr_total;
                         $vrReportLevel = null;
@@ -5966,7 +5974,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->submission_percentage = $average;
                         $check_user_attempt->update();    
         }
-                    else if($testID === 4){   //Figure Test
+                    else if($testID == 4){   //Figure Test
                         $fwObtained = $check_user_attempt->fw_obtained;
                         $fwTotal = $check_user_attempt->fw_total;
                         $fwReportLevel = null;
@@ -5981,7 +5989,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->fw_percent = $fwPercent;
                         $check_user_attempt->update();    
         }
-                    else if($testID === 5){   //Numerical Test
+                    else if($testID == 5){   //Numerical Test
                         $nrObtained = $check_user_attempt->nr_obtained;
                         $nrTotal = $check_user_attempt->nr_total;
                         $nrReportLevel = null;
@@ -5996,7 +6004,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->nr_percent = $nrPercent;  
                         $check_user_attempt->update();    
         }
-                    else if($testID === 6){   //Spatial Test
+                    else if($testID == 6){   //Spatial Test
                         $spatialObtained = $check_user_attempt->spatial_obtained;
                         $spatialTotal = $check_user_attempt->spatial_total;
                         $spatialReportLevel = null;
@@ -6010,7 +6018,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->spatial_percent = $spatialPercent;  
                         $check_user_attempt->update();    
                     }  
-                    elseif($testID === 7){   //3D TEST
+                    elseif($testID == 7){   //3D TEST
                      
                         $threeObtained = $check_user_attempt->three_d_obtained;
                         $threeTotal = $check_user_attempt->three_d_total;
@@ -6026,7 +6034,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     
                         $check_user_attempt->update();    
                     }
-                    else if($testID === 8){   //CARRIER TEST
+                    else if($testID == 8){   //CARRIER TEST
                         $As = $check_user_attempt->As;
                         $Bs = $check_user_attempt->Bs;
                         $Cs = $check_user_attempt->Cs;
@@ -6075,7 +6083,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_user_attempt->submission_percentage = $average;
                         $check_user_attempt->update();    
                 }
-                elseif($testID === 9){   //CORE TEST
+                elseif($testID == 9){   //CORE TEST
                     $check_user_attempt->submission_percentage = $average;      
                     $check_user_attempt->update();    
                 }
@@ -6090,6 +6098,817 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
    
             dd($th);
             return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+        }
+
+    }
+
+
+
+    public function testAttemptCheck($attempt_id)
+    {
+        try {
+         
+            $TestCompletion = 0;
+            $user_id = Auth::id();
+            $get_attempt = TestAttempt::where('id',$attempt_id)->first();
+            if($get_attempt == null){
+                return response(['status' => 0,'message'=>__('Given Attempt_id does not exists in records',[])]);      
+            }
+            $check_user_attempt =TestAttempt::where('id',$attempt_id)->where('user_id',$user_id)->first();
+            if($check_user_attempt == null){
+                return response(['status' => 0,'message'=>__('Invalid Attempt For Current User',[])]);  
+            }
+            $isComplete = $check_user_attempt->is_complete;
+       
+            if($isComplete && $check_user_attempt->submission_percentage){    //Test Already Completed Before Timer Ends
+                return response(['status' => 1,'message'=>__('Given Test Already Completed Before End Test Time',[])]);  
+            }
+            else{
+             
+                $testID =  $check_user_attempt->test_id;
+                $creditID =  $check_user_attempt->credit_id;
+                $testAllowedPercentage =  $check_user_attempt->test->accepted_percentage;
+                $testTotalQuestions =  $check_user_attempt->total_questions;
+                $testSubmittedQuestions =  $check_user_attempt->questions_submitted;
+                $average = ($testSubmittedQuestions/$testTotalQuestions)*100;
+                $average = (int)$average;
+             
+                if($average >= $testAllowedPercentage){  // Test Is Finished After End Time
+                
+                    $check_user_attempt->is_complete = 1;
+                    $check_user_attempt->is_unfinished = 0;
+                    $TestCompletion = 1;
+                    $check_submit_test_credit = TestCredit::where('test_id',$testID)->where('credit_id',$creditID)
+                    ->where('used',1)->first();
+                    $check_submit_test_credit->completed = 1;
+                    $check_submit_test_credit->update();
+                    $isNetWholeCompletedCheck = 0;
+                    $isNetWholeCompleted = 0;
+                    $check_submit_test_credit_list = TestCredit::where('credit_id',$creditID)
+                    ->get();
+                    if(!$check_submit_test_credit_list->isEmpty()){
+                        $TOTALCOUNT = $check_submit_test_credit_list->count();
+                        foreach ($check_submit_test_credit_list as $key => $creditList) {
+                            if($creditList->completed){
+                                $isNetWholeCompleted += 1;
+                            }
+                        }
+                        if($TOTALCOUNT == $isNetWholeCompleted){
+                            $isNetWholeCompletedCheck =1;
+                        }
+                    }
+                    if($isNetWholeCompletedCheck){
+                        $check_submit_quiz_credit = QuizCredit::where('id',$creditID)->where('user_id',$user_id)->where('used',1)->first(); 
+                        $check_submit_quiz_credit->completed = 1;
+                        $check_submit_quiz_credit->update();
+                    }
+                 
+                    if($testID == 1){   //Personality Test
+                        $EES = $check_user_attempt->EES;
+                        $IES = $check_user_attempt->IES;
+                        $SES = $check_user_attempt->SES;
+                        $NES = $check_user_attempt->NES;
+                        $TES = $check_user_attempt->TES;
+                        $FES = $check_user_attempt->FES;
+                        $JES = $check_user_attempt->JES;
+                        $PES = $check_user_attempt->PES;
+                        $EI = null;
+                        $SN = null;
+                        $TF = null;
+                        $JP = null;
+                        $Personality_Report_Type = null;
+                          
+                        if($EES === 0){
+                            $EI = null;
+                       }
+                       else if($EES >$IES){
+                        $EI = 'E';
+                        }
+                        else if($EES === $IES){
+                            $EI = 'A1';
+                        }
+                        else{
+                            $EI = 'I'; 
+                        }
+    
+                        if($SES > $NES){
+                            $SN = 'S';
+                       }
+                        else if($SES === $NES){
+                            $SN = 'A2';
+                        }
+                        else{
+                            $SN = 'N';
+                        }
+                    
+                        if($TES > $FES){
+                            $TF = 'T';
+                       }
+                        else if($TES === $FES){
+                            $TF = 'A3';
+                        }
+                        else{
+                            $TF = 'F';
+                        }
+    
+                        if($JES > $PES){
+                            $JP = 'J';
+                       }
+                        else if($JES === $PES){
+                            $JP = 'A4';
+                        }
+                        else{
+                            $JP = 'P';
+                        }
+    
+    
+                        //Reporting Type
+                        if($EES === 0 && $IES === 0){
+                           $Personality_Report_Type = null; 
+                        }
+                        else{
+                            if($EI === 'A1'){
+                                if($SN === 'A2'){
+                                    $Personality_Report_Type = 'AG'; 
+                                }
+                                else if($TF === 'A3'){
+                                    $Personality_Report_Type = 'AG'; 
+                                }
+                                else{
+                                    if($JP === 'A4'){
+                                        $Personality_Report_Type = 'AG'; 
+                                    }
+                                    else{
+                                        $Personality_Report_Type = 'A1'; 
+                                    }
+                                }
+                            }
+                            else if($SN === 'A2'){
+                                if($TF === 'A3'){
+                                    $Personality_Report_Type = 'AG'; 
+                                }
+                                else{
+                                    if($JP === 'A4'){
+                                        $Personality_Report_Type = 'AG'; 
+                                    }
+                                    else{
+                                        $Personality_Report_Type = 'A2'; 
+                                    }  
+                                }
+                            }
+                            else if($TF === 'A3'){
+                                if($JP === 'A4'){
+                                    $Personality_Report_Type = 'AG'; 
+                                }
+                                else{
+                                    if($JP === 'A4'){
+                                        $Personality_Report_Type = 'AG'; 
+                                    }
+                                    else{
+                                        $Personality_Report_Type = 'A3';
+                                    }  
+                                }
+                            }
+                            else{
+                                if($JP === 'A4'){
+                                    $Personality_Report_Type = 'A4'; 
+                                }
+                                else{
+                                    $Personality_Report_Type = $EI.$SN.$TF.$JP;
+                                }
+                            }
+                        }
+                        $check_user_attempt->EES = $EES;
+                        $check_user_attempt->IES = $IES;
+                        $check_user_attempt->SES = $SES;
+                        $check_user_attempt->NES = $NES;
+                        $check_user_attempt->TES = $TES;
+                        $check_user_attempt->FES = $FES;
+                        $check_user_attempt->JES = $JES;
+                        $check_user_attempt->PES = $PES;
+                        $check_user_attempt->EI = $EI;
+                        $check_user_attempt->SN = $SN;
+                        $check_user_attempt->TF = $TF;
+                        $check_user_attempt->JP = $JP;
+                        $check_user_attempt->Personality_Report_Type = $Personality_Report_Type;
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 2){   //Emotional Test
+                        $selfAwareness = $check_user_attempt->self_awareness;
+                        $selfConfidence = $check_user_attempt->self_confidence;
+                        $selfControl = $check_user_attempt->self_control;
+                        $empaty = $check_user_attempt->empaty;
+                        $motivation = $check_user_attempt->motivation;
+                        $socialCompetence = $check_user_attempt->social_competence;
+                        $eiTotal = $check_user_attempt->ei_total;
+                        $selfAwarenessLevel = null;
+                        $selfConfidenceLevel = null;
+                        $selfControlLevel = null;
+                        $empathyLevel = null;
+                        $motivationLevel = null;
+                        $socialCompetenceLevel = null;
+                        $selfAwarenessPercentage = null;
+                        $selfConfidencePercentage = null;
+                        $selfControlPercentage = null;
+                        $empathyPercentage = null;
+                        $motivationPercentage = null;
+                        $socialCompetencePercentage = null;
+                        $eiLevel = null;              
+                          
+                        if($selfAwareness < 18){
+                            $selfAwarenessLevel = "Low";
+                       }
+                       else if($selfAwareness < 22){
+                        $selfAwarenessLevel = "Medium";
+                        }
+                        else{
+                            $selfAwarenessLevel = "High";
+                        }
+    
+                        if($selfConfidence < 18){
+                            $selfConfidenceLevel = "Low";
+                       }
+                       else if($selfConfidence < 22){
+                        $selfConfidenceLevel = "Medium";
+                        }
+                        else{
+                            $selfConfidenceLevel = "High";
+                        }
+                    
+                        if($selfControl < 18){
+                            $selfControlLevel = "Low";
+                       }
+                       else if($selfControl < 22){
+                        $selfControlLevel = "Medium";
+                        }
+                        else{
+                            $selfControlLevel = "High";
+                        }
+    
+                        if($empaty < 18){
+                            $empathyLevel = "Low";
+                       }
+                       else if($empaty < 22){
+                        $empathyLevel = "Medium";
+                        }
+                        else{
+                            $empathyLevel = "High";
+                        }
+    
+                        if($motivation < 18){
+                            $motivationLevel = "Low";
+                       }
+                       else if($motivation < 22){
+                        $motivationLevel = "Medium";
+                        }
+                        else{
+                            $motivationLevel = "High";
+                        }
+    
+    
+                        if($socialCompetence < 18){
+                            $socialCompetenceLevel = "Low";
+                       }
+                       else if($socialCompetence < 22){
+                        $socialCompetenceLevel = "Medium";
+                        }
+                        else{
+                            $socialCompetenceLevel = "High";
+                        }
+    
+    
+                        if($eiTotal < 81){
+                            $eiLevel = "Low";
+                       }
+                       else if($eiTotal < 101){
+                        $eiLevel = "Medium";
+                        }
+                        else{
+                            $eiLevel = "High";
+                        }
+    
+    
+                        $selfAwarenessPercentage = ($selfAwareness/25)*100;
+                        $selfConfidencePercentage = ($selfConfidence/25)*100;
+                        $selfControlPercentage = ($selfControl/25)*100;
+                        $empathyPercentage = ($empaty/25)*100;
+                        $motivationPercentage = ($motivation/25)*100;
+                        $socialCompetencePercentage = ($socialCompetence/25)*100;
+    
+                        $eiTotal = $selfAwareness+$selfConfidence+$selfControl+$empaty+$motivation+$socialCompetence;
+                        $check_user_attempt->self_awareness = $selfAwareness;
+                        $check_user_attempt->self_confidence = $selfConfidence;
+                        $check_user_attempt->self_control = $selfControl;
+                        $check_user_attempt->empaty = $empaty;
+                        $check_user_attempt->motivation = $motivation;
+                        $check_user_attempt->social_competence = $socialCompetence;
+                        $check_user_attempt->ei_total = $eiTotal;
+                        $check_user_attempt->self_awareness_level = $selfAwarenessLevel;
+                        $check_user_attempt->self_confidence_level = $selfConfidenceLevel;
+                        $check_user_attempt->self_control_level = $selfControlLevel;
+                        $check_user_attempt->empathy_level = $empathyLevel;
+                        $check_user_attempt->motivation_level = $motivationLevel;
+                        $check_user_attempt->social_competence_level = $socialCompetenceLevel;
+                        $check_user_attempt->ei_level = $eiLevel;
+                        $check_user_attempt->self_awareness_percent = $selfAwarenessPercentage;
+                        $check_user_attempt->self_confidence_percent = $selfConfidencePercentage;
+                        $check_user_attempt->self_control_percent = $selfControlPercentage;
+                        $check_user_attempt->empaty_percent = $empathyPercentage;
+                        $check_user_attempt->motivation_percent = $motivationPercentage;
+                        $check_user_attempt->social_competence_percent = $socialCompetencePercentage;
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 3){   //Visual Test
+                        $vrObtained = $check_user_attempt->vr_obtained;
+                        $vrTotal = $check_user_attempt->vr_total;
+                        $vrReportLevel = null;
+                        $vrLevel = null;
+                        $vrPercent = null;                  
+                          
+                        if($vrObtained < 16){
+                            $vrReportLevel = "Low";
+                       }
+                       else if($vrObtained < 18){
+                        $vrReportLevel = "Medium";
+                        }
+                       else if($vrObtained < 20){
+                            $vrReportLevel = "High";
+                        }
+                        else{
+                            $vrReportLevel = "Exceptional";
+                        }
+    
+                        if($vrObtained < 17){
+                            $vrLevel = "Medium";
+                       }
+                       else{
+                        $vrLevel = "High";
+                        }
+                        $vrPercent = ($vrObtained/$vrTotal)*100;
+                    
+                        $check_user_attempt->vr_obtained = $vrObtained;
+                        $check_user_attempt->vr_total = $vrTotal;
+                        $check_user_attempt->vr_report_level = $vrReportLevel;
+                        $check_user_attempt->vr_level = $vrLevel;
+                        $check_user_attempt->vr_percent = $vrPercent;
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 4){   //Figure Test
+                        $fwObtained = $check_user_attempt->fw_obtained;
+                        $fwTotal = $check_user_attempt->fw_total;
+                        $fwReportLevel = null;
+                        $fwLevel = null;
+                        $fwPercent = null;                  
+                          
+                        if($fwObtained < 16){
+                            $fwReportLevel = "Low";
+                       }
+                       else if($fwObtained < 19){
+                        $fwReportLevel = "Medium";
+                        }
+                       else if($fwObtained < 23){
+                            $fwReportLevel = "High";
+                        }
+                        else{
+                            $fwReportLevel = "Exceptional";
+                        }
+    
+                        if($fwObtained < 19){
+                            $fwLevel = "Medium";
+                       }
+                       else{
+                        $fwLevel = "High";
+                        }
+                        $fwPercent = ($fwObtained/$fwTotal)*100;
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->fw_obtained = $fwObtained;
+                        $check_user_attempt->fw_total = $fwTotal;
+                        $check_user_attempt->fw_report_level = $fwReportLevel;
+                        $check_user_attempt->fw_level = $fwLevel;
+                        $check_user_attempt->fw_percent = $fwPercent;
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 5){   //Numerical Test
+                        $nrObtained = $check_user_attempt->nr_obtained;
+                        $nrTotal = $check_user_attempt->nr_total;
+                        $nrReportLevel = null;
+                        $nrLevel = null;
+                        $nrPercent = null;                  
+                          
+                        if($nrObtained < 11){
+                            $nrReportLevel = "Low";
+                       }
+                       else if($nrObtained < 14){
+                        $nrReportLevel = "Medium";
+                        }
+                       else if($nrObtained < 16){
+                            $nrReportLevel = "High";
+                        }
+                        else{
+                            $nrReportLevel = "Exceptional";
+                        }
+    
+                        if($nrObtained < 14){
+                            $nrLevel = "Medium";
+                       }
+                       else{
+                        $nrLevel = "High";
+                        }
+                        $nrPercent = ($nrObtained/$nrTotal)*100;
+
+                            $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->nr_obtained = $nrObtained;
+                        $check_user_attempt->nr_total = $nrTotal;
+                        $check_user_attempt->nr_report_level = $nrReportLevel;
+                        $check_user_attempt->nr_level = $nrLevel;
+                        $check_user_attempt->nr_percent = $nrPercent;  
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 6){   //Spatial Test
+                        $spatialObtained = $check_user_attempt->spatial_obtained;
+                        $spatialTotal = $check_user_attempt->spatial_total;
+                        $spatialReportLevel = null;
+                        $spatialLevel = null;
+                        $spatialPercent = null;                  
+                          
+                            if($spatialObtained < 34){
+                                    $spatialReportLevel = "Low";
+                                }
+                            else if($spatialObtained < 41){
+                                            $spatialReportLevel = "Medium";
+                                 }
+                                        else if($spatialObtained < 47){
+                                        $spatialReportLevel = "High";
+                                    }
+                                        else{
+                                    $spatialReportLevel = "Exceptional";
+                                    }
+
+                                    if($spatialObtained < 14){
+                                $spatialLevel = "Medium";
+                                    }
+                                    else{
+                                        $spatialLevel = "High";
+                                            }
+                                $spatialPercent = ($spatialObtained/$spatialTotal)*100;
+
+                            $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->spatial_obtained = $spatialObtained;
+                        $check_user_attempt->spatial_total = $spatialTotal;
+                        $check_user_attempt->spatial_report_level = $spatialReportLevel;
+                        $check_user_attempt->spatial_level = $spatialLevel;
+                        $check_user_attempt->spatial_percent = $spatialPercent;  
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 7){   //3D TEST
+                        $threeObtained = $check_user_attempt->three_d_obtained;
+                        $threeTotal = $check_user_attempt->three_d_total;
+                        $threeReportLevel = null;
+                        $threeLevel = null;
+                        $threePercent = null;                  
+                            if($threeObtained < 16){
+                                $threeReportLevel = "Low";
+                           }
+                           else if($threeObtained < 19){
+                            $threeReportLevel = "Medium";
+                            }
+                           else if($threeObtained < 23){
+                                $threeReportLevel = "High";
+                            }
+                            else{
+                                $threeReportLevel = "Exceptional";
+                            }
+                
+                            if($threeObtained < 19){
+                                $threeLevel = "Medium";
+                           }
+                           else{
+                            $threeLevel = "High";
+                            }
+                            $threePercent = ($threeObtained/$threeTotal)*100;
+                            $check_user_attempt->submission_percentage = $average;
+                           
+                        $check_user_attempt->three_d_obtained = $threeObtained;
+                        $check_user_attempt->three_d_total = $threeTotal;
+                        $check_user_attempt->three_d_report_level = $threeReportLevel;
+                        $check_user_attempt->three_d_level = $threeLevel;
+                        $check_user_attempt->three_d_percent = $threePercent;  
+                        $check_user_attempt->update();    
+                    }
+                    else if($testID == 8){   //CARRIER TEST
+                            $As = $check_user_attempt->As;
+                            $Bs = $check_user_attempt->Bs;
+                            $Cs = $check_user_attempt->Cs;
+                            $Ds = $check_user_attempt->Ds;
+                            $Es = $check_user_attempt->Es;
+                            $Fs = $check_user_attempt->Fs;
+                            $Gs = $check_user_attempt->Gs;
+                            $Hs = $check_user_attempt->Hs;
+                            $Is = $check_user_attempt->Is;
+                            $Js = $check_user_attempt->Js;
+                            $Ks = $check_user_attempt->Ks;
+                            $A = $check_user_attempt->A;
+                            $B = $check_user_attempt->B;
+                            $C = $check_user_attempt->C;
+                            $D = $check_user_attempt->D;
+                            $E = $check_user_attempt->E;
+                            $F = $check_user_attempt->F;
+                            $G = $check_user_attempt->G;
+                            $H = $check_user_attempt->H;
+                            $I = $check_user_attempt->I;
+                            $J = $check_user_attempt->J;
+                            $K = $check_user_attempt->K;             
+                            $A = $As/11;
+                            $B = $Bs/11;
+                            $C = $Cs/11;
+                            $D = $Ds/11;
+                            $E = $Es/11;
+                            $F = $Fs/10;
+                            $G = $Gs/10;
+                            $H = $Hs/12;
+                            $I = $Is/11;
+                            $J = $Js/11;
+                            $K = $Ks/11;
+                    
+                            $check_user_attempt->As = $As;
+                            $check_user_attempt->Bs = $Bs;
+                            $check_user_attempt->Cs = $Cs;
+                            $check_user_attempt->Ds = $Ds;
+                            $check_user_attempt->Es = $Es;
+                            $check_user_attempt->Fs = $Fs;
+                            $check_user_attempt->Gs = $Gs;
+                            $check_user_attempt->Hs = $Hs;
+                            $check_user_attempt->Is = $Is;
+                            $check_user_attempt->Js = $Js;
+                            $check_user_attempt->Ks = $Ks;
+                            $check_user_attempt->A = $A;
+                            $check_user_attempt->B = $B;
+                            $check_user_attempt->C = $C;
+                            $check_user_attempt->D = $D;
+                            $check_user_attempt->E = $E;
+                            $check_user_attempt->F = $F;
+                            $check_user_attempt->G = $G;
+                            $check_user_attempt->H = $H;
+                            $check_user_attempt->I = $I;
+                            $check_user_attempt->J = $J;
+                            $check_user_attempt->K = $K;
+                            $check_user_attempt->submission_percentage = $average;
+                            $check_user_attempt->update();    
+                    }
+                    elseif($testID == 9){   //CORE TEST
+                        $check_user_attempt->submission_percentage = $average;      
+                        $check_user_attempt->update();    
+                    }
+                }
+                else{   // Test Is UnFinished After End Time
+                    $check_user_attempt->is_complete = 1;
+                    $check_user_attempt->is_unfinished = 1;
+                    $TestCompletion = 1;
+                    $check_submit_test_credit = TestCredit::where('test_id',$testID)->where('credit_id',$creditID)
+                    ->where('used',1)->first();
+                    $check_submit_test_credit->completed = 1;
+                    $check_submit_test_credit->update();
+                    $isNetWholeCompletedCheck = 0;
+                    $isNetWholeCompleted = 0;
+                    $check_submit_test_credit_list = TestCredit::where('credit_id',$creditID)
+                    ->get();
+                    if(!$check_submit_test_credit_list->isEmpty()){
+                        $TOTALCOUNT = $check_submit_test_credit_list->count();
+                        foreach ($check_submit_test_credit_list as $key => $creditList) {
+                            if($creditList->completed){
+                                $isNetWholeCompleted += 1;
+                            }
+                        }
+                        if($TOTALCOUNT == $isNetWholeCompleted){
+                            $isNetWholeCompletedCheck =1;
+                        }
+                    }
+                    if($isNetWholeCompletedCheck){
+                        $check_submit_quiz_credit = QuizCredit::where('id',$creditID)->where('user_id',$user_id)->where('used',1)->first(); 
+                        $check_submit_quiz_credit->completed = 1;
+                        $check_submit_quiz_credit->update();
+                    }
+                    if($testID == 1){   //Personality Test
+                        $EES = $check_user_attempt->EES;
+                        $IES = $check_user_attempt->IES;
+                        $SES = $check_user_attempt->SES;
+                        $NES = $check_user_attempt->NES;
+                        $TES = $check_user_attempt->TES;
+                        $FES = $check_user_attempt->FES;
+                        $JES = $check_user_attempt->JES;
+                        $PES = $check_user_attempt->PES;
+                        $EI = null;
+                        $SN = null;
+                        $TF = null;
+                        $JP = null;
+                        $Personality_Report_Type = null;
+                         
+    
+    
+                        $check_user_attempt->EES = $EES;
+                        $check_user_attempt->IES = $IES;
+                        $check_user_attempt->SES = $SES;
+                        $check_user_attempt->NES = $NES;
+                        $check_user_attempt->TES = $TES;
+                        $check_user_attempt->FES = $FES;
+                        $check_user_attempt->JES = $JES;
+                        $check_user_attempt->PES = $PES;
+                        $check_user_attempt->EI = $EI;
+                        $check_user_attempt->SN = $SN;
+                        $check_user_attempt->TF = $TF;
+                        $check_user_attempt->JP = $JP;
+                        $check_user_attempt->Personality_Report_Type = $Personality_Report_Type;
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 2){   //Emotional Test
+                        $selfAwareness = $check_user_attempt->self_awareness;
+                        $selfConfidence = $check_user_attempt->self_confidence;
+                        $selfControl = $check_user_attempt->self_control;
+                        $empaty = $check_user_attempt->empaty;
+                        $motivation = $check_user_attempt->motivation;
+                        $socialCompetence = $check_user_attempt->social_competence;
+                        $eiTotal = $check_user_attempt->ei_total;
+                        $selfAwarenessLevel = null;
+                        $selfConfidenceLevel = null;
+                        $selfControlLevel = null;
+                        $empathyLevel = null;
+                        $motivationLevel = null;
+                        $socialCompetenceLevel = null;
+                        $selfAwarenessPercentage = null;
+                        $selfConfidencePercentage = null;
+                        $selfControlPercentage = null;
+                        $empathyPercentage = null;
+                        $motivationPercentage = null;
+                        $socialCompetencePercentage = null;
+                        $eiLevel = null;              
+
+                        $eiTotal = $selfAwareness+$selfConfidence+$selfControl+$empaty+$motivation+$socialCompetence;
+                        $check_user_attempt->self_awareness = $selfAwareness;
+                        $check_user_attempt->self_confidence = $selfConfidence;
+                        $check_user_attempt->self_control = $selfControl;
+                        $check_user_attempt->empaty = $empaty;
+                        $check_user_attempt->motivation = $motivation;
+                        $check_user_attempt->social_competence = $socialCompetence;
+                        $check_user_attempt->ei_total = $eiTotal;
+                        $check_user_attempt->self_awareness_level = $selfAwarenessLevel;
+                        $check_user_attempt->self_confidence_level = $selfConfidenceLevel;
+                        $check_user_attempt->self_control_level = $selfControlLevel;
+                        $check_user_attempt->empathy_level = $empathyLevel;
+                        $check_user_attempt->motivation_level = $motivationLevel;
+                        $check_user_attempt->social_competence_level = $socialCompetenceLevel;
+                        $check_user_attempt->ei_level = $eiLevel;
+                        $check_user_attempt->self_awareness_percent = $selfAwarenessPercentage;
+                        $check_user_attempt->self_confidence_percent = $selfConfidencePercentage;
+                        $check_user_attempt->self_control_percent = $selfControlPercentage;
+                        $check_user_attempt->empaty_percent = $empathyPercentage;
+                        $check_user_attempt->motivation_percent = $motivationPercentage;
+                        $check_user_attempt->social_competence_percent = $socialCompetencePercentage;
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 3){   //Visual Test
+                        $vrObtained = $check_user_attempt->vr_obtained;
+                        $vrTotal = $check_user_attempt->vr_total;
+                        $vrReportLevel = null;
+                        $vrLevel = null;
+                        $vrPercent = null;                  
+                          
+                        $check_user_attempt->vr_obtained = $vrObtained;
+                        $check_user_attempt->vr_total = $vrTotal;
+                        $check_user_attempt->vr_report_level = $vrReportLevel;
+                        $check_user_attempt->vr_level = $vrLevel;
+                        $check_user_attempt->vr_percent = $vrPercent;
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 4){   //Figure Test
+                        $fwObtained = $check_user_attempt->fw_obtained;
+                        $fwTotal = $check_user_attempt->fw_total;
+                        $fwReportLevel = null;
+                        $fwLevel = null;
+                        $fwPercent = null;                  
+                          
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->fw_obtained = $fwObtained;
+                        $check_user_attempt->fw_total = $fwTotal;
+                        $check_user_attempt->fw_report_level = $fwReportLevel;
+                        $check_user_attempt->fw_level = $fwLevel;
+                        $check_user_attempt->fw_percent = $fwPercent;
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 5){   //Numerical Test
+                        $nrObtained = $check_user_attempt->nr_obtained;
+                        $nrTotal = $check_user_attempt->nr_total;
+                        $nrReportLevel = null;
+                        $nrLevel = null;
+                        $nrPercent = null;                  
+                          
+                            $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->nr_obtained = $nrObtained;
+                        $check_user_attempt->nr_total = $nrTotal;
+                        $check_user_attempt->nr_report_level = $nrReportLevel;
+                        $check_user_attempt->nr_level = $nrLevel;
+                        $check_user_attempt->nr_percent = $nrPercent;  
+                        $check_user_attempt->update();    
+        }
+                    else if($testID == 6){   //Spatial Test
+                        $spatialObtained = $check_user_attempt->spatial_obtained;
+                        $spatialTotal = $check_user_attempt->spatial_total;
+                        $spatialReportLevel = null;
+                        $spatialLevel = null;
+                        $spatialPercent = null;    
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->spatial_obtained = $spatialObtained;
+                        $check_user_attempt->spatial_total = $spatialTotal;
+                        $check_user_attempt->spatial_report_level = $spatialReportLevel;
+                        $check_user_attempt->spatial_level = $spatialLevel;
+                        $check_user_attempt->spatial_percent = $spatialPercent;  
+                        $check_user_attempt->update();    
+                    }  
+                    elseif($testID == 7){   //3D TEST
+                     
+                        $threeObtained = $check_user_attempt->three_d_obtained;
+                        $threeTotal = $check_user_attempt->three_d_total;
+                        $threeReportLevel = null;
+                        $threeLevel = null;
+                        $threePercent = null;                  
+                            $check_user_attempt->submission_percentage = $average;     
+                        $check_user_attempt->three_d_obtained = $threeObtained;
+                        $check_user_attempt->three_d_total = $threeTotal;
+                        $check_user_attempt->three_d_report_level = $threeReportLevel;
+                        $check_user_attempt->three_d_level = $threeLevel;
+                        $check_user_attempt->three_d_percent = $threePercent;  
+                    
+                        $check_user_attempt->update();    
+                    }
+                    else if($testID == 8){   //CARRIER TEST
+                        $As = $check_user_attempt->As;
+                        $Bs = $check_user_attempt->Bs;
+                        $Cs = $check_user_attempt->Cs;
+                        $Ds = $check_user_attempt->Ds;
+                        $Es = $check_user_attempt->Es;
+                        $Fs = $check_user_attempt->Fs;
+                        $Gs = $check_user_attempt->Gs;
+                        $Hs = $check_user_attempt->Hs;
+                        $Is = $check_user_attempt->Is;
+                        $Js = $check_user_attempt->Js;
+                        $Ks = $check_user_attempt->Ks;
+                        $A = $check_user_attempt->A;
+                        $B = $check_user_attempt->B;
+                        $C = $check_user_attempt->C;
+                        $D = $check_user_attempt->D;
+                        $E = $check_user_attempt->E;
+                        $F = $check_user_attempt->F;
+                        $G = $check_user_attempt->G;
+                        $H = $check_user_attempt->H;
+                        $I = $check_user_attempt->I;
+                        $J = $check_user_attempt->J;
+                        $K = $check_user_attempt->K;             
+
+                        $check_user_attempt->As = $As;
+                        $check_user_attempt->Bs = $Bs;
+                        $check_user_attempt->Cs = $Cs;
+                        $check_user_attempt->Ds = $Ds;
+                        $check_user_attempt->Es = $Es;
+                        $check_user_attempt->Fs = $Fs;
+                        $check_user_attempt->Gs = $Gs;
+                        $check_user_attempt->Hs = $Hs;
+                        $check_user_attempt->Is = $Is;
+                        $check_user_attempt->Js = $Js;
+                        $check_user_attempt->Ks = $Ks;
+                        $check_user_attempt->A = $A;
+                        $check_user_attempt->B = $B;
+                        $check_user_attempt->C = $C;
+                        $check_user_attempt->D = $D;
+                        $check_user_attempt->E = $E;
+                        $check_user_attempt->F = $F;
+                        $check_user_attempt->G = $G;
+                        $check_user_attempt->H = $H;
+                        $check_user_attempt->I = $I;
+                        $check_user_attempt->J = $J;
+                        $check_user_attempt->K = $K;
+                        $check_user_attempt->submission_percentage = $average;
+                        $check_user_attempt->update();    
+                }
+                elseif($testID == 9){   //CORE TEST
+                    $check_user_attempt->submission_percentage = $average;      
+                    $check_user_attempt->update();    
+                }
+
+                }
+             
+                return response(['status' => 1,'message'=>__('Test Time Ended.',[])]);  
+            }
+          
+        }
+        catch (\Throwable $th) {
+   
+            dd($th);
+            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[])]); 
         }
 
     }
@@ -6162,14 +6981,40 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     ->where('credit_id',$credit_id)->first();
                     $question_one_id=  $check_user_submission['question_id'];
                     $question_one_answers = $check_user_submission['user_answer'];
-                    $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,$question_one_answers,$question_one_id);
+
+                    $check_user_submission_question =TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                    ->where('credit_id',$credit_id)->where('question_id',$elapsed_question_id)->first();
+                    if($check_user_submission_question){
+                        $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,$question_one_answers,$question_one_id,1);
+                    }
+                    else{
+                        $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,$question_one_answers,$question_one_id,0);
+                    }
                 }
                 else{
-                    $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id);   
+                    $check_user_submission_question =TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                    ->where('credit_id',$credit_id)->where('question_id',$elapsed_question_id)->first();
+                    if($check_user_submission_question){
+                        $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,null,null,1);   
+                    }
+                    else{
+                        $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,null,null,0);   
+                    }
                 }
             }
             else{
-                $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id); 
+           
+                $check_user_submission_question =TestSubmission::where('user_id',$user_id)->where('test_id',$test_id)
+                ->where('credit_id',$credit_id)->where('question_id',$elapsed_question_id)->first();
+            
+                if($check_user_submission_question){
+                    $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,null,null,1); 
+                }
+                else{
+               
+                    $result = $this->getResumeTestQuestionLists($request,$elapsed_question_id,$attempt_id,null,null,0);   
+                }
+             
             }
             // $result = $this->getTestQuestionLists($request);
          
@@ -6193,7 +7038,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
 
 
 
-    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id,$attempt_id,$core_test_question_one = null,$core_test_question_one_id =  null)
+    public function getResumeTestQuestionLists(Request $request,$elapsed_question_id,$attempt_id,$core_test_question_one = null,$core_test_question_one_id =  null,$isSubmitted = 0)
     {
         try {
             // dd($elapsed_question_id);
@@ -6248,19 +7093,37 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             // $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)->get();
        
             if($getTestType == 'Multiple_CheckBox_Type' || $getTestType == 'Multiple_checkBox_type' || $getTestType == 'multiple_checkBox_type'){
-                $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
-                ->where('id','>=',$elapsed_question_id)->get();
-                if( $check_quiz_questions->isEmpty()){
-                    return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+                if($isSubmitted == 1){
+                    $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
+                    ->where('id','>',$elapsed_question_id)->get();
+                    if( $check_quiz_questions->isEmpty()){
+                        return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+                    }
+                }
+                else{
+                    $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
+                    ->where('id','>=',$elapsed_question_id)->get();
+                    if( $check_quiz_questions->isEmpty()){
+                        return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+                    } 
                 }
             }
             else{
-                $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
-                ->where('id','>',$elapsed_question_id)->get();
-         
-                if( $check_quiz_questions->isEmpty()){
-                    // $check_user_attempt =TestAttempt::where('attempt_id',$attempt_id)->where('user_id',$user_id)->where('test_id',$test_id)->first();
-                    return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+                if($isSubmitted == 1){
+                    $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
+                        ->where('id','>',$elapsed_question_id)->get();
+                    if( $check_quiz_questions->isEmpty()){
+                        // $check_user_attempt =TestAttempt::where('attempt_id',$attempt_id)->where('user_id',$user_id)->where('test_id',$test_id)->first();
+                        return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+                    }
+                }
+                else{
+                     $check_quiz_questions = QuizQuestion::where('quiz_id',$test_id)
+                        ->where('id','>=',$elapsed_question_id)->get();
+                    if( $check_quiz_questions->isEmpty()){
+                        // $check_user_attempt =TestAttempt::where('attempt_id',$attempt_id)->where('user_id',$user_id)->where('test_id',$test_id)->first();
+                        return response(['status' => 0,'message'=>__('No Questions in database for current test yet',[],$lang)]);  
+                    }
                 }
             }
           
@@ -6469,6 +7332,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
     public function getCompletedTestLists(Request $request )
     {
 try {
+  
+
         $lang = get_lang($request);
         $result_array = array();
         $user_id = Auth::id();
@@ -6493,6 +7358,15 @@ try {
                 if(!$checkCreditCompletedAttempts->isEmpty()){
                     // $creditTestDetails = array();
                     foreach ($checkCreditCompletedAttempts as $key => $value1) {
+                        $checkSubmitPercentage = $value1->submission_percentage;
+                   
+                        if($checkSubmitPercentage == null || $checkSubmitPercentage == 0){
+                        
+                            $checkAttemptID = $value1->id;
+                            $response = $this->testAttemptCheck($checkAttemptID);
+                        
+                        }
+                    
                         $testMarkingDetails = array();
                         $dateTimeStart = \DateTime::createFromFormat('U', $value1->start_time);
                         $formattedDateTimeStart = $dateTimeStart->format('d-m-Y H:i:sa');

@@ -367,4 +367,44 @@ function send_whatsapp_message($to_phone,$message_body = '', $sid = '', $variabl
 
 
 
+function send_whatsapp_message_for_report($to_phone, $sid = '', $variables = []){
+   
+    try {
+      
+        $twilioSid = env('TWILIO_SID');
+        $twilioAuthToken = env('TWILIO_AUTH_TOKE');
+        $twilioPhoneNumber = env('TWILIO_PHONE_NUMBER');
+        $twilioMessageSID = env('TWILIO_MESSAGE_SERVICE_SID');
+        $twilio = new Client($twilioSid, $twilioAuthToken);
+    
+        // $message = $twilio->messages->create("whatsapp:" . $to_phone, 
+        //          [   
+        //             "from" => "whatsapp:" . $twilioPhoneNumber,
+        //             "body" => $message_body
+        //          ]
+                 
+        // );
+        $message = $twilio->messages->create("whatsapp:" . $to_phone, 
+                 [   
+                    "contentSid" => $sid,
+                    "from" => "whatsapp:" . $twilioPhoneNumber,
+                    "contentVariables" => json_encode($variables),  
+                    "messagingServiceSid" => $twilioMessageSID,
+                 ]
+                 
+        );
+        // return $message;
+        return $message->body;
+     
+    } catch(Twilio\Exceptions\RestException $ex){
+        dd($ex);
+        return $ex; }
+        catch(Exception $e){
+            dd($e);
+            return $e; }
+    
+      
+}
+
+
 ?>

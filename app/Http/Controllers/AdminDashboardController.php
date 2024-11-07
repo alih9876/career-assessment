@@ -339,7 +339,7 @@ function viewUserCredit($credit_id = null){
     else{
         $isReportGenerated = 0;
     }
-//   dd($isReportGeneratedCheck);
+    //   dd($isReportGeneratedCheck);
     // $user_credits = Payment::where('user_id',$user_id)->paginate(10);
     $site_config_settings = SiteConfig::all();
     return view('admin.users.showAllCredits',compact('credit_id','isReportGenerated','isReportGeneratedCheck','slug','baseUrl','site_config_settings'));
@@ -734,15 +734,20 @@ public function ajaxListSettings($id = null){
             $TestStatus = TestAttempt::where('user_id',$user_id)->where('test_id',$testID)->where('credit_id',$creditID)->first();
             if($TestStatus){
                 $is_complete = $TestStatus->is_complete;
-                if($is_complete){
-                    $testStatus = "Completed"; 
+                if($TestStatus->total_questions == $TestStatus->questions_submitted){
+                    if($is_complete){
+                        $testStatus = "Completed"; 
+                    }
+                    else{
+                        $testStatus = "Not Completed";
+                    }
                 }
                 else{
-                    $testStatus = "Not Completed";
+                    $testStatus = "Pending";
                 }
             }
             else{
-                $testStatus = "Not Completed";
+                $testStatus = "Pending";
             }
             return '<div style="color:black">
             '.$testStatus.'
@@ -755,12 +760,17 @@ public function ajaxListSettings($id = null){
             $TestStatus = TestAttempt::where('user_id',$user_id)->where('test_id',$testID)->where('credit_id',$creditID)->first();
             if($TestStatus){
                 $is_unfinished = $TestStatus->is_unfinished;
-                if($is_unfinished){
-                    $testStatus = "UnFinished"; 
+                if($TestStatus->total_questions == $TestStatus->questions_submitted){
+                    if($is_unfinished){
+                        $testStatus = "UnFinished"; 
+                    }
+                    else{
+                        $testStatus = "Finished";
+                    }
                 }
                 else{
-                    $testStatus = "Finished";
-                }
+                    $testStatus = "Pending";
+                }     
             }
             else{
                 $testStatus = "";
@@ -1809,12 +1819,45 @@ public function ajaxQuizListUser($id = null){
 
     public function generateUserReport($credit_id){
      
+        $colors_array = array();
+        $percentage_array = array();
+        $percentage_level_array = array();
+        $colors_array_numerical = array();
+        $percentage_array_numerical = array();
+        $percentage_level_array_numerical = array();
+        $colors_array_figure = array();
+        $percentage_array_figure = array();
+        $percentage_level_array_figure = array();
+        $colors_array_visual = array();
+        $percentage_array_visual = array();
+        $percentage_level_array_visual = array();
+        $colors_array_spatial = array();
+        $percentage_array_spatial = array();
+        $percentage_level_array_spatial = array();
+        $colors_array_three = array();
+        $percentage_array_three = array();
+        $percentage_level_array_three = array();
+      
+        $isPersonality = 0;
+        $isEmotional = 0;
+        $isCarrier = 0;
+        $isNumerical = 0;
+        $isFigure = 0;
+        $isVisual = 0;
+        $isSpatial = 0;
+        $isThree = 0;
+
+
+    
+
         // $options = new Options();
         // $options->set('isRemoteEnabled', true);
         $data = ['foo' => 'bar']; // Data to pass to the view
         $ReportDate = date('d/m/Y');
         $checkPersonality = TestCredit::where('test_id',1)->where('credit_id',$credit_id)->first();
         $checkPersonalityTestAttempt = TestAttempt::where('test_id',1)->where('credit_id',$credit_id)->first();
+
+    if($checkPersonalityTestAttempt){
         $checkPersonalityType = $checkPersonalityTestAttempt->Personality_Report_Type;
         $isPersonalityUnFinished = $checkPersonalityTestAttempt->is_unfinished;
         $data['isPersonalityUnFinished'] = $isPersonalityUnFinished;
@@ -2076,21 +2119,21 @@ $selectedBulletPoints5String = null;
 foreach ($selectedBulletPoints5 as $key => $Point5) {
     $selectedBulletPoints5String .= $key+1 .'. '.$Point5.'<br>';
 }
-$personalityContentString =
-    '<strong>Definition of Personality</strong>'
-    .$content1.'<br>'
-    .'<strong>Traits & Strengths of Your Personality</strong><br>'
-    .$selectedBulletPoints2String.'<br>'
-    .'<strong>Improvement Areas of Your Personality</strong><br>'
-    .$selectedBulletPoints3String.'<br>'
-    .'<strong>Suitable Professions According to Your Personality</strong>'
-    .$content4.'<br>'
-    .'<strong>Management Plan for Personality</strong><br>'
-    .$selectedBulletPoints5String.'<br>';
+        $personalityContentString =
+        '<strong>Definition of Personality</strong>'
+        .$content1.'<br>'
+        .'<strong>Traits & Strengths of Your Personality</strong><br>'
+        .$selectedBulletPoints2String.'<br>'
+        .'<strong>Improvement Areas of Your Personality</strong><br>'
+        .$selectedBulletPoints3String.'<br>'
+        .'<strong>Suitable Professions According to Your Personality</strong>'
+        .$content4.'<br>'
+        .'<strong>Management Plan for Personality</strong><br>'
+        .$selectedBulletPoints5String.'<br>';
 
-    // dd($personalityContentString);
-    $data['personalityTestContent'] = $personalityContentString;
-//    dd($data['personalityTestProfessions']);
+        // dd($personalityContentString);
+        $data['personalityTestContent'] = $personalityContentString;
+        //    dd($data['personalityTestProfessions']);
         // dd($selectedBulletPoints2);
    
         // <ol align="left" style="margin-top: -10pt">
@@ -2106,7 +2149,16 @@ $personalityContentString =
         else{
             $isPersonality = 0;   
         }
+
+    }
+
+
+
+
+
+
         $checkEmotional = TestCredit::where('test_id',2)->where('credit_id',$credit_id)->first();
+    if($checkEmotional){
         $checkEmotionalTestAttempt = TestAttempt::where('test_id',2)->where('credit_id',$credit_id)->first();
         $checkEmotionalLevel = $checkEmotionalTestAttempt->ei_level;
         $isEmotionalUnFinished = $checkEmotionalTestAttempt->is_unfinished;
@@ -2251,6 +2303,9 @@ $personalityContentString =
         else{
             $isEmotional = 0;   
         }
+    }
+
+
         $checkCarrier = TestCredit::where('test_id',8)->where('credit_id',$credit_id)->first();
         if($checkCarrier){
             $isCarrier = 1;
@@ -2258,8 +2313,11 @@ $personalityContentString =
         else{
             $isCarrier = 0;   
         }
+
+        
         $checkNumerical = TestCredit::where('test_id',5)->where('credit_id',$credit_id)->first();
         $checkNumericalTestAttempt = TestAttempt::where('test_id',5)->where('credit_id',$credit_id)->first();
+        if($checkNumericalTestAttempt){
         $checkNumericalLevel = $checkNumericalTestAttempt->nr_level;
         $isNumericalUnFinished = $checkNumericalTestAttempt->is_unfinished;
         $data['isNumericalUnFinished'] = $isNumericalUnFinished;
@@ -2293,9 +2351,13 @@ $personalityContentString =
         else{
             $isNumerical = 0;   
         }
+    }
+
+
 
         $checkVisual = TestCredit::where('test_id',3)->where('credit_id',$credit_id)->first();
         $checkVisualTestAttempt = TestAttempt::where('test_id',3)->where('credit_id',$credit_id)->first();
+        if($checkVisualTestAttempt){
         $checkVisualLevel = $checkVisualTestAttempt->vr_level;
         $isVisualUnFinished = $checkVisualTestAttempt->is_unfinished;
         $data['isVisualUnFinished'] = $isVisualUnFinished;
@@ -2329,9 +2391,12 @@ $personalityContentString =
         else{
             $isVisual = 0;   
         }
+    }
+
 
         $checkSpatial = TestCredit::where('test_id',6)->where('credit_id',$credit_id)->first();
         $checkSpatialTestAttempt = TestAttempt::where('test_id',6)->where('credit_id',$credit_id)->first();
+        if($checkSpatialTestAttempt){
         $checkSpatialLevel = $checkSpatialTestAttempt->spatial_level;
         $isSpatialUnFinished = $checkSpatialTestAttempt->is_unfinished;
         $data['isSpatialUnFinished'] = $isSpatialUnFinished;
@@ -2363,7 +2428,7 @@ $personalityContentString =
         $selectedRecordsSpatial[1] = $selectedRecordsSpatial[0] . $selectedRecordsSpatial[1];
         unset( $selectedRecordsSpatial[0]);
         $data['spatialTestContent'] = $selectedRecordsSpatial;
-    //   dd($data['spatialTestContent']);
+        //   dd($data['spatialTestContent']);
         // dd($data['spatialTestContent']);
         if($checkSpatial){
             $isSpatial = 1;
@@ -2371,9 +2436,12 @@ $personalityContentString =
         else{
             $isSpatial = 0;   
         }
+    }
+
 
         $checkthree = TestCredit::where('test_id',7)->where('credit_id',$credit_id)->first();
         $checkThreeTestAttempt = TestAttempt::where('test_id',7)->where('credit_id',$credit_id)->first();
+        if($checkThreeTestAttempt){
         $checkThreeLevel = $checkThreeTestAttempt->three_d_level;
         $isThreeUnFinished = $checkThreeTestAttempt->is_unfinished;
         $data['isThreeUnFinished'] = $isThreeUnFinished;
@@ -2405,9 +2473,11 @@ $personalityContentString =
         else{
             $isThree = 0;   
         }
+    }
 
         $checkFigure = TestCredit::where('test_id',4)->where('credit_id',$credit_id)->first();
         $checkFigureTestAttempt = TestAttempt::where('test_id',4)->where('credit_id',$credit_id)->first();
+        if($checkFigureTestAttempt){
         $checkFigureLevel = $checkFigureTestAttempt->fw_level;
         $isFigureUnFinished = $checkFigureTestAttempt->is_unfinished;
         $data['isFigureUnFinished'] = $isFigureUnFinished;
@@ -2439,9 +2509,12 @@ $personalityContentString =
         else{
             $isFigure = 0;   
         }
+    }
      
-     
-    
+  
+        $data['colorArray'] = $colors_array;
+        $data['percentageArray'] = $percentage_array;
+        $data['percentageLevelArray'] = $percentage_level_array;
         $data['colorArray2'] = $colors_array_2;
         $data['percentageArray2'] = $percentage_array_2;
         $data['percentageLevelArray2'] = $percentage_level_array_2;
@@ -2466,9 +2539,11 @@ $personalityContentString =
         $userID = $getUserID->user_id;
         $getUserName = EndUser::where('id',$userID)->first();
         $userName = $getUserName->name;
+        $userPhone = $getUserName->phone;
         $data['userName'] = $userName;
         $data['isPersonality'] = $isPersonality;
         $data['isEmotional'] = $isEmotional;
+     
         $data['isCarrier'] = $isCarrier;
         $data['isNumerical'] = $isNumerical;
         $data['isFigure'] = $isFigure;
@@ -2476,22 +2551,44 @@ $personalityContentString =
         $data['isSpatial'] = $isSpatial;
         $data['isThree'] = $isThree;
         $data['reportDate'] = $ReportDate;
-        // $pdf = new Dompdf();
-    //   dd(public_path('assets/report_1.jpg'));
+    
         $html = view('admin.users.generateReport2',["data" => $data])->render();
+
+      
+        $pdf = new Dompdf();
+        $storePath = asset("assets/reports/report_user_$userID.pdf");
+        $storeFile = "report_user_$userID.pdf";
+      $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
+      $pdf->set_option('chroot',public_path());
+      $pdf->set_option('isJavascriptEnabled',true);
+      $pdf->setPaper('A4', 'portrait');
+      $pdf->render();
+    //   $pdf->stream("report")
+    //   $pdf->output();
+      file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+        $htmlPath = '<a target="_blank" href='.$storePath.'>'.$storeFile.'</a>';
+      $variables = [
+        '1' => $userName,
+        '2' => $storePath,
+       ];
+ 
+        if(env('APP_ENV') == 'local'){
+        
+            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+       
+        }
+        else{
+            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+        
+        }
+        
+
         return response()
         ->view('admin.users.printReportPreview', ['previewHtml' => $html]);
 
+    
 
-        // return $html;
-        // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-        // $pdf->set_option('chroot',public_path());
-        // $pdf->set_option('isJavascriptEnabled',true);
-        // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-        // $pdf->setPaper('A4', 'portrait');
-		// $pdf->render();
-        // // dd($pdf);
-        // return $pdf->stream("report");
+      
    
      
     }

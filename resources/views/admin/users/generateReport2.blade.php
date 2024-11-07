@@ -502,12 +502,15 @@
                 </div>
     
                 <?php } ?>
-            <?php if ($data['isEmotional'] && !$data['isEmotionalUnFinished']){ ?>
+                <input type="text" name="isEmotional" id="isEmotional" value={{$data['isEmotional']}}>
+            <?php 
+             if ($data['isEmotional']){
+            if ($data['isEmotional'] && !$data['isEmotionalUnFinished']){ ?>
             <div align="left">
                 <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Quotient - EQ</h2><br>
             </div>
             <div style="margin-left:1px;page-break-after: always;" align="center" id="container1"></div>
-            <?php } ?>
+            <?php }}  ?>
             <?php if ($data['isNumerical'] || $data['isFigure'] || $data['isVisual'] || $data['isSpatial'] || $data['isThree']){ ?>
             <div align="left">
                 <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient - IQ</h2><br>
