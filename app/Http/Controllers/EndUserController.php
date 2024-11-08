@@ -20,6 +20,9 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Twilio\Rest\Client;
 use Maatwebsite\Excel\Excel;
+use Dompdf\Options;
+use Dompdf\Dompdf;
+use Illuminate\Support\Facades\View;
 
 class EndUserController extends Controller
 {
@@ -5219,7 +5222,12 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $check_submit_test_credit_list = TestCredit::where('credit_id',$credit_id)
                 ->get();
                 if(!$check_submit_test_credit_list->isEmpty()){
+                    $ALLTESTS = Quiz::orderBy('id','DESC')->get();
+                    $ALLTESTSCOUNT =  $ALLTESTS->count();
                     $TOTALCOUNT = $check_submit_test_credit_list->count();
+                    if($TOTALCOUNT != $ALLTESTSCOUNT){
+                        $TOTALCOUNT = $ALLTESTSCOUNT;
+                    }
                     foreach ($check_submit_test_credit_list as $key => $creditList) {
                         if($creditList->completed){
                             $isNetWholeCompleted += 1;
@@ -5229,11 +5237,40 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $isNetWholeCompletedCheck =1;
                     }
                 }
-                if($isNetWholeCompletedCheck){
-                 
+                if($isNetWholeCompletedCheck){   //USER Has Completed And Passed All 9 Tests NOW Generate Report
+                     
                     $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
                     $check_submit_quiz_credit->completed = 1;
                     $check_submit_quiz_credit->update();
+                    ///////////////////////////////////
+                    $pdfReportData = generateReportData($credit_id);
+                    $getUserID = QuizCredit::where('id',$credit_id)->first();
+                    $userID = $getUserID->user_id;
+                    $getUserName = EndUser::where('id',$userID)->first();
+                    $userName = $getUserName->name;
+                    $userPhone = $getUserName->phone;
+                
+                    $pdf = new Dompdf();
+                    $storePath = asset("assets/reports/report_user_$userID.pdf");
+                    $storeFile = "report_user_$userID.pdf";
+                    $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
+                    $pdf->set_option('chroot',public_path());
+                    $pdf->set_option('isJavascriptEnabled',true);
+                    $pdf->setPaper('A4', 'portrait');
+                    $pdf->render();
+                    file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+                    $variables = [
+                        '1' => $userName,
+                        '2' => $storePath,
+                       ];
+                 
+                        if(env('APP_ENV') == 'local'){
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                        }
+                        else{
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                        }
+                    ///////////////////////////////////
                 } 
             }
 
@@ -5337,7 +5374,12 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $check_submit_test_credit_list = TestCredit::where('credit_id',$creditID)
                     ->get();
                     if(!$check_submit_test_credit_list->isEmpty()){
+                        $ALLTESTS = Quiz::orderBy('id','DESC')->get();
+                        $ALLTESTSCOUNT =  $ALLTESTS->count();
                         $TOTALCOUNT = $check_submit_test_credit_list->count();
+                        if($TOTALCOUNT != $ALLTESTSCOUNT){
+                            $TOTALCOUNT = $ALLTESTSCOUNT;
+                        }
                         foreach ($check_submit_test_credit_list as $key => $creditList) {
                             if($creditList->completed){
                                 $isNetWholeCompleted += 1;
@@ -5351,6 +5393,37 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit = QuizCredit::where('id',$creditID)->where('user_id',$user_id)->where('used',1)->first(); 
                         $check_submit_quiz_credit->completed = 1;
                         $check_submit_quiz_credit->update();
+
+                        
+                           ///////////////////////////////////
+                    $pdfReportData = generateReportData($creditID);
+                    $getUserID = QuizCredit::where('id',$creditID)->first();
+                    $userID = $getUserID->user_id;
+                    $getUserName = EndUser::where('id',$userID)->first();
+                    $userName = $getUserName->name;
+                    $userPhone = $getUserName->phone;
+                
+                    $pdf = new Dompdf();
+                    $storePath = asset("assets/reports/report_user_$userID.pdf");
+                    $storeFile = "report_user_$userID.pdf";
+                    $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
+                    $pdf->set_option('chroot',public_path());
+                    $pdf->set_option('isJavascriptEnabled',true);
+                    $pdf->setPaper('A4', 'portrait');
+                    $pdf->render();
+                    file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+                    $variables = [
+                        '1' => $userName,
+                        '2' => $storePath,
+                       ];
+                 
+                        if(env('APP_ENV') == 'local'){
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                        }
+                        else{
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                        }
+                    ///////////////////////////////////
                     }
                     if($testID == 1){   //Personality Test
                         $EES = $check_user_attempt->EES;
@@ -5865,7 +5938,12 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $check_submit_test_credit_list = TestCredit::where('credit_id',$creditID)
                     ->get();
                     if(!$check_submit_test_credit_list->isEmpty()){
+                        $ALLTESTS = Quiz::orderBy('id','DESC')->get();
+                        $ALLTESTSCOUNT =  $ALLTESTS->count();
                         $TOTALCOUNT = $check_submit_test_credit_list->count();
+                        if($TOTALCOUNT != $ALLTESTSCOUNT){
+                            $TOTALCOUNT = $ALLTESTSCOUNT;
+                        }
                         foreach ($check_submit_test_credit_list as $key => $creditList) {
                             if($creditList->completed){
                                 $isNetWholeCompleted += 1;
@@ -5879,6 +5957,36 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit = QuizCredit::where('id',$creditID)->where('user_id',$user_id)->where('used',1)->first(); 
                         $check_submit_quiz_credit->completed = 1;
                         $check_submit_quiz_credit->update();
+
+                            ///////////////////////////////////
+                    $pdfReportData = generateReportData($creditID);
+                    $getUserID = QuizCredit::where('id',$creditID)->first();
+                    $userID = $getUserID->user_id;
+                    $getUserName = EndUser::where('id',$userID)->first();
+                    $userName = $getUserName->name;
+                    $userPhone = $getUserName->phone;
+                
+                    $pdf = new Dompdf();
+                    $storePath = asset("assets/reports/report_user_$userID.pdf");
+                    $storeFile = "report_user_$userID.pdf";
+                    $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
+                    $pdf->set_option('chroot',public_path());
+                    $pdf->set_option('isJavascriptEnabled',true);
+                    $pdf->setPaper('A4', 'portrait');
+                    $pdf->render();
+                    file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+                    $variables = [
+                        '1' => $userName,
+                        '2' => $storePath,
+                       ];
+                 
+                        if(env('APP_ENV') == 'local'){
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                        }
+                        else{
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                        }
+                    ///////////////////////////////////
                     }
                     if($testID == 1){   //Personality Test
                         $EES = $check_user_attempt->EES;
