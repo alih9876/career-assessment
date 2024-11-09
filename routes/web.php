@@ -67,6 +67,7 @@ Route::get('/', function () {
 
 
     Route::get('/admin/test_report_whatsapp_link',[AdminDashboardController::class,'testReportWhatsApp'])->name('admin.test_report_whatsapp_link');
+    Route::get('/admin/test_report_whatsapp_link2',[AdminDashboardController::class,'testReportWhatsApp2'])->name('admin.test_report_whatsapp_link2');
 
     Route::get('/admin/show/payments',[AdminDashboardController::class,'showAllPayments'])->name('admin.payment.show.all');
     Route::get('/admin/payments/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListPayments'])->name('admin.ajax.list.payment');

@@ -15,6 +15,7 @@ class TestCredit extends Model
         'used',
         'free',
         'completed',
+        'finished',
         'created_at',
         'updated_at'
     ];

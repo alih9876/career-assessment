@@ -329,7 +329,9 @@ function viewUserCredit($credit_id = null){
           $checkCountUpdated = $checkCount->count();
         foreach ($checkCreditTestAttempts as $key => $test_credit) {
             if($test_credit->is_complete){
-                $isReportGenerated += 1;
+                if(!$test_credit->is_unfinished){
+                    $isReportGenerated += 1;
+                }    
             }
         }
         if($checkCountUpdated == $isReportGenerated){
@@ -1047,7 +1049,7 @@ public function storeCredit(Request $request){
         $updated_amount = null;
     }
     $created_by = Auth::id();
-    dd($created_by);
+ 
     $credit = QuizCredit::create([
         'user_id'  => $end_user_id,
         // 'used' => 0,
@@ -1954,6 +1956,43 @@ public function ajaxQuizListUser($id = null){
         dd("Done");
     }
      
+    function testReportWhatsApp2(){
+        $credit_id = 45;
+        $get_unfininished_test_attempts = TestCredit::where('credit_id',$credit_id)
+        ->where('finished',0)->get();
+        if(!$get_unfininished_test_attempts->isEmpty()){
+            $lang = "en";
+            foreach ($get_unfininished_test_attempts as $key => $un_attempt) {
+                $unFinishedTestsArray[] = $lang=="en"?$un_attempt->test?->title:$un_attempt->test?->title_ur;
+                $unFinishedTestsString = implode('\n',$unFinishedTestsArray);
+            }
+        }
+        else{
+            $unFinishedTestsArray = array();
+            $unFinishedTestsString = "";
+        }
+    //   dd($unFinishedTestsString);
+    $getUserID = QuizCredit::where('id',$credit_id)->first();
+    $userID = $getUserID->user_id;
+    $getUserName = EndUser::where('id',$userID)->first();
+    $userName = $getUserName->name;
+    // $userPhone = $getUserName->phone;
+    $userPhone = '+923125577435';
+    // $userPhone = '+923035450050';
+
+    $variables = [
+        '1' => $userName,
+        '2' => settings('payment_number'),
+        '3' => $unFinishedTestsString,
+       ];
+    //    dd($variables);
+        if(env('APP_ENV') == 'local'){
+            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+        }
+        else{
+            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+        }
+    }
 
     function logout(Request $request)
     {

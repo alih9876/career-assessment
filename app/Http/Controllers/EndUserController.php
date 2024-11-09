@@ -835,7 +835,8 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $submit_percentage = ($get_submitted_questions_count/$get_total_questions_count)*100;
                 $submit_percentage = (int)$submit_percentage;
           
-                if($submit_percentage >= $QuizAcceptedPercentage){   // FINISHED TEST
+                // if($submit_percentage == $QuizAcceptedPercentage){   // FINISHED TEST
+                if($submit_percentage == 100){   // FINISHED TEST
                     $isfinished = 1;
                     $check_user_attempt->is_unfinished = 0;
                 }
@@ -5216,9 +5217,17 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $check_submit_test_credit = TestCredit::where('test_id',$test_id)->where('credit_id',$credit_id)
                 ->where('used',1)->first();
                 $check_submit_test_credit->completed = 1;
+                if($isfinished){
+                    $check_submit_test_credit->finished = 1;
+                }
+                else{
+                    $check_submit_test_credit->finished = 0;
+                }
                 $check_submit_test_credit->update();
                 $isNetWholeCompletedCheck = 0;
                 $isNetWholeCompleted = 0;
+                $isNetWholeFinishedCheck = 0;
+                $isNetWholeFinished = 0;
                 $check_submit_test_credit_list = TestCredit::where('credit_id',$credit_id)
                 ->get();
                 if(!$check_submit_test_credit_list->isEmpty()){
@@ -5232,17 +5241,24 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         if($creditList->completed){
                             $isNetWholeCompleted += 1;
                         }
+                        if($creditList->finished){
+                            $isNetWholeFinished += 1;
+                        }
                     }
                     if($TOTALCOUNT == $isNetWholeCompleted){
-                        $isNetWholeCompletedCheck =1;
+                        $isNetWholeCompletedCheck = 1;
+                    }
+                    if($TOTALCOUNT == $isNetWholeFinished){
+                        $isNetWholeFinishedCheck = 1;
                     }
                 }
-                if($isNetWholeCompletedCheck){   //USER Has Completed And Passed All 9 Tests NOW Generate Report
-                     
-                    $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
-                    $check_submit_quiz_credit->completed = 1;
-                    $check_submit_quiz_credit->update();
-                    ///////////////////////////////////
+                if($isNetWholeCompletedCheck){   //USER Has Completed ALL 9 Tests Whether Passed Or Fail
+                    if($isNetWholeFinishedCheck){ //USER Has Fully Attempted ALL 9 Tests Whether Passed Or Fail
+                        $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
+                        $check_submit_quiz_credit->completed = 1;
+                        $check_submit_quiz_credit->finished = 1;
+                        $check_submit_quiz_credit->update();
+                        ///////////////////////////////////
                     $pdfReportData = generateReportData($credit_id);
                     $getUserID = QuizCredit::where('id',$credit_id)->first();
                     $userID = $getUserID->user_id;
@@ -5271,6 +5287,47 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
                         }
                     ///////////////////////////////////
+                    }
+                    else{ //USER Has Not Fully Attempted ALL 9 Tests Whether Passed Or Fail
+                        $check_submit_quiz_credit = QuizCredit::where('id',$credit_id)->where('user_id',$user_id)->where('used',1)->first(); 
+                        $check_submit_quiz_credit->completed = 1;
+                        $check_submit_quiz_credit->finished = 0;
+                        $check_submit_quiz_credit->update();
+                        ///////////////////////////////////
+                        $get_unfininished_test_attempts = TestCredit::where('credit_id',$credit_id)
+                        ->where('finished',0)->get();
+                        if(!$get_unfininished_test_attempts->isEmpty()){
+                            $lang = get_lang($request);
+                            foreach ($get_unfininished_test_attempts as $key => $un_attempt) {
+                                $unFinishedTestsArray[] = $lang=="en"?$un_attempt->test?->title:$un_attempt->test?->title_ur;
+                                $unFinishedTestsString = implode('\n',$unFinishedTestsArray);
+                            }
+                        }
+                        else{
+                            $unFinishedTestsArray = array();
+                            $unFinishedTestsString = "";
+                        }
+                      
+                    $getUserID = QuizCredit::where('id',$credit_id)->first();
+                    $userID = $getUserID->user_id;
+                    $getUserName = EndUser::where('id',$userID)->first();
+                    $userName = $getUserName->name;
+                    $userPhone = $getUserName->phone;
+                
+                       $variables = [
+                        '1' => $userName,
+                        '2' => settings('payment_number'),
+                        '3' => $unFinishedTestsString,
+                       ];
+                        if(env('APP_ENV') == 'local'){
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+                        }
+                        else{
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+                        }
+                    ///////////////////////////////////
+                    }
+                    
                 } 
             }
 
@@ -5361,16 +5418,28 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $testSubmittedQuestions =  $check_user_attempt->questions_submitted;
                 $average = ($testSubmittedQuestions/$testTotalQuestions)*100;
                 $average = (int)$average;
-                if($average >= $testAllowedPercentage){  // Test Is Finished After End Time
+                // if($average >= $testAllowedPercentage){  // Test Is Finished After End Time
+                if($average == 100){  // Test Is Finished After End Time
                     $check_user_attempt->is_complete = 1;
                     $check_user_attempt->is_unfinished = 0;
                     $TestCompletion = 1;
+                    $TestFinished = 1;
+
+
                     $check_submit_test_credit = TestCredit::where('test_id',$testID)->where('credit_id',$creditID)
                     ->where('used',1)->first();
                     $check_submit_test_credit->completed = 1;
+                    if($TestFinished){
+                    $check_submit_test_credit->finished = 1;
+                    }
+                    else{
+                    $check_submit_test_credit->finished = 0;
+                    }
                     $check_submit_test_credit->update();
                     $isNetWholeCompletedCheck = 0;
                     $isNetWholeCompleted = 0;
+                    $isNetWholeFinishedCheck = 0;
+                    $isNetWholeFinished = 0;
                     $check_submit_test_credit_list = TestCredit::where('credit_id',$creditID)
                     ->get();
                     if(!$check_submit_test_credit_list->isEmpty()){
@@ -5384,18 +5453,24 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             if($creditList->completed){
                                 $isNetWholeCompleted += 1;
                             }
+                            if($creditList->finished){
+                                $isNetWholeFinished += 1;
+                            }
                         }
                         if($TOTALCOUNT == $isNetWholeCompleted){
                             $isNetWholeCompletedCheck =1;
                         }
+                        if($TOTALCOUNT == $isNetWholeFinished){
+                            $isNetWholeFinishedCheck =1;
+                        }
                     }
                     if($isNetWholeCompletedCheck){
+                        if($isNetWholeFinishedCheck){
                         $check_submit_quiz_credit = QuizCredit::where('id',$creditID)->where('user_id',$user_id)->where('used',1)->first(); 
                         $check_submit_quiz_credit->completed = 1;
+                        $check_submit_quiz_credit->finished = 1;
                         $check_submit_quiz_credit->update();
-
-                        
-                           ///////////////////////////////////
+                            ///////////////////////////////////
                     $pdfReportData = generateReportData($creditID);
                     $getUserID = QuizCredit::where('id',$creditID)->first();
                     $userID = $getUserID->user_id;
@@ -5424,6 +5499,45 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
                         }
                     ///////////////////////////////////
+                        }
+                        else{
+                        $check_submit_quiz_credit = QuizCredit::where('id',$creditID)->where('user_id',$user_id)->where('used',1)->first(); 
+                        $check_submit_quiz_credit->completed = 1;
+                        $check_submit_quiz_credit->finished = 0;
+                        $check_submit_quiz_credit->update();
+                        
+                           $get_unfininished_test_attempts = TestCredit::where('credit_id',$creditID)
+                        ->where('finished',0)->get();
+                        if(!$get_unfininished_test_attempts->isEmpty()){
+                            $lang = get_lang($request);
+                            foreach ($get_unfininished_test_attempts as $key => $un_attempt) {
+                                $unFinishedTestsArray[] = $lang=="en"?$un_attempt->test?->title:$un_attempt->test?->title_ur;
+                                $unFinishedTestsString = implode('\n',$unFinishedTestsArray);
+                            }
+                        }
+                        else{
+                            $unFinishedTestsArray = array();
+                            $unFinishedTestsString = "";
+                        }
+
+                            $getUserID = QuizCredit::where('id',$creditID)->first();
+                            $userID = $getUserID->user_id;
+                            $getUserName = EndUser::where('id',$userID)->first();
+                            $userName = $getUserName->name;
+                            $userPhone = $getUserName->phone;
+
+                       $variables = [
+                        '1' => $userName,
+                        '2' => settings('payment_number'),
+                        '3' => $unFinishedTestsString,
+                       ];
+                        if(env('APP_ENV') == 'local'){
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+                        }
+                        else{
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+                        }
+                        }        
                     }
                     if($testID == 1){   //Personality Test
                         $EES = $check_user_attempt->EES;
@@ -5929,12 +6043,29 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $check_user_attempt->is_complete = 1;
                     $check_user_attempt->is_unfinished = 1;
                     $TestCompletion = 1;
+                    $TestFinished = 0;
+
+
+
+
+
+
+
+
                     $check_submit_test_credit = TestCredit::where('test_id',$testID)->where('credit_id',$creditID)
                     ->where('used',1)->first();
                     $check_submit_test_credit->completed = 1;
+                    if($TestFinished){
+                    $check_submit_test_credit->finished = 1;
+                    }
+                    else{
+                    $check_submit_test_credit->finished = 0;
+                    }
                     $check_submit_test_credit->update();
                     $isNetWholeCompletedCheck = 0;
                     $isNetWholeCompleted = 0;
+                    $isNetWholeFinishedCheck = 0;
+                    $isNetWholeFinished = 0;
                     $check_submit_test_credit_list = TestCredit::where('credit_id',$creditID)
                     ->get();
                     if(!$check_submit_test_credit_list->isEmpty()){
@@ -5948,16 +6079,23 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             if($creditList->completed){
                                 $isNetWholeCompleted += 1;
                             }
+                            if($creditList->finished){
+                                $isNetWholeFinished += 1;
+                            }
                         }
                         if($TOTALCOUNT == $isNetWholeCompleted){
                             $isNetWholeCompletedCheck =1;
                         }
+                        if($TOTALCOUNT == $isNetWholeFinished){
+                            $isNetWholeFinishedCheck =1;
+                        }
                     }
                     if($isNetWholeCompletedCheck){
+                        if($isNetWholeFinishedCheck){
                         $check_submit_quiz_credit = QuizCredit::where('id',$creditID)->where('user_id',$user_id)->where('used',1)->first(); 
                         $check_submit_quiz_credit->completed = 1;
+                        $check_submit_quiz_credit->finished = 1;
                         $check_submit_quiz_credit->update();
-
                             ///////////////////////////////////
                     $pdfReportData = generateReportData($creditID);
                     $getUserID = QuizCredit::where('id',$creditID)->first();
@@ -5987,6 +6125,46 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                             $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
                         }
                     ///////////////////////////////////
+                        }
+                        else{
+                        $check_submit_quiz_credit = QuizCredit::where('id',$creditID)->where('user_id',$user_id)->where('used',1)->first(); 
+                        $check_submit_quiz_credit->completed = 1;
+                        $check_submit_quiz_credit->finished = 0;
+                        $check_submit_quiz_credit->update();
+                        
+                           $get_unfininished_test_attempts = TestCredit::where('credit_id',$creditID)
+                        ->where('finished',0)->get();
+                        if(!$get_unfininished_test_attempts->isEmpty()){
+                            $lang = get_lang($request);
+                            foreach ($get_unfininished_test_attempts as $key => $un_attempt) {
+                                $unFinishedTestsArray[] = $lang=="en"?$un_attempt->test?->title:$un_attempt->test?->title_ur;
+                                $unFinishedTestsString = implode('\n',$unFinishedTestsArray);
+                            }
+                        }
+                        else{
+                            $unFinishedTestsArray = array();
+                            $unFinishedTestsString = "";
+                        }
+
+                            $getUserID = QuizCredit::where('id',$creditID)->first();
+                            $userID = $getUserID->user_id;
+                            $getUserName = EndUser::where('id',$userID)->first();
+                            $userName = $getUserName->name;
+                            $userPhone = $getUserName->phone;
+
+                            $variables = [
+                                '1' => $userName,
+                                '2' => settings('payment_number'),
+                                '3' => $unFinishedTestsString,
+                               ];
+                 
+                        if(env('APP_ENV') == 'local'){
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+                        }
+                        else{
+                            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+                        }
+                        }        
                     }
                     if($testID == 1){   //Personality Test
                         $EES = $check_user_attempt->EES;
