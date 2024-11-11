@@ -16,7 +16,7 @@
     // });
     setTimeout(() => {
         printPage();
-    }, 1000);
+    }, 2000);
    
     function printPage() {
         var printContent = document.getElementById("printContent").innerHTML;

@@ -5265,19 +5265,21 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $getUserName = EndUser::where('id',$userID)->first();
                     $userName = $getUserName->name;
                     $userPhone = $getUserName->phone;
-                
-                    $pdf = new Dompdf();
-                    $storePath = asset("assets/reports/report_user_$userID.pdf");
-                    $storeFile = "report_user_$userID.pdf";
-                    $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
-                    $pdf->set_option('chroot',public_path());
-                    $pdf->set_option('isJavascriptEnabled',true);
-                    $pdf->setPaper('A4', 'portrait');
-                    $pdf->render();
-                    file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+                    $encryptedCreditId = Crypt::encrypt($credit_id);
+                    $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
+
+                    // $pdf = new Dompdf();
+                    // $storePath = asset("assets/reports/report_user_$userID.pdf");
+                    // $storeFile = "report_user_$userID.pdf";
+                    // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
+                    // $pdf->set_option('chroot',public_path());
+                    // $pdf->set_option('isJavascriptEnabled',true);
+                    // $pdf->setPaper('A4', 'portrait');
+                    // $pdf->render();
+                    // file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
                     $variables = [
                         '1' => $userName,
-                        '2' => $storePath,
+                        '2' => $customURL,
                        ];
                  
                         if(env('APP_ENV') == 'local'){
@@ -5477,19 +5479,21 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $getUserName = EndUser::where('id',$userID)->first();
                     $userName = $getUserName->name;
                     $userPhone = $getUserName->phone;
+                    $encryptedCreditId = Crypt::encrypt($creditID);
+                    $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
                 
-                    $pdf = new Dompdf();
-                    $storePath = asset("assets/reports/report_user_$userID.pdf");
-                    $storeFile = "report_user_$userID.pdf";
-                    $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
-                    $pdf->set_option('chroot',public_path());
-                    $pdf->set_option('isJavascriptEnabled',true);
-                    $pdf->setPaper('A4', 'portrait');
-                    $pdf->render();
-                    file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+                    // $pdf = new Dompdf();
+                    // $storePath = asset("assets/reports/report_user_$userID.pdf");
+                    // $storeFile = "report_user_$userID.pdf";
+                    // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
+                    // $pdf->set_option('chroot',public_path());
+                    // $pdf->set_option('isJavascriptEnabled',true);
+                    // $pdf->setPaper('A4', 'portrait');
+                    // $pdf->render();
+                    // file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
                     $variables = [
                         '1' => $userName,
-                        '2' => $storePath,
+                        '2' => $customURL,
                        ];
                  
                         if(env('APP_ENV') == 'local'){
@@ -6103,19 +6107,21 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $getUserName = EndUser::where('id',$userID)->first();
                     $userName = $getUserName->name;
                     $userPhone = $getUserName->phone;
+                    $encryptedCreditId = Crypt::encrypt($creditID);
+                    $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
                 
-                    $pdf = new Dompdf();
-                    $storePath = asset("assets/reports/report_user_$userID.pdf");
-                    $storeFile = "report_user_$userID.pdf";
-                    $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
-                    $pdf->set_option('chroot',public_path());
-                    $pdf->set_option('isJavascriptEnabled',true);
-                    $pdf->setPaper('A4', 'portrait');
-                    $pdf->render();
-                    file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+                    // $pdf = new Dompdf();
+                    // $storePath = asset("assets/reports/report_user_$userID.pdf");
+                    // $storeFile = "report_user_$userID.pdf";
+                    // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
+                    // $pdf->set_option('chroot',public_path());
+                    // $pdf->set_option('isJavascriptEnabled',true);
+                    // $pdf->setPaper('A4', 'portrait');
+                    // $pdf->render();
+                    // file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
                     $variables = [
                         '1' => $userName,
-                        '2' => $storePath,
+                        '2' => $customURL,
                        ];
                  
                         if(env('APP_ENV') == 'local'){

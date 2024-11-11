@@ -1,0 +1,96 @@
+Mon Nov 11 2024 13:27:22 GMT+0500 [notice] - [process] Attaching exit listeners to the process.
+Mon Nov 11 2024 13:27:22 GMT+0500 [notice] - [cache] Fetching and caching Highcharts dependencies.
+Mon Nov 11 2024 13:27:22 GMT+0500 [notice] - [cache] Updating cache version to Highcharts: latest.
+Mon Nov 11 2024 13:27:22 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/highcharts.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/highcharts-more.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/highcharts-3d.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/stock.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/maps/modules/map.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/gantt.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/exporting.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/parallel-coordinates.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/accessibility.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/boost-canvas.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/boost.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/data.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/data-tools.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/draggable-points.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/static-scale.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/broken-axis.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/heatmap.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/tilemap.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/tiledwebmap.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/timeline.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/treemap.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/treegraph.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/item-series.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/drilldown.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/histogram-bellcurve.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/bullet.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/funnel.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/funnel3d.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/geoheatmap.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/pyramid3d.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/networkgraph.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/overlapping-datalabels.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/pareto.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/pattern-fill.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/pictorial.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/price-indicator.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/sankey.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/arc-diagram.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/dependency-wheel.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/series-label.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/series-on-point.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/solid-gauge.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/sonification.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/streamgraph.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/sunburst.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/variable-pie.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/variwide.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/vector.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/venn.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/windbarb.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/wordcloud.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/xrange.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/no-data-to-display.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/drag-panes.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/debugger.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/dumbbell.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/lollipop.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/cylinder.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/organization.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/dotplot.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/marker-clusters.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/hollowcandlestick.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/heikinashi.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/flowmap.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/export-data.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/navigator.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/modules/textpath.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://code.highcharts.com/stock/indicators/indicators-all.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.45/moment-timezone-with-data.min.js
+Mon Nov 11 2024 13:27:23 GMT+0500 [verbose] - [cache] Fetching script - https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js
+Mon Nov 11 2024 13:27:28 GMT+0500 [notice] - [cache] Writing a new manifest.
+Mon Nov 11 2024 13:27:28 GMT+0500 [notice] - [browser] Attempting to get a browser instance (try 1).
+Mon Nov 11 2024 13:27:30 GMT+0500 [notice] - [browser] Launched browser in shell mode.
+Mon Nov 11 2024 13:27:30 GMT+0500 [notice] - [pool] Initializing pool with workers: min 4, max 8.
+Mon Nov 11 2024 13:27:31 GMT+0500 [notice] - [pool] Successfully created a worker f0fd4772-8395-44dc-8b64-7eb7a1586a1d - took 1592 ms.
+Mon Nov 11 2024 13:27:32 GMT+0500 [notice] - [pool] Successfully created a worker 03ae00d1-ed4e-4adf-9ff2-a53a8be2a39f - took 839 ms.
+Mon Nov 11 2024 13:27:33 GMT+0500 [notice] - [pool] Successfully created a worker a64e9938-531a-424f-b3c9-564aad8afc6c - took 833 ms.
+Mon Nov 11 2024 13:27:34 GMT+0500 [notice] - [pool] Successfully created a worker 26751d62-e397-4979-aa01-d53c9375cad4 - took 750 ms.
+Mon Nov 11 2024 13:27:34 GMT+0500 [notice] - [pool] The pool is ready with 4 initial resources waiting.
+Mon Nov 11 2024 13:27:34 GMT+0500 [notice] - [server] Started HTTP server on 0.0.0.0:7801.
+Mon Nov 11 2024 13:27:34 GMT+0500 [verbose] - [pool] Releasing a worker with ID f0fd4772-8395-44dc-8b64-7eb7a1586a1d.
+Mon Nov 11 2024 13:27:34 GMT+0500 [verbose] - [pool] Releasing a worker with ID 03ae00d1-ed4e-4adf-9ff2-a53a8be2a39f.
+Mon Nov 11 2024 13:27:34 GMT+0500 [verbose] - [pool] Releasing a worker with ID a64e9938-531a-424f-b3c9-564aad8afc6c.
+Mon Nov 11 2024 13:27:34 GMT+0500 [verbose] - [pool] Releasing a worker with ID 26751d62-e397-4979-aa01-d53c9375cad4.
+Mon Nov 11 2024 13:35:23 GMT+0500 [verbose] - The SIGINT event with code: 2.
+Mon Nov 11 2024 13:35:23 GMT+0500 [verbose] - [server] Clearing all registered intervals.
+Mon Nov 11 2024 13:35:23 GMT+0500 [verbose] - [server] Closing all servers.
+Mon Nov 11 2024 13:35:23 GMT+0500 [notice] - [pool] Killing pool with all workers and closing browser.
+Mon Nov 11 2024 13:35:23 GMT+0500 [notice] - [pool] Destroying pool entry f0fd4772-8395-44dc-8b64-7eb7a1586a1d.
+Mon Nov 11 2024 13:35:23 GMT+0500 [notice] - [pool] Destroying pool entry 03ae00d1-ed4e-4adf-9ff2-a53a8be2a39f.
+Mon Nov 11 2024 13:35:23 GMT+0500 [verbose] - [server] Closed server on port: 7801.
+Mon Nov 11 2024 13:35:23 GMT+0500 [notice] - [pool] Destroying pool entry 26751d62-e397-4979-aa01-d53c9375cad4.
+Mon Nov 11 2024 13:35:23 GMT+0500 [notice] - [pool] Destroying pool entry a64e9938-531a-424f-b3c9-564aad8afc6c.

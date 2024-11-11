@@ -91,3 +91,7 @@ Route::get('/', function () {
     Route::get('/admin/edit/quiz/content/{id}', [AdminDashboardController::class,'showEditQuizContent'])->name('admin.quiz.edit.content');
     Route::post('/admin/updatee/quiz_content/{id}', [AdminDashboardController::class,'updateQuizContent'])->name('admin.quiz.content.update'); 
 // Route::post('/loginn', 'AdminDashboardController@login')->name('loginn');
+
+
+Route::get('generate-report/{credit_id}', [AdminDashboardController::class,'generateCreditReport'])->name('generate-report');
+Route::post('check-password', [AdminDashboardController::class,'checkPassword'])->name('check-password');

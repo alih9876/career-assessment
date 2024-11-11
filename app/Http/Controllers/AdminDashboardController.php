@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\EndUser;
 use App\Models\SiteConfig;
+use Symfony\Component\Process\Process;
 use Illuminate\Support\Facades\Response;
 use Barryvdh\Snappy\Facades\SnappyPdf;
 use App\Models\Quiz;
@@ -14,6 +15,7 @@ use App\Models\TestAttempt;
 use App\Models\QuizQuestion;
 use App\Models\QuizCredit;
 use App\Models\TestCredit;
+use Illuminate\Support\Facades\Crypt;
 use App\Models\TestResultData;
 use App\Models\Payment;
 use Carbon\Carbon;
@@ -29,6 +31,7 @@ use DB;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Session;
 
 class AdminDashboardController extends Controller
 {
@@ -1845,32 +1848,6 @@ public function ajaxQuizListUser($id = null){
     
         $html = view('admin.users.generateReport2',["data" => $data])->render();
 
-        ////////////////////////////////
-    //     $pdf = new Dompdf();
-    //     $storePath = asset("assets/reports/report_user_$userID.pdf");
-    //     $storeFile = "report_user_$userID.pdf";
-    //   $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-    //   $pdf->set_option('chroot',public_path());
-    //   $pdf->set_option('isJavascriptEnabled',true);
-    //   $pdf->setPaper('A4', 'portrait');
-    //   $pdf->render();
-    //   file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
-    //     $htmlPath = '<a target="_blank" href='.$storePath.'>'.$storeFile.'</a>';
-    //   $variables = [
-    //     '1' => $userName,
-    //     '2' => $storePath,
-    //    ];
- 
-    //     if(env('APP_ENV') == 'local'){
-        
-    //         $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
-       
-    //     }
-    //     else{
-    //         $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);  
-    //     }
-        /////////////////////////////////
-
         return response()
         ->view('admin.users.printReportPreview', ['previewHtml' => $html]);
  
@@ -1926,13 +1903,47 @@ public function ajaxQuizListUser($id = null){
  
     }
 
+    public function generateChartImage()
+{
+    // Define the chart options in PHP as an array
+    $chartOptions = [
+        'title' => ['text' => 'My Chart'],
+        'xAxis' => ['categories' => ["Jan", "Feb", "Mar", "Apr"]],
+        'series' => [
+            ['type' => 'line', 'data' => [1, 3, 2, 4]],
+            ['type' => 'line', 'data' => [5, 3, 4, 2]]
+        ]
+    ];
+
+    // Convert options to JSON for Node.js script input
+    $chartOptionsJson = escapeshellarg(json_encode($chartOptions));
+    $outputPath = public_path('charts/my-chart.png');
+    $cjsPath = public_path('js/export-chart.cjs');
+    $nodePath = 'C:\\Program Files\\nodejs\\node.exe';  // Update this path as necessary
+    // Use Symfony Process
+    $process = new Process([
+        $nodePath,
+        base_path('public/js/export-chart.cjs'), 
+        $chartOptionsJson, 
+        $outputPath
+    ]);
+    // Run the process
+    $process->run();
+
+    if (!$process->isSuccessful()) {
+        throw new \RuntimeException($process->getErrorOutput());
+    }
+    // Return the path of the generated chart
+    return $outputPath;
+}
+
     function testReportWhatsApp(){
 
-
         $credit_id = 45;
+        $encryptedCreditId = Crypt::encrypt($credit_id);
+        // $decryptedCreditId = Crypt::decrypt($encryptedCreditId);
         $data = generateReportData($credit_id);
-   
-        $html = view('admin.users.generateReportWithPDF',["data" => $data])->render();
+        $html = view('admin.users.generateReport2',["data" => $data])->render();
         
         $getUserID = QuizCredit::where('id',$credit_id)->first();
         $userID = $getUserID->user_id;
@@ -1940,31 +1951,24 @@ public function ajaxQuizListUser($id = null){
         $userName = $getUserName->name;
         // $userPhone = '+923035450050';
         $userPhone = '+923125577435';
-    
+        $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
+
       
         $storePath = asset("assets/reports/report_user_$userID.pdf");
         $storeFile = "report_user_$userID.pdf";
         $storeFileHTML = "report_user_$userID.html";
-
     //     $pdf = new Dompdf();
     //   $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-    //   $pdf->set_option('chroot',public_path());
+    //   $pdf->loadHtml($html);
+    //   $pdf->set_option('chroot',public_path('/images'));
     //   $pdf->set_option('isJavascriptEnabled',true);
     //   $pdf->setPaper('A4', 'portrait');
     //   $pdf->render();
-
-      $filePath = public_path('assets/reports/'.$storeFileHTML);
-      $filePathPDF = public_path('assets/reports/'.$storeFile);
     //   file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
-      file_put_contents("assets/reports/report_user_$userID.html",$html);
-      $pdfSnappy=SnappyPdf::loadFile($filePath);
-      $pdfSnappy->setOption('enable-local-file-access', true);
-      $pdfSnappy->save($filePathPDF);
- 
-    dd("DONE");
+
         $variables = [
             '1' => $userName,
-            '2' => $storePath,
+            '2' => $customURL,
            ];
      
             if(env('APP_ENV') == 'local'){
@@ -1974,8 +1978,72 @@ public function ajaxQuizListUser($id = null){
                 $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
             }
         dd("Done");
+
+
     }
+   
+    public function generateCreditReport(Request $request, $credit_id){
+        try {
+            $creditId = Crypt::decrypt($credit_id);
+            
+        } catch (\Exception $e) {
+            abort(403, 'Unauthorized Access');
+        }
+
+         // Check if the user is logged in by checking a session key
+        if (Session::has('user_logged_in')) {
+        $data = generateReportData($creditId);
+        $html = view('admin.users.generateReport2',["data" => $data])->render();
+        // Redirect to the print preview page in a new tab
+        return response()
+        ->view('admin.users.printReportPreview', ['previewHtml' => $html]);
+        }
+
+        // If the user is not logged in, return a view with a password modal
+        return view('report.request_password', ['encrypted_credit_id' => $credit_id]);
+    }
+
+    public function checkPassword(Request $request)
+    {
+        $password = $request->input('password');
+        $encrypted_credit_id = $request->input('encrypted_credit_id');
+    
+        try {
+            // Decrypt the ID if needed for further checks
+            $creditId = Crypt::decrypt($encrypted_credit_id);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false]);
+        }
+        $credit = QuizCredit::where('id',$creditId)->first();
+        if($credit != null){
+            $userID = $credit->user?->user_name;
+        }
+        else{
+            return response()->json(['success' => false]);
+        }
      
+        $uCHeckUserID = EndUser::where('user_name' ,$userID)->first();
+        if($uCHeckUserID){
+            $hashed_password = $uCHeckUserID->password;  
+         
+            if (Hash::check($password, $hashed_password)) {
+             
+                $encryptedCreditId = Crypt::encrypt($creditId);
+                Session::put('user_logged_in', true);
+                // Generate the URL to the print preview page
+                $redirectUrl = route('generate-report',['credit_id' => $encryptedCreditId]);
+                return response()->json(['success' => true, 'redirectUrl' => $redirectUrl]);
+            }
+            else{
+                return response()->json(['success' => false]);
+            }
+        }
+        else{
+            return response()->json(['success' => false]);
+        }
+        // Return an error if the password is incorrect
+        return response()->json(['success' => false]);
+    }
     function testReportWhatsApp2(){
         $credit_id = 45;
         $get_unfininished_test_attempts = TestCredit::where('credit_id',$credit_id)

@@ -305,7 +305,7 @@
         <th>
             <div class="header-space">
                 <header>
-                    <img style="page-break-after: always;" class="header-img" src="{{ "file:///".public_path('images/header.png') }}" alt="Image" >
+                    <img style="page-break-after: always;" class="header-img" src="{{ public_path('images/header.png') }}" alt="Image" >
                 </header>
             </div>
         </th>
@@ -317,7 +317,7 @@
     <tbody>
     <tr>
         <td>
-            <img style="page-break-after: always;" class="main-img" src="{{ "file:///".public_path('images/first.png') }}" alt="Image"
+            <img style="page-break-after: always;" class="main-img" src="{{ public_path('images/first.png') }}" alt="Image"
                  height="600px" width="600px">
             <div style="padding-top:20pt;" align="center">
                 <h2 class="small_text">Report Prepared For <br>
@@ -327,10 +327,10 @@
                     <span style="color:green">Educational Services Pakistan</span>
                 </h2>
                 <br>
-                <img class="report-img" src="{{ "file:///".public_path('images/second.png') }}" alt="Image">
+                <img style="page-break-after: always;" class="report-img" src="{{ public_path('images/second.png') }}" alt="Image">
             </div>
 
-            <div style="padding-top:20pt;" align="left">
+            <div style="padding-top:20pt;" align="center">
                 <h2 style="color:#35b4ad; padding: 0 20pt;">INTRODUCTION</h2>
                 <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">
                     <?php echo nl2br(settings('test_report_introduction')); ?>
@@ -483,7 +483,7 @@
                                           <div class="string" style="width: 50%">
                                          
                                              
-                                                <img class="iconimg" src="{{ "file:///".public_path(settings($value)) }}" alt="{{settings($value)}}">
+                                                <img class="iconimg" src="{{ public_path(settings($value)) }}" alt="{{settings($value)}}">
                                            
                                             <span style="word-break: break-all;font-size: 14pt;"><?php echo $value; ?></span>
                                         </div>
@@ -503,7 +503,7 @@
                 </div>
     
                 <?php } ?>
-                <input type="text" name="isEmotional" id="isEmotional" value={{$data['isEmotional']}}>
+                <input type="hidden" name="isEmotional" id="isEmotional" value={{$data['isEmotional']}}>
             <?php 
              if ($data['isEmotional']){
             if ($data['isEmotional'] && !$data['isEmotionalUnFinished']){ ?>
@@ -685,7 +685,7 @@
             text: null,
         },
         exporting: {
-            enabled: false
+            enabled: true
         },
         credits: {
             enabled: false
@@ -890,97 +890,6 @@
             }
         }]
     });
-
-
-
-
-
-//     Highcharts.chart('container44', {
-//     chart: {
-//         type: 'bar',
-//         // height: 400,
-//         // width: 170,
-//         align: 'left'
-//     },
-//     title: {
-//         text: "Numerical Rationality Test",
-//         align: 'right'
-//     },
-//     exporting: {
-//             enabled: false
-//         },
-//         credits: {
-//             enabled: false
-//         },
-//     subtitle: {
-//         text: null,
-//         align: 'left'
-//     },
-//     xAxis: {
-//         categories: ['Africa'],
-//         title: {
-//             text: null
-//         },
-//         gridLineWidth: 1,
-//         lineWidth: 0
-//     },
-//     yAxis: {
-//         min: 0,
-//         title: {
-//             text: 'Population (millions)',
-//             align: 'high'
-//         },
-//         labels: {
-//             overflow: 'justify'
-//         },
-//         gridLineWidth: 0
-//     },
-//     tooltip: {
-//         valueSuffix: ' millions'
-//     },
-//     plotOptions: {
-//         bar: {
-//             borderRadius: '50%',
-//             dataLabels: {
-//                 enabled: true
-//             },
-//             groupPadding: 0.1
-//         }
-//     },
-//     legend: {
-//         layout: 'vertical',
-//         align: 'right',
-//         verticalAlign: 'top',
-//         x: -40,
-//         y: 80,
-//         floating: true,
-//         borderWidth: 1,
-//         backgroundColor:
-//             Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
-//         shadow: true
-//     },
-//     credits: {
-//         enabled: false
-//     },
-//     series: [{
-//         name: 'Year 1990',
-//         data: [631, 727, 3202, 721]
-//     }, {
-//         name: 'Year 2000',
-//         data: [814, 841, 3714, 726]
-//     }, {
-//         name: 'Year 2018',
-//         data: [1276, 1007, 4561, 746]
-//     }]
-// });
-
-
-
-
-
-
-
-
 
     Highcharts.chart('container4', {
         chart: {
