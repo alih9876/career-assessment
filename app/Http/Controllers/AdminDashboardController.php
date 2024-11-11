@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\EndUser;
 use App\Models\SiteConfig;
 use Illuminate\Support\Facades\Response;
+use Barryvdh\Snappy\Facades\SnappyPdf;
 use App\Models\Quiz;
 use App\Models\TestSubmission;
 use App\Models\TestAttempt;
@@ -745,7 +746,12 @@ public function ajaxListSettings($id = null){
                     }
                 }
                 else{
-                    $testStatus = "Pending";
+                    if($is_complete){
+                        $testStatus = "Completed"; 
+                    }
+                    else{
+                        $testStatus = "Pending";
+                    }
                 }
             }
             else{
@@ -771,11 +777,16 @@ public function ajaxListSettings($id = null){
                     }
                 }
                 else{
-                    $testStatus = "Pending";
+                    if($is_unfinished){
+                        $testStatus = "UnFinished"; 
+                    }
+                    else{
+                        $testStatus = "Pending";
+                    }
                 }     
             }
             else{
-                $testStatus = "";
+                $testStatus = "Pending";
             }
             return '<div style="color:black">
             '.$testStatus.'
@@ -1918,11 +1929,10 @@ public function ajaxQuizListUser($id = null){
     function testReportWhatsApp(){
 
 
-        $credit_id = 185;
-
+        $credit_id = 45;
         $data = generateReportData($credit_id);
    
-        $html = view('admin.users.generateReport2',["data" => $data])->render();
+        $html = view('admin.users.generateReportWithPDF',["data" => $data])->render();
         
         $getUserID = QuizCredit::where('id',$credit_id)->first();
         $userID = $getUserID->user_id;
@@ -1931,17 +1941,27 @@ public function ajaxQuizListUser($id = null){
         // $userPhone = '+923035450050';
         $userPhone = '+923125577435';
     
-        $pdf = new Dompdf();
+      
         $storePath = asset("assets/reports/report_user_$userID.pdf");
         $storeFile = "report_user_$userID.pdf";
-      $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-      $pdf->set_option('chroot',public_path());
-      $pdf->set_option('isJavascriptEnabled',true);
-      $pdf->setPaper('A4', 'portrait');
-      $pdf->render();
+        $storeFileHTML = "report_user_$userID.html";
 
-      file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+    //     $pdf = new Dompdf();
+    //   $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
+    //   $pdf->set_option('chroot',public_path());
+    //   $pdf->set_option('isJavascriptEnabled',true);
+    //   $pdf->setPaper('A4', 'portrait');
+    //   $pdf->render();
 
+      $filePath = public_path('assets/reports/'.$storeFileHTML);
+      $filePathPDF = public_path('assets/reports/'.$storeFile);
+    //   file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+      file_put_contents("assets/reports/report_user_$userID.html",$html);
+      $pdfSnappy=SnappyPdf::loadFile($filePath);
+      $pdfSnappy->setOption('enable-local-file-access', true);
+      $pdfSnappy->save($filePathPDF);
+ 
+    dd("DONE");
         $variables = [
             '1' => $userName,
             '2' => $storePath,
