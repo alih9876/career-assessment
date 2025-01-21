@@ -1862,28 +1862,29 @@ public function ajaxQuizListUser($id = null){
         $html = view('admin.users.generateReport2',["data" => $data])->render();
 
         ////////////////////////////////
-
+        $encryptedCreditId = Crypt::encrypt($credit_id);
         $getUserID = QuizCredit::where('id',$credit_id)->first();
         $userID = $getUserID->user_id;
         $getUserName = EndUser::where('id',$userID)->first();
         $userName = $getUserName->name;
         $userPhone = $getUserName->phone;
+        $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
         // $userPhone = '+923035450050';
         // $userPhone = '+923125577435';
 
-        $pdf = new Dompdf();
-        $storePath = asset("assets/reports/report_user_$userID.pdf");
-        $storeFile = "report_user_$userID.pdf";
-      $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-      $pdf->set_option('chroot',public_path());
-      $pdf->set_option('isJavascriptEnabled',true);
-      $pdf->setPaper('A4', 'portrait');
-      $pdf->render();
-      file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
-        $htmlPath = '<a target="_blank" href='.$storePath.'>'.$storeFile.'</a>';
+    //     $pdf = new Dompdf();
+    //     $storePath = asset("assets/reports/report_user_$userID.pdf");
+    //     $storeFile = "report_user_$userID.pdf";
+    //   $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
+    //   $pdf->set_option('chroot',public_path());
+    //   $pdf->set_option('isJavascriptEnabled',true);
+    //   $pdf->setPaper('A4', 'portrait');
+    //   $pdf->render();
+    //   file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+
       $variables = [
         '1' => $userName,
-        '2' => $storePath,
+        '2' => $customURL,
        ];
  
         if(env('APP_ENV') == 'local'){
@@ -1939,7 +1940,7 @@ public function ajaxQuizListUser($id = null){
 
     function testReportWhatsApp(){
 
-        $credit_id = 45;
+        $credit_id = 203;
         $encryptedCreditId = Crypt::encrypt($credit_id);
         // $decryptedCreditId = Crypt::decrypt($encryptedCreditId);
         $data = generateReportData($credit_id);
@@ -1952,19 +1953,12 @@ public function ajaxQuizListUser($id = null){
         // $userPhone = '+923035450050';
         $userPhone = '+923125577435';
         $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
-
+    
       
         $storePath = asset("assets/reports/report_user_$userID.pdf");
         $storeFile = "report_user_$userID.pdf";
         $storeFileHTML = "report_user_$userID.html";
-    //     $pdf = new Dompdf();
-    //   $pdf->loadHtml(view('admin.users.generateReport2',["data" => $data]));
-    //   $pdf->loadHtml($html);
-    //   $pdf->set_option('chroot',public_path('/images'));
-    //   $pdf->set_option('isJavascriptEnabled',true);
-    //   $pdf->setPaper('A4', 'portrait');
-    //   $pdf->render();
-    //   file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
+ 
 
         $variables = [
             '1' => $userName,
@@ -1989,16 +1983,23 @@ public function ajaxQuizListUser($id = null){
         } catch (\Exception $e) {
             abort(403, 'Unauthorized Access');
         }
-
+        $credit = QuizCredit::where('id',$creditId)->first();
+        if($credit != null){
+            $userID = $credit->user?->user_name;
+        }
+        else{
+            abort(403, 'Unauthorized Access'); 
+        }
+     
          // Check if the user is logged in by checking a session key
-        if (Session::has('user_logged_in')) {
+        if (Session::has('user_logged_in') && (Session::has('userID') && Session::get('userID') == $userID)) {
         $data = generateReportData($creditId);
         $html = view('admin.users.generateReport2',["data" => $data])->render();
         // Redirect to the print preview page in a new tab
         return response()
         ->view('admin.users.printReportPreview', ['previewHtml' => $html]);
         }
-
+     
         // If the user is not logged in, return a view with a password modal
         return view('report.request_password', ['encrypted_credit_id' => $credit_id]);
     }
@@ -2030,6 +2031,7 @@ public function ajaxQuizListUser($id = null){
              
                 $encryptedCreditId = Crypt::encrypt($creditId);
                 Session::put('user_logged_in', true);
+                Session::put('userID', $userID);
                 // Generate the URL to the print preview page
                 $redirectUrl = route('generate-report',['credit_id' => $encryptedCreditId]);
                 return response()->json(['success' => true, 'redirectUrl' => $redirectUrl]);

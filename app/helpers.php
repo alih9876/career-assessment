@@ -993,6 +993,24 @@ if($checkEmotional){
 
     $checkSpatial = TestCredit::where('test_id',6)->where('credit_id',$credit_id)->first();
     $checkSpatialTestAttempt = TestAttempt::where('test_id',6)->where('credit_id',$credit_id)->first();
+
+    // $checkSpatialTestAttempt->question_id = 260;
+    // $checkSpatialTestAttempt->is_complete = 0;
+    // $checkSpatialTestAttempt->questions_submitted= 12;
+    // $checkSpatialTestAttempt->spatial_obtained= null;
+    // $checkSpatialTestAttempt->spatial_total= null;
+    // $checkSpatialTestAttempt->spatial_report_level= null;
+    // $checkSpatialTestAttempt->spatial_level= null;
+    // $checkSpatialTestAttempt->spatial_percent= null;
+    // $checkSpatialTestAttempt->submission_percentage= null;
+    // $checkSpatialTestAttempt->update();
+  
+
+    // $get_info = TestSubmission::where('credit_id',$credit_id)->where('test_id',6)->orderBy('id','DESC')->get();
+    // $get_info = TestSubmission::where('credit_id',$credit_id)->where('test_id',6)->where('question_id',261)->orderBy('id','DESC')->get();
+    // $get_info = TestSubmission::where('credit_id',$credit_id)->where('test_id',6)->where('question_id',261)->delete();
+    // dd($get_info);
+ 
     if($checkSpatialTestAttempt){
     $checkSpatialLevel = $checkSpatialTestAttempt->spatial_level;
     $isSpatialUnFinished = $checkSpatialTestAttempt->is_unfinished;

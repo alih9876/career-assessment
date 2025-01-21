@@ -12,6 +12,7 @@ use App\Models\QuizCredit;
 use App\Models\QuizQuestion;
 use App\Imports\TestDataImport;
 use App\Models\QuestionOption;
+use Illuminate\Support\Facades\Crypt;
 use App\Models\SiteConfig;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -263,8 +264,15 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                 $hashed_password = $uCHeckUserID->password;     
                 if (Hash::check($givenPassword, $hashed_password)) {
                     $accessToken= $uCHeckUserID->createToken('Carrier')->plainTextToken;
-                    // dd($accessToken);
-                    return response(['status' => 1,'data'=>$uCHeckUserID,'token'=>$accessToken]);
+                    $HasCredit = QuizCredit::where('user_id',$uCHeckUserID->id)->where('completed',0)->first();
+                    if($HasCredit){
+                        $hasCredit = true;
+                    }
+                    else{
+                        $hasCredit = false;
+                    }
+                 
+                    return response(['status' => 1,'data'=>$uCHeckUserID,'hasTestCredits'=> $hasCredit,'token'=>$accessToken]);
                 
                 }
                 else{
@@ -5213,6 +5221,26 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
     }
  
         if($NetCheck){
+           
+            $check_user_attempt->question_id = $question_id;
+            $check_user_attempt->questions_submitted = $get_submitted_questions_count;
+            $check_user_attempt->update();
+            // dd($IsCorrect);
+            if($test_id !== 6 && $test_id !== 7){  // Means tests are not spatial and 3d then it enters in condition
+                if($NetCheck){
+                    $test = new TestSubmission;
+                    $test->test_id = $test_id;
+                    $test->user_id =  $user_id;
+                    $test->credit_id =  $credit_id;
+                    $test->question_id =  $question_id;
+                    $test->option_id =  $option_id;
+                    $test->user_answer =  $net_user_answer;
+                    // $test->save();
+                    $test->is_correct = $IsCorrect;
+                    $test->save();
+                }
+            }
+
             if($get_total_questions_count == $get_submitted_questions_count){
                 $check_submit_test_credit = TestCredit::where('test_id',$test_id)->where('credit_id',$credit_id)
                 ->where('used',1)->first();
@@ -5259,7 +5287,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->finished = 1;
                         $check_submit_quiz_credit->update();
                         ///////////////////////////////////
-                    $pdfReportData = generateReportData($credit_id);
+                    // $pdfReportData = generateReportData($credit_id);
                     $getUserID = QuizCredit::where('id',$credit_id)->first();
                     $userID = $getUserID->user_id;
                     $getUserName = EndUser::where('id',$userID)->first();
@@ -5331,25 +5359,6 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     }
                     
                 } 
-            }
-
-            $check_user_attempt->question_id = $question_id;
-            $check_user_attempt->questions_submitted = $get_submitted_questions_count;
-            $check_user_attempt->update();
-            // dd($IsCorrect);
-            if($test_id !== 6 && $test_id !== 7){  // Means tests are not spatial and 3d then it enters in condition
-                if($NetCheck){
-                    $test = new TestSubmission;
-                    $test->test_id = $test_id;
-                    $test->user_id =  $user_id;
-                    $test->credit_id =  $credit_id;
-                    $test->question_id =  $question_id;
-                    $test->option_id =  $option_id;
-                    $test->user_answer =  $net_user_answer;
-                    // $test->save();
-                    $test->is_correct = $IsCorrect;
-                    $test->save();
-                }
             }
         }
         else{
@@ -5473,7 +5482,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->finished = 1;
                         $check_submit_quiz_credit->update();
                             ///////////////////////////////////
-                    $pdfReportData = generateReportData($creditID);
+                    // $pdfReportData = generateReportData($creditID);
                     $getUserID = QuizCredit::where('id',$creditID)->first();
                     $userID = $getUserID->user_id;
                     $getUserName = EndUser::where('id',$userID)->first();
@@ -6101,7 +6110,7 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->finished = 1;
                         $check_submit_quiz_credit->update();
                             ///////////////////////////////////
-                    $pdfReportData = generateReportData($creditID);
+                    // $pdfReportData = generateReportData($creditID);
                     $getUserID = QuizCredit::where('id',$creditID)->first();
                     $userID = $getUserID->user_id;
                     $getUserName = EndUser::where('id',$userID)->first();
@@ -7751,6 +7760,14 @@ try {
         $result_array = array();
         $user_id = Auth::id();
      
+        $HasCredit = QuizCredit::where('user_id',$user_id)->where('completed',0)->first();
+        if($HasCredit){
+            $hasCredit = true;
+        }
+        else{
+            $hasCredit = false;
+        }
+
         if(!$allTests->isEmpty()){
             foreach ($allTests as $key => $test) {
                 // $check_credit = QuizCredit::where('quiz_id',$test->id)->where('user_id',$user_id)->where('used',0)->latest()->first();
@@ -7842,7 +7859,7 @@ try {
             }
             }
             // dd($result_array);
-            return response(['status' => 1,'data'=>$result_array]);  
+            return response(['status' => 1,'hasTestCredits'=>$hasCredit,'data'=>$result_array]);  
         }
         else{
             return response(['status' => 1,'message'=>__('No Data Found',[],$lang),'data'=>$result_array]); 
