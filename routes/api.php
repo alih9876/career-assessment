@@ -28,6 +28,8 @@ Route::post('test_twilio', [EndUserController::class, 'testTwilio'])->name('test
 
 Route::post('login', [EndUserController::class, 'userLoginApi'])->name('login');
 
+Route::get('get_cities', [EndUserController::class, 'getCities'])->name('getCities');
+
 Route::post('import_personality_test_data', [EndUserController::class, 'importPersonality'])->name('importPersonality');
 
 Route::group([

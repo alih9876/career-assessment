@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\EndUser;
 use App\Models\Quiz;
+use App\Models\City;
 use App\Models\TestAttempt;
 use App\Models\TestCredit;
 use App\Models\TestSubmission;
@@ -84,30 +85,35 @@ class EndUserController extends Controller
                 'father_name.required' => __('The father name field is required',[],$lang),
                 'age.required' => __('The age field is required',[],$lang),
                 'gender.required' => __('The gender field is required',[],$lang),
-                'grade.required' => __('The grade field is required',[],$lang),
+                // 'grade.required' => __('The grade field is required',[],$lang),
                 'phone.required' => __('The phone number field is required',[],$lang),
                 'phone.regex' => __('The phone number must start with + sign',[],$lang),
                 // 'digits_between' => __('The phone number must be between 10 and 11 digits.',[],$lang),
                 // 'digits' => __("the phone number must be 12 digits",[],$lang),
-                'city.required' => __('The city field is required',[],$lang),
+                'city_id.required' => __('The city ID field is required',[],$lang),
             ];
             $validator = Validator::make($request->all(), [
                 'name' => 'required|string|max:255',
                 'father_name' => 'required|string|max:255',
                 'age' => 'required|numeric',
                 'gender' => 'required|string|max:255',
-                'grade' => 'required|string|max:255',
+                // 'grade' => 'required|string|max:255',
                 'phone' => 'required|string|regex:/^\+[1-9][0-9]*$/',
-                'city' => 'required|string|max:255',
+                'city_id' => 'required|numeric',
             ],$messages);
 
             if($validator->fails()){
-                return response(['status'=>0,'error' => $validator->errors()],500);
+                return response(['status'=>0,'error' => $validator->errors()],302);
             }
 
+            $checkCity = City::where('id',$request->city_id)->first();
+            if($checkCity ==  null){
+                return response(['status'=>0,'error' => __('Given City ID Does Not Exists',[],$lang)],302);   
+            }
+          
             $gender = $request->gender;
             if($gender != 'Male' && $gender != 'Female'){
-                return response(['status'=>0,'error' => __('Invalid gender value. It must be either Male Or Female',[],$lang)],500);
+                return response(['status'=>0,'error' => __('Invalid gender value. It must be either Male Or Female',[],$lang)],302);
             }
 
             if(isset($request->email)){
@@ -212,9 +218,10 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
             $user->father_name = $request->father_name;
             $user->age = $request->age;
             $user->gender = $request->gender;
-            $user->grade = $request->grade;
+            // $user->grade = $request->grade;
             $user->phone = $request->phone;
-            $user->city = $request->city;
+            // $user->city = $request->city;
+            $user->city_id = $request->city_id;
             $user->is_paid = 0;
             $user->created_at = Carbon::now();
             if(isset($request->institute)){
@@ -7749,7 +7756,31 @@ try {
     }
 
 
+    public function getCities(Request $request )
+    {
+        try {
+            $result_array = array();
+            $lang = get_lang($request);
+            $allCities = City::all();
+            if(!$allCities->isEmpty()){
+                foreach ($allCities as $key => $city) {
+                    $result_array[] = [
+                        'id' => $city->id,
+                        'name' => $city->name,
+                    ];
+                }
+                return response(['status' => 1,'cities'=>$result_array]);  
+            }
+            else{
+                return response(['status' => 1,'message'=>__('No Cities Found',[],$lang),'cities'=>$result_array]); 
+            }
+            
 
+        } catch (\Throwable $th) {
+            dd($th);
+            return response(['status' => 0,'message'=>__('SomeThing Went Wrong',[],$lang)]); 
+        }
+    }
 
     public function getTestLists(Request $request )
     {

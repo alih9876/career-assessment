@@ -19,7 +19,8 @@ class EndUser extends Authenticatable
         'father_name',
         'age',
         'gender',
-        'grade',
+        // 'grade',
+        'city_id',
         'institute',
         'phone',
         'city',
@@ -31,6 +32,11 @@ class EndUser extends Authenticatable
         'created_at',
         'updated_at',
     ];
+
+    public function city()
+    {
+        return $this->belongsTo(City::class,'city_id');
+    }
 
     public function payments()
     {

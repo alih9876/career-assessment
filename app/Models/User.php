@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'city_id',
+        'role'
     ];
 
     /**
@@ -43,6 +45,13 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+
+    public function city()
+    {
+        return $this->belongsTo(City::class,'city_id');
+    }
+
 
 
     public function quiz_credits()
