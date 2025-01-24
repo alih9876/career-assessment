@@ -9,9 +9,12 @@
             <div class="col-sm">
                 <h1>Users</h1>
             </div>
+
+        @if(session('user_role') == 1) <!-- sUPER aDMIN -->
             <div class="col-sm float-right">
                 <a href="{{route('admin.user.add.show')}}" class="btn btn-md btn-primary text-white float-right">Add New User</a>
             </div>
+        @endif
         </div>
     </div>
 </div>
@@ -37,6 +40,7 @@
                                                         <th>Name</th>
                                                         <th>ID</th>
                                                         <th>Phone</th>
+                                                        <th>City</th>
                                                         <th>Gender</th>
                                                         <th>Status</th>
                                                         <th>Action</th>
@@ -178,6 +182,7 @@
                 { data: 'name', name: 'name' },
                 { data: 'user_id', name: 'user_id' },
                 { data: 'phone', name: 'phone' },
+                { data: 'city', name: 'city' },
                 { data: 'gender', name: 'gender' },
                 { data: 'status', name: 'status' },
                 { data: 'action', name: 'action' },

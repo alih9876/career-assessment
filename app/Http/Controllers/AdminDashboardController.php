@@ -10,6 +10,7 @@ use Symfony\Component\Process\Process;
 use Illuminate\Support\Facades\Response;
 use Barryvdh\Snappy\Facades\SnappyPdf;
 use App\Models\Quiz;
+use App\Models\City;
 use App\Models\TestSubmission;
 use App\Models\TestAttempt;
 use App\Models\QuizQuestion;
@@ -41,12 +42,12 @@ class AdminDashboardController extends Controller
 
         $attr = $request->validate([
             'email' => 'required|string|email|',
-            'password' => 'required|string|min:6'
+            'password' => 'required|string'
           ]);
           
     $validator = Validator::make($request->all(), [
         'email' => 'required|string|email|',
-        'password' => 'required|string|min:6',
+        'password' => 'required|string',
     ]);
 
     if($validator->fails()){
@@ -57,20 +58,40 @@ class AdminDashboardController extends Controller
 
     }
 
+   
     $uCHeck = User::where('email' ,$request->email)->first();
+   
     if($uCHeck == null){
-        return response(['message'=> __('The email address you entered is not registered.')],500);
+        return response(['message'=> __('The email address you entered is not registered.')],302);
     }
   
+  
             if (!Auth::attempt($attr)) {
+                // return redirect('/');
                     return response([
                         'message' => ['These credentials do not match our records.']
-                    ], 404);
+                    ], 302);
           }
           else{
            $user = Auth::id();
            $user = User::find($user);
+
+            // Get the authenticated user
+            $user = Auth::user();
+            // Store user object and role in session
+       
+            session([
+                'user' => $user,
+                'user_type' => $user->type,
+                'user_role' => $user->role,
+                'user_city_id' => $user->city_id,
+            ]);
+
+         
            if($user->type == 'super_admin'){
+            return redirect('/admin/dashboard');
+           }
+           else if($user->type == 'admin'){
             return redirect('/admin/dashboard');
            }
            else{
@@ -149,6 +170,15 @@ class AdminDashboardController extends Controller
 
     public function destroysetting(Request $request)
     {
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+            // Check role for access control
+            if($userRole != 1) { // Super Admin
+                return redirect('/admin/dashboard')->with('error', 'You do not have permission this operation.');
+            }
+        }
+
         $site = SiteConfig::find($request->id);    
         if($site){
              if($site->delete()){
@@ -243,6 +273,15 @@ class AdminDashboardController extends Controller
 
     public function showsetting($id)
     {
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+            // Check role for access control
+            if($userRole != 1) { // Super Admin
+                return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+            }
+        }
+
         $setting = SiteConfig::find($id);
         $site_config_settings = SiteConfig::all();
         return view('admin.settings.show',compact('setting','site_config_settings'));
@@ -259,6 +298,9 @@ class AdminDashboardController extends Controller
 
 
 
+    
+
+
 function showAllUsers($number = 25){
     $slug = 1;
     $baseUrl = URL::to('/');
@@ -271,6 +313,15 @@ function showAllUsers($number = 25){
 
 
 function showAllSettings($number = 10){
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+        // Check role for access control
+        if($userRole != 1) { // Super Admin
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+        }
+    }
+
     $slug = 1;
     $baseUrl = URL::to('/');
     $settings = SiteConfig::all();
@@ -379,13 +430,7 @@ function viewAllTestContents($test_id = null){
 
 
 public function ajaxListUser($id = null){
-//     @if ($user->admin_status == 'active')
-//     <td><span class="badge badge-success">Active</span></td>
-// @elseif($user->admin_status == 'pending')
-//     <td><span class="badge badge-info">Pending</span></td>
-// @elseif($user->admin_status == 'deactive')
-//     <td><span class="badge badge-warning">Not Active</span></td>
-// @endif
+
     $user = EndUser::orderBy('id','desc');
     return Datatables::of($user)
     ->addColumn('name', function(EndUser $user){
@@ -403,6 +448,12 @@ public function ajaxListUser($id = null){
     ->addColumn('phone', function(EndUser $user){
         return '<div style="color:black">
         '.$user->phone.'
+        <div>
+        ';
+    })
+    ->addColumn('city', function(EndUser $user){
+        return '<div style="color:black">
+        '.$user->city?->name.'
         <div>
         ';
     })
@@ -457,7 +508,7 @@ public function ajaxListUser($id = null){
   
 
 
-    ->rawColumns(['action','name','user_id','phone','gender','status'])
+    ->rawColumns(['action','name','user_id','phone','city','gender','status'])
 
     
     ->make(true);
@@ -546,11 +597,23 @@ public function ajaxListSettings($id = null){
         // <a data-id='.$setting->id.' href="#" class="badge badge-danger delete-setting">Delete</a>
     
         ->addColumn('action', function(Quiz $quiz){  
-            return '<div style="color:white"> 
-            <a href="'.route('admin.quiz.show_all_questions',$quiz->id).'" class="badge badge-primary">View Questions</a>
-            <a href="'.route('admin.quiz.edit.show',$quiz->id).'" class="badge badge-primary">Edit</a>
-        
-        <div>';  
+            if(session()->has('user')) {
+                $user = session('user');
+                $userRole = session('user_role');
+                // Check role for access control
+                if($userRole == 1) {
+                    return '<div style="color:white"> 
+                    <a href="'.route('admin.quiz.show_all_questions',$quiz->id).'" class="badge badge-primary">View Questions</a>
+                    <a href="'.route('admin.quiz.edit.show',$quiz->id).'" class="badge badge-primary">Edit</a>
+                
+                    <div>';  
+                }
+                else{
+                    return '<div style="color:white"> 
+                        <a href="'.route('admin.quiz.show_all_questions',$quiz->id).'" class="badge badge-primary">View Questions</a>  
+                    <div>';  
+                }
+            }
         })
     
         ->rawColumns(['action','title','type','accepted_percentage','allowed_time'])
@@ -943,10 +1006,18 @@ public function ajaxListSettings($id = null){
     
     
         ->addColumn('action', function(TestResultData $quiz){  
-            return '<div style="color:white"> 
-      
-            <a href="'.route('admin.quiz.edit.content',$quiz->id).'" class="badge badge-primary">Edit</a>
-        <div>';  
+            if(session()->has('user')) {
+                $user = session('user');
+                $userRole = session('user_role');
+                // Check role for access control
+                if($userRole == 1) {
+                    return '<div style="color:white"> 
+                    <a href="'.route('admin.quiz.edit.content',$quiz->id).'" class="badge badge-primary">Edit</a>
+                    <div>';  
+                }
+            }
+
+          
         })
 
         ->rawColumns(['content_name','content_data','action'])
@@ -962,9 +1033,23 @@ public function ajaxListSettings($id = null){
 
 public function showEditUser($id){
    
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+     
+        if($userRole == 1) { // Super Admin
+            $cities = City::all();
+        }
+        else{
+            $userCityID = session('user_city_id');
+            $cities = City::where('id',$userCityID)->get();
+        }
+    }
+
+  
     $user = EndUser::find($id);
 $site_config_settings = SiteConfig::all();
-    return view('admin.users.edit',compact('user','site_config_settings'));
+    return view('admin.users.edit',compact('user','cities','site_config_settings'));
 }
 
 
@@ -984,6 +1069,15 @@ $quizes = Quiz::all();
 
 public function showEditSetting($id){
    
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+        // Check role for access control
+        if($userRole != 1) { // Super Admin
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+        }
+    }
+
     $setting = SiteConfig::find($id);
 $site_config_settings = SiteConfig::all();
     return view('admin.settings.edit',compact('setting','site_config_settings'));
@@ -993,6 +1087,16 @@ $site_config_settings = SiteConfig::all();
 
 public function showEditQuiz($id){
    
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+    
+        // Check role for access control
+        if($userRole != 1) {
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+        }
+    }
+
     $quiz = Quiz::find($id);
 $site_config_settings = SiteConfig::all();
     return view('admin.quiz.edit',compact('quiz','site_config_settings'));
@@ -1002,6 +1106,16 @@ $site_config_settings = SiteConfig::all();
 
 public function showEditQuizContent($id){
    
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+    
+        // Check role for access control
+        if($userRole != 1) {
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+        }
+    }
+
     $testContent = TestResultData::find($id);
 $site_config_settings = SiteConfig::all();
     return view('admin.quiz.edit_content',compact('testContent','site_config_settings'));
@@ -1012,8 +1126,19 @@ $site_config_settings = SiteConfig::all();
 
 public function showAddUser(){
   
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+    
+        // Check role for access control
+        if($userRole != 1) {
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+        }
+    }
+
+    $cities = City::all();
     $site_config_settings = SiteConfig::all();
-    return view('admin.users.add',compact('site_config_settings'));
+    return view('admin.users.add',compact('site_config_settings','cities'));
     // return view('admin.category.add');
 }
 
@@ -1188,6 +1313,17 @@ public function storeCredit(Request $request){
 
 public function createUser(Request $request){
         
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+    
+        // Check role for access control
+        if($userRole != 1) {
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to perform this operation.');
+        }
+    }
+
+
     // $permissions = array();
     // $permissions = $request->permission;
     $lang = App::getLocale();
@@ -1198,21 +1334,22 @@ public function createUser(Request $request){
         'father_name.required' => __('The father name field is required',[],$lang),
         'age.required' => __('The age field is required',[],$lang),
         'gender.required' => __('The gender field is required',[],$lang),
-        'grade.required' => __('The grade field is required',[],$lang),
+        // 'grade.required' => __('The grade field is required',[],$lang),
         'phone.required' => __('The phone number field is required',[],$lang),
         'phone.regex' => __('The phone number must start with + sign',[],$lang),
         // 'digits_between' => __('The phone number must be between 10 and 11 digits.',[],$lang),
         // 'digits' => __("the phone number must be 12 digits",[],$lang),
-        'city.required' => __('The city field is required',[],$lang),
+        'city_id.required' => __('The city id field is required',[],$lang),
+        'city_id.required' => __('The city id field must be numeric',[],$lang),
     ];
     $validator = Validator::make($request->all(), [
         'name' => 'required|string|max:255',
         'father_name' => 'required|string|max:255',
         'age' => 'required|numeric',
         'gender' => 'required|string|max:255',
-        'grade' => 'required|string|max:255',
+        // 'grade' => 'required|string|max:255',
         'phone' => 'required|string|regex:/^\+[1-9][0-9]*$/',
-        'city' => 'required|string|max:255',
+        'city_id' => 'required|numeric',
     ],$messages);
 
     if($validator->fails()){
@@ -1335,9 +1472,9 @@ $variables = [
         'is_paid' => 0,
         'created_at'=>Carbon::now(),
         'gender'  => $request->gender,
-        'grade'  => $request->grade,
+        // 'grade'  => $request->grade,
         'phone'  => $request->phone,
-        'city'  => $request->city,
+        'city_id'  => $request->city_id,
         'email'  => $request->email,
         'institute'  => $request->institute,
     ]);
@@ -1392,9 +1529,9 @@ public function updateUser(Request $request, $id)
     $user->father_name                       = $request->father_name;
     $user->age                       = $request->age;
     $user->gender                       = $request->gender;
-    $user->grade                       = $request->grade;
+    // $user->grade                       = $request->grade;
     $user->phone                       = $request->phone;
-    $user->city                       = $request->city;
+    $user->city_id                       = $request->city_id;
     if($request->email){
         $user->email                       = $request->email;
     }
@@ -1416,6 +1553,15 @@ public function updateUser(Request $request, $id)
 
 public function updateSetting(Request $request, $id)
 {
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+        // Check role for access control
+        if($userRole != 1) { // Super Admin
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to perform this operation.');
+        }
+    }
+    
     $lang = App::getLocale();
     $messages = [
         'value_file.mimes' => __('The file field must be mp3,wav,mp4,mpg,jpg,jpeg,png',[],$lang),
@@ -1470,6 +1616,16 @@ public function updateSetting(Request $request, $id)
 
 public function updateQuiz(Request $request, $id)
 {
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+    
+        // Check role for access control
+        if($userRole != 1) {
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to perform this operation.');
+        }
+    }
+
     $lang = App::getLocale();
     $messages = [
         'type.required' => __('The type field is required',[],$lang),
@@ -1509,6 +1665,16 @@ public function updateQuiz(Request $request, $id)
 
 public function updateQuizContent(Request $request, $id)
 {
+    if(session()->has('user')) {
+        $user = session('user');
+        $userRole = session('user_role');
+    
+        // Check role for access control
+        if($userRole != 1) {
+            return redirect('/admin/dashboard')->with('error', 'You do not have permission to perform this operation.');
+        }
+    }
+
     $lang = App::getLocale();
     $messages = [
         'content_data.required' => __('The Content Data field is required',[],$lang),
@@ -2089,4 +2255,350 @@ public function ajaxQuizListUser($id = null){
         Auth::logout();
         return redirect('/');
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function showAllAdminUsers($number = 25){
+      
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+            // Check role for access control
+            if($userRole != 1) { // Super Admin
+                return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+            }
+        }
+      
+        $slug = 1;
+        $login_user_id = Auth::id();
+        $baseUrl = URL::to('/');
+        $admin_users = User::where('id','<>',$login_user_id)->get();
+        $admin_users = User::where('id','<>',$login_user_id)->paginate($number);
+        $site_config_settings = SiteConfig::all();
+     
+     
+        return view('admin.admin_users.showAll',compact('admin_users','slug','baseUrl','login_user_id','site_config_settings'));
+    }
+
+    
+    public function ajaxListAdminUser($id = null){
+
+        // $user = EndUser::orderBy('id','desc');
+        if($id != null){
+            $user = User::where('id','<>',$id)->orderBy('id','desc');
+        }
+        else{
+            $user = User::orderBy('id','desc');
+        }
+    
+        return Datatables::of($user)
+        ->addColumn('name', function(User $user){
+            // return '<div style="color:white">
+            // <a href="'.route('admin.user.show',$user->id).'">'.$user->name.'</a>
+            // <div>
+            // ';
+            return '<div style="color:black">
+            '.$user->name.'
+            <div>
+            ';
+        })
+        ->addColumn('email', function(User $user){
+            return '<div style="color:black">
+            '.$user->email.'
+            <div>
+            ';
+        })
+        ->addColumn('city', function(User $user){
+            return '<div style="color:black">
+            '.$user->city?->name.'
+            <div>
+            ';
+        })
+        ->addColumn('role', function(User $user){
+            if($user->role == 1){
+                $role = __('Super Admin');
+            }
+            else{
+                $role = __('Admin'); 
+            }
+            return '<div style="color:black">
+            '.$role.'
+            <div>
+            ';
+        })
+    
+    
+        // <a href="'.route('admin.user.view.credit',$user->id).'" class="badge badge-primary">View Credits</a>
+        ->addColumn('action', function(User $user){  
+            return '<div style="color:white"> 
+            <a href="'.route('admin.admin_user.edit.show',$user->id).'" class="badge badge-primary">Edit</a>
+            <a data-id='.$user->id.' href="#" class="badge badge-danger delete-admin-user">Delete</a>
+                <div>';
+                // <a href="'.route('admin.user.show',$user->id).'" class="badge badge-primary">View</a>
+                // <a href="'.route('admin.user.assign.credit',$user->id).'" class="badge badge-primary">Assign Credit</a>
+                // <a href="'.route('admin.user.view.all_credits',$user->id).'" class="badge badge-primary">View Credits</a>
+        
+        })
+    
+    
+        ->rawColumns(['action','name','email','city','role'])
+    
+        
+        ->make(true);
+    
+    }
+
+
+
+    public function destroyadminuser(Request $request)
+    {
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+            // Check role for access control
+            if($userRole != 1) { // Super Admin
+                return redirect('/admin/dashboard')->with('error', 'You do not have permission to perform this operation.');
+            }
+        }
+
+        $user = User::find($request->id);    
+        if($user){
+            if($user->delete()){
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Admin User Deleted Successfully!'
+                ]);
+             } 
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'something went wrong'
+            ]);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'user not found'
+        ]);
+    }
+
+
+
+
+    public function showAddAdminUser(){
+  
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+            // Check role for access control
+            if($userRole != 1) { // Super Admin
+                return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+            }
+        }
+        
+        $site_config_settings = SiteConfig::all();
+        $cities = City::all();
+        return view('admin.admin_users.add',compact('site_config_settings','cities'));
+        // return view('admin.category.add');
+    }
+
+    
+
+
+
+
+    public function createAdminUser(Request $request){
+        
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+            // Check role for access control
+            if($userRole != 1) { // Super Admin
+                return redirect('/admin/dashboard')->with('error', 'You do not have permission to perform this operation.');
+            }
+        }
+
+        $lang = App::getLocale();
+      
+        $messages = [
+            'name.required' => __('The name field is required',[],$lang),
+            'email.required' => __('The email field is required',[],$lang),
+            'email.email' => __('The email is invalid',[],$lang),
+            'email.unique' => __('The email already exists',[],$lang),
+            'role.required' => __('The role field is required',[],$lang),
+            'role.numeric' => __('The role field must be numeric',[],$lang),
+            'city_id.required' => __('The city field is required',[],$lang),
+            'city_id.numeric' => __('The city field must be numeric',[],$lang),
+            'password.required' => __('The password field is required',[],$lang),
+            'password.confirmed' => __('The password and confirm password does not match',[],$lang),
+        ];
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'role' => 'required|numeric|in:1,2',
+            'city_id' => 'required|numeric',
+            'password' => 'required|string|confirmed',
+        ],$messages);
+    
+        if($validator->fails()){
+            return redirect('/admin/new/admin_user')->with('message', $validator->errors());
+            // return response(['status'=>0,'error' => $validator->errors()],500);
+        }
+    
+        $new_name = $request->name;
+        $new_email = $request->email;
+        $role = $request->role;
+        $city_id = $request->city_id;
+        $status = 'active';
+        if($role == 1){
+            $type = 'super_admin';
+        }
+        else{
+            $type = 'admin'; 
+        }
+            $updated_password=Hash::make($request->password);
+    
+        $user = User::create([
+            'name'  => $new_name,
+            'email'  => $request->email,
+            'password'  => $updated_password,
+            'created_at'=>Carbon::now(),
+            'city_id'  => $request->city_id,
+            'status'  => $status,
+            'type'  => $type,
+            'role'  => $role,
+        ]);
+      
+        if($user->id){
+            return redirect('/admin/show/admin_users');   
+        }
+        // $user->attachRole($request->role);
+        // foreach($permissions as $permission){
+        //     $user->attachPermission($permission);
+        // }
+       
+    }
+    
+    
+
+
+    public function updateAdminUser(Request $request,$id){
+        
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+            // Check role for access control
+            if($userRole != 1) { // Super Admin
+                return redirect('/admin/dashboard')->with('error', 'You do not have permission to perform this operation.');
+            }
+        }
+
+        $lang = App::getLocale();
+      
+        $user = User::find($id);
+        if($user == null){
+            return redirect('/admin/edit/admin_user/'.$id)->with('message', 'User ID Already Exists!');
+        }
+        $messages = [
+            'name.required' => __('The name field is required',[],$lang),
+            'email.required' => __('The email field is required',[],$lang),
+            'email.email' => __('The email is invalid',[],$lang),
+            'email.unique' => __('The email already exists',[],$lang),
+            'role.required' => __('The role field is required',[],$lang),
+            'role.numeric' => __('The role field must be numeric',[],$lang),
+            'city_id.required' => __('The city field is required',[],$lang),
+            'city_id.numeric' => __('The city field must be numeric',[],$lang),
+            // 'password.required' => __('The password field is required',[],$lang),
+            // 'password.confirmed' => __('The password and confirm password does not match',[],$lang),
+        ];
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,'.$user->id,
+            'role' => 'required|numeric|in:1,2',
+            'city_id' => 'required|numeric',
+            // 'password' => 'required|string|confirmed',
+        ],$messages);
+    
+         // Add password validation only if password is provided
+        if ($request->filled('password')) {
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:users,email,'.$user->id,
+                'role' => 'required|numeric|in:1,2',
+                'city_id' => 'required|numeric',
+                'password' => 'required|string|confirmed',
+            ],$messages);
+        }
+
+        if($validator->fails()){
+            return redirect('/admin/edit/admin_user/'.$id)->with('message', $validator->errors());
+            // return response(['status'=>0,'error' => $validator->errors()],500);
+        }
+    
+        $new_name = $request->name;
+        $new_email = $request->email;
+        $role = $request->role;
+        $city_id = $request->city_id;
+        $status = 'active';
+        if($role == 1){
+            $type = 'super_admin';
+        }
+        else{
+            $type = 'admin'; 
+        }
+
+         // Update password only if provided
+    if ($request->filled('password')) {
+          $updated_password=Hash::make($request->password);
+        $user->password = $updated_password;
+    }  
+    
+    $user->name                       = $new_name;
+    $user->role                       = $role;
+    $user->city_id                       = $city_id;
+    $user->type                       = $type;
+    $user->email                       = $new_email;
+   $user->updated_at =  Carbon::now();
+    $user->update();
+  
+        if( $user->update()){
+            return redirect('/admin/show/admin_users');   
+        }
+        // $user->attachRole($request->role);
+        // foreach($permissions as $permission){
+        //     $user->attachPermission($permission);
+        // }
+       
+    }
+
+
+    public function showEditAdminUser($id){
+   
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+            // Check role for access control
+            if($userRole != 1) { // Super Admin
+                return redirect('/admin/dashboard')->with('error', 'You do not have permission to access this page.');
+            }
+        }
+
+        $user = User::find($id);
+    $site_config_settings = SiteConfig::all();
+    $cities = City::all();
+        return view('admin.admin_users.edit',compact('user','site_config_settings','cities'));
+    }
+    
+
+
 }

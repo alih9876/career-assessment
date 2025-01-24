@@ -3,8 +3,20 @@
      <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
 @endsection
 @section('main-content')
+@if(session('error'))
+<div id="flash-message" class="alert alert-danger">
+    {{ session('error') }}
+</div>
+@endif
+
+
              <div class="breadcrumb">
-                <h1>Admin</h1>
+
+                @if(session('user_role') == 1) <!-- sUPER aDMIN -->
+                    <h1>{{__('Super Admin')}}</h1>
+                @else
+                    <h1>{{__('Admin')}}</h1>
+                @endif
                 <ul>
                     <li><a href="">Dashboard</a></li>
                 </ul>
@@ -18,17 +30,7 @@
                     <div class="card o-hidden mb-4">
                         <div class="card-header">
                             <h3 class="w-100 float-left card-title m-0">New Users</h3>
-                            {{-- <div class="dropdown dropleft text-right w-50 float-right">
-                                           <button class="btn bg-gray-100" type="button" id="dropdownMenuButton_table1"
-                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            <i class="nav-icon i-Gear-2"></i>
-                                        </button>
-                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton_table1">
-                                    <a class="dropdown-item" href="#">Add new user</a>
-                                    <a class="dropdown-item" href="#">View All users</a>
-                                    <a class="dropdown-item" href="#">Something else here</a>
-                                </div>
-                            </div> --}}
+                      
 
                         </div>
                         <div class="card-body">
@@ -42,6 +44,7 @@
                                             <th scope="col">Name</th>
                                             <th scope="col">ID</th>
                                             <th scope="col">Phone</th>
+                                            <th scope="col">City</th>
                                             <th scope="col">Gender</th>
                                             <th scope="col">Status</th>
                                             <th scope="col">Action</th>
@@ -57,6 +60,7 @@
                                             <td>{{$user->name}}</td>
                                             <td>{{$user->user_name}}</td>
                                             <td>{{$user->phone}}</td>
+                                            <td>{{$user->city?->name}}</td>
                                             <td>{{$user->gender}}</td>
                                             <td>
                                                 @if ($user->is_paid)
@@ -241,7 +245,7 @@
 
 
 
-
+        @if(session('user_role') == 1) <!-- sUPER aDMIN -->
             <div class="row">
                 <div class="col-md-12">
                     <div class="card o-hidden mb-4">
@@ -303,6 +307,7 @@
          
                 <!-- end of col-->
             </div>
+        @endif
 
 
 

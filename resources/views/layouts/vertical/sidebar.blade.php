@@ -37,16 +37,29 @@
                                     <span class=" text-muted">Show</span>
                                 </a>
                             </li>
-                            {{-- <li class="item-name">
-                                <a class="" href="{{ route('admin.user.show.provider') }}">
-                                    <i class="i-Circular-Point  mr-2 text-muted"></i>
-                                    <span class=" text-muted">Providers</span>
-                                </a>
-                            </li> --}}
-
                        
                         </ul>
                     </li>
+
+
+                  
+                @if(session('user_role') == 1) <!-- sUPER aDMIN -->
+                    <li class="Ul_li--hover">
+                        <a class="has-arrow" href="#">
+                            <i class="i-Find-User text-20 mr-2 text-muted"></i>
+                            <span class="item-name  text-muted">Admin Users</span>
+                        </a>
+                        <ul class="mm-collapse">
+                            <li class="item-name">
+                                <a class="" href="{{ route('admin.user.show.all_admins') }}">
+                                    <i class="i-Circular-Point  mr-2 text-muted"></i>
+                                    <span class=" text-muted">Show</span>
+                                </a>
+                            </li>
+                       
+                        </ul>
+                    </li>
+                @endif
 
 
 
@@ -110,7 +123,7 @@
 
 
                     
-
+                @if(session('user_role') == 1) <!-- sUPER aDMIN -->
                     <li class="Ul_li--hover">
                         <a class="has-arrow" href="#">
                             <i class="fa fa-cog text-20 mr-2 text-muted"></i>
@@ -128,6 +141,7 @@
                        
                         </ul>
                     </li>
+                @endif
 
 
 

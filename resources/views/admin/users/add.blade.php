@@ -35,7 +35,7 @@
                                         <label for="username">Name</label>
                                         <input id="name" type="text" placeholder="Enter name"
                                             class="form-control @error('name') is-invalid @enderror"
-                                            name="name" value="" required autocomplete="name"
+                                            name="name" value="{{ old('name') }}" required autocomplete="name"
                                             autofocus>
     
                                         @error('name')
@@ -51,7 +51,7 @@
                                         <label for="username">Phone</label>
                                         <input id="phone" type="text" placeholder="Enter phone"
                                             class="form-control @error('phone') is-invalid @enderror"
-                                            name="phone" value="" required autocomplete="phone"
+                                            name="phone" value="{{ old('name') }}" required autocomplete="phone"
                                             autofocus>
     
                                         @error('phone')
@@ -66,7 +66,7 @@
                                         <label for="username">Father Name</label>
                                         <input id="father_name" type="text" placeholder="Enter father name"
                                             class="form-control @error('father_name') is-invalid @enderror"
-                                            name="father_name" value="" required autocomplete="father_name"
+                                            name="father_name" value="{{ old('father_name') }}" required autocomplete="father_name"
                                             autofocus>
     
                                         @error('father_name')
@@ -82,7 +82,7 @@
                                         <label for="username">Age</label>
                                         <input id="age" type="number" placeholder="Enter age"
                                             class="form-control @error('age') is-invalid @enderror"
-                                            name="age" value="" required autocomplete="age"
+                                            name="age" value="{{ old('age') }}" required autocomplete="age"
                                             autofocus>
     
                                         @error('age')
@@ -112,7 +112,7 @@
     
     
     
-                                    <div class="col-md-12 form-group mb-3">
+                                    {{-- <div class="col-md-12 form-group mb-3">
                                         <label for="username">Grade</label>
                                         <select class="form-control" name="grade" id="grade" required>
                                             <option value="">Select Grade</option>
@@ -134,7 +134,7 @@
                                             <strong>{{ $message }}</strong>
                                         </span>
                                         @enderror
-                                    </div>
+                                    </div> --}}
     
     
     
@@ -142,13 +142,17 @@
     
     
                                     <div class="col-md-12 form-group mb-3">
-                                        <label for="username">City</label>
-                                        <input id="city" type="text" placeholder="Enter city"
-                                            class="form-control @error('city') is-invalid @enderror"
-                                            name="city" value="" required autocomplete="city"
-                                            autofocus>
+                                        <label for="city_id">City</label>
+                                        <select class="form-control" name="city_id" id="city_id" required>
+                                            <option value="">Select City</option>
+                                            @if (!$cities->isEmpty())
+                                                @foreach ($cities as $city)
+                                                    <option value="{{$city->id}}">{{__($city->name)}}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
     
-                                        @error('city')
+                                        @error('city_id')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
@@ -162,7 +166,7 @@
                                         <label for="username">Email</label>
                                         <input id="email" type="text" placeholder="Enter email"
                                             class="form-control @error('email') is-invalid @enderror"
-                                            name="email" value="" autocomplete="email"
+                                            name="email" value="{{ old('email') }}" autocomplete="email"
                                             autofocus>
     
                                         @error('email')
@@ -181,7 +185,7 @@
                                         <label for="username">Institute</label>
                                         <input id="institute" type="text" placeholder="Enter institute"
                                             class="form-control @error('institute') is-invalid @enderror"
-                                            name="institute" value="" autocomplete="institute"
+                                            name="institute" value="{{ old('institute') }}" autocomplete="institute"
                                             autofocus>
     
                                         @error('institute')
@@ -197,31 +201,7 @@
                          
                            
 
-                                {{-- <div class="col-md-12 form-group">
-                                <div class="card-title mb-3">Select permissions</div>
-                                </div>
-                                <div class="col-md-4 form-group mb-3">
-                                    <label for="repassword">User Management</label>
-                                    <label class="checkbox checkbox-outline-primary">
-                                      <input type="checkbox" name="permission[]" value="users-create" /><span class="checkmark"></span>
-                                      Create
-                                    </label>
-
-                                    <label class="checkbox checkbox-outline-primary">
-                                      <input type="checkbox" name="permission[]" value="users-read"/><span class="checkmark"></span>
-                                      Read
-                                    </label>
-
-                                    <label class="checkbox checkbox-outline-primary">
-                                      <input type="checkbox" name="permission[]" value="users-update"/><span class="checkmark"></span>
-                                      Update
-                                    </label>
-
-                                    <label class="checkbox checkbox-outline-primary">
-                                      <input type="checkbox" name="permission[]" value="users-delete"/><span class="checkmark"></span>
-                                      Delete
-                                    </label>
-                                </div> --}}
+                            
                                  
                                 <div class="col-md-4 form-group mb-3">
                        

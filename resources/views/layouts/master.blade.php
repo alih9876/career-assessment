@@ -27,6 +27,8 @@
 
 
     <body class="text-left">
+    
+
         @php
         $layout = session('layout');
         @endphp
@@ -293,6 +295,11 @@
         {{-- <script src="{{mix('assets/js/laravel/app.js')}}"></script> --}}
 
         @yield('bottom-js')
+        <script>
+            setTimeout(function() {
+                document.getElementById('flash-message').style.display = 'none';
+            }, 5000);
+        </script>
     </body>
 
 </html>

@@ -26,6 +26,18 @@ Route::get('/', function () {
 
     session(['layout' => 'vertical']);
     Route::get('/admin/dashboard', [AdminDashboardController::class,'index'])->name('admin.dashboard');
+
+
+    Route::get('/admin/show/admin_users',[AdminDashboardController::class,'showAllAdminUsers'])->name('admin.user.show.all_admins');
+    Route::get('/admin/admin_user/Ajaxlist/{id?}', [AdminDashboardController::class,'ajaxListAdminUser'])->name('admin.ajax.list.admin_user');
+    Route::get('/admin/new/admin_user', [AdminDashboardController::class,'showAddAdminUser'])->name('admin.admin_user.add.show');
+    Route::post('/admin/store/admin_user', [AdminDashboardController::class,'createAdminUser'])->name('admin.admin_user.add');
+    Route::delete('/admin/delete/admin_user',[AdminDashboardController::class,'destroyadminuser'])->name('admin.admin_user.delete');
+    Route::get('/admin/edit/admin_user/{id}', [AdminDashboardController::class,'showEditAdminUser'])->name('admin.admin_user.edit.show');
+    Route::post('/admin/updatee/admin_user/{id}', [AdminDashboardController::class,'updateAdminUser'])->name('admin.admin_user.update');   
+
+
+
     Route::delete('/admin/delete/user',[AdminDashboardController::class,'destroyuser'])->name('admin.user.delete');
     Route::get('/admin/new/user', [AdminDashboardController::class,'showAddUser'])->name('admin.user.add.show');
  

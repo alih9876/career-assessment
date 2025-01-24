@@ -1,6 +1,13 @@
 <!-- header start -->
 <header class=" main-header bg-white d-flex justify-content-between p-2">
     <div class="header-toggle">
+        @if (Auth::user())
+            <div>
+                <h4>Welcome, {{ Auth::user()->name }}</h4>
+            </div>
+        @endif
+      
+    
         <div class="menu-toggle mobile-menu-icon">
             <div></div>
             <div></div>
@@ -20,6 +27,8 @@
 
     </div>
     <div class="header-part-right">
+        <!-- Display logged-in user name -->
+    
         <!-- Full screen toggle -->
         <a href="{{ route('logout') }}" onclick="event.preventDefault();  document.getElementById('logout-form').submit();">Logout</a>
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
@@ -41,5 +50,6 @@
                 </div>
             </div>
         </div> -->
+        </div>
 </header>
 <!-- header close -->

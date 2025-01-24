@@ -101,28 +101,12 @@
                            
 
 
-                                <div class="col-md-12 form-group mb-3">
-                                    <label for="username">Grade</label>
-                                    <input id="name" type="text"
-                                        class="form-control @error('user_id') is-invalid @enderror"
-                                        name="user_id" value="{{$user->grade}}" readonly autocomplete="name"
-                                        autofocus>
-
-                                    @error('name')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                    @enderror
-                                </div>
-
-
-
-
+                    
                                 <div class="col-md-12 form-group mb-3">
                                     <label for="username">City</label>
                                     <input id="name" type="text"
                                         class="form-control @error('user_id') is-invalid @enderror"
-                                        name="user_id" value="{{$user->city}}" readonly autocomplete="name"
+                                        name="user_id" value="{{$user->city?->name}}" readonly autocomplete="name"
                                         autofocus>
 
                                     @error('name')

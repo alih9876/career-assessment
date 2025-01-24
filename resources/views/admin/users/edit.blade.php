@@ -118,83 +118,28 @@
 
 
 
+                           
+
+
+
                                 <div class="col-md-12 form-group mb-3">
-                                    <label for="username">Grade</label>
-                                    <select class="form-control" name="grade" id="grade" required>
-                                        <option value="">Select Grade</option>
-                                        <option value="A+"<?php
-                                        if($user->grade=="A+") {
+                                    <label for="city_id">City</label>
+                                    <select class="form-control" name="city_id" id="city_id" required>
+                                        <option value="">Select City</option>
+                                        @if (!$cities->isEmpty())
+                                            @foreach ($cities as $city)
+                                                <option value="{{$city->id}}"
+                                                    <?php
+                                        if($user->city_id==$city->id) {
                                             echo "selected";
                                         }
-                                        ?>>A+</option>
-                                        <option value="A-"<?php
-                                        if($user->grade=="A-") {
-                                            echo "selected";
-                                        }
-                                        ?>>A-</option>
-                                          <option value="B+"<?php
-                                          if($user->grade=="B+") {
-                                              echo "selected";
-                                          }
-                                          ?>>B+</option>
-                                            <option value="B"<?php
-                                            if($user->grade=="B") {
-                                                echo "selected";
-                                            }
-                                            ?>>B</option>
-                                              <option value="B-"<?php
-                                              if($user->grade=="B-") {
-                                                  echo "selected";
-                                              }
-                                              ?>>B-</option>
-                                                <option value="C+"<?php
-                                                if($user->grade=="C+") {
-                                                    echo "selected";
-                                                }
-                                                ?>>C+</option>
-                                                  <option value="C"<?php
-                                                  if($user->grade=="C") {
-                                                      echo "selected";
-                                                  }
-                                                  ?>>C</option>
-                                                    <option value="C-"<?php
-                                                    if($user->grade=="C-") {
-                                                        echo "selected";
-                                                    }
-                                                    ?>>C-</option>
-                                                      <option value="D"<?php
-                                                      if($user->grade=="D") {
-                                                          echo "selected";
-                                                      }
-                                                      ?>>D</option>
-                                                        <option value="F"<?php
-                                                        if($user->grade=="F") {
-                                                            echo "selected";
-                                                        }
-                                                        ?>>F</option>
+                                        ?>
+                                        >{{__($city->name)}}</option>
+                                            @endforeach
+                                        @endif
                                     </select>
-                                
 
-                                    @error('grade')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                    @enderror
-                                </div>
-
-
-
-
-
-
-                                <div class="col-md-12 form-group mb-3">
-                                    <label for="username">City</label>
-                                    <input id="city" type="text" placeholder="Enter  city"
-                                        class="form-control @error('city') is-invalid @enderror"
-                                        name="city" value="{{$user->city}}" required autocomplete="city"
-                                        autofocus>
-
-                                    @error('city')
+                                    @error('city_id')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
