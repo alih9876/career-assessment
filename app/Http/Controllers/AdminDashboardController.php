@@ -105,12 +105,40 @@ class AdminDashboardController extends Controller
 
     public function index(){
         $site_config_settings = SiteConfig::all();
-        $users = EndUser::orderBy('id','desc')->limit(10)->get();  
-        $payments = Payment::orderBy('id','desc')->limit(10)->get();  
-        $credits = QuizCredit::orderBy('id','desc')->limit(10)->get();  
-        $settings = SiteConfig::orderBy('id','desc')->limit(10)->get();  
+
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+         
+            if($userRole == 1) { // Super Admin
+                $users = EndUser::orderBy('id','desc')->limit(10)->get(); 
+                $usersList = EndUser::orderBy('id','desc')->get(); 
+            }
+            else{
+                $userCityID = session('user_city_id');
+                $users = EndUser::where('city_id',$userCityID)->orderBy('id','desc')->limit(10)->get(); 
+                $usersList = EndUser::where('city_id',$userCityID)->orderBy('id','desc')->limit(10)->get(); 
+            }
+        }
+        $userIDs = array();
+        if(!$usersList->isEmpty()){
+            foreach ($usersList as $key => $value) {
+                $userIDs[] = $value->id;
+            }
+            $userIDs = array_unique($userIDs);
+        }
+    
+      
+
+        // $payments = Payment::orderBy('id','desc')->limit(10)->get();  
+        // $credits = QuizCredit::orderBy('id','desc')->limit(10)->get();  
+        // $settings = SiteConfig::orderBy('id','desc')->limit(10)->get();  
         // $bookings = Booking::orderBy('id','desc')->limit(10)->get();
     
+        $payments = Payment::whereIn('user_id',$userIDs)->orderBy('id','desc')->limit(10)->get();  
+        $credits = QuizCredit::whereIn('user_id',$userIDs)->orderBy('id','desc')->limit(10)->get();  
+        $settings = SiteConfig::orderBy('id','desc')->limit(10)->get(); 
+
   
         return view('admin.dashboard',compact('site_config_settings','users','settings','payments','credits'));
     }
@@ -431,7 +459,21 @@ function viewAllTestContents($test_id = null){
 
 public function ajaxListUser($id = null){
 
-    $user = EndUser::orderBy('id','desc');
+    if(session()->has('user')) {
+        $usr = session('user');
+        $userRole = session('user_role');
+     
+        if($userRole == 1) { // Super Admin
+            $user = EndUser::orderBy('id','desc');
+        }
+        else{
+            $userCityID = session('user_city_id');
+            $user = EndUser::where('city_id',$userCityID)->orderBy('id','desc');
+        }
+    }
+    
+   
+
     return Datatables::of($user)
     ->addColumn('name', function(EndUser $user){
         return '<div style="color:white">
@@ -626,7 +668,30 @@ public function ajaxListSettings($id = null){
 
 
     public function ajaxListPayments($id = null){
-        $payment = Payment::orderBy('id','desc');
+
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+         
+            if($userRole == 1) { // Super Admin
+                $usersList = EndUser::orderBy('id','desc')->get(); 
+            }
+            else{
+                $userCityID = session('user_city_id');
+                $usersList = EndUser::where('city_id',$userCityID)->orderBy('id','desc')->limit(10)->get(); 
+            }
+        }
+        $userIDs = array();
+        if(!$usersList->isEmpty()){
+            foreach ($usersList as $key => $value) {
+                $userIDs[] = $value->id;
+            }
+            $userIDs = array_unique($userIDs);
+        }
+
+        // $payment = Payment::orderBy('id','desc');
+        $payment = Payment::whereIn('user_id',$userIDs)->orderBy('id','desc');
+
         return Datatables::of($payment)
         ->addColumn('user', function(Payment $payment){
             return '<div style="color:white">
@@ -666,7 +731,32 @@ public function ajaxListSettings($id = null){
 
     
     public function ajaxListQuizCredits($id = null){
-        $quiz = QuizCredit::orderBy('id','desc');
+        
+        if(session()->has('user')) {
+            $user = session('user');
+            $userRole = session('user_role');
+         
+            if($userRole == 1) { // Super Admin
+                $usersList = EndUser::orderBy('id','desc')->get(); 
+            }
+            else{
+                $userCityID = session('user_city_id');
+                $usersList = EndUser::where('city_id',$userCityID)->orderBy('id','desc')->limit(10)->get(); 
+            }
+        }
+        $userIDs = array();
+        if(!$usersList->isEmpty()){
+            foreach ($usersList as $key => $value) {
+                $userIDs[] = $value->id;
+            }
+            $userIDs = array_unique($userIDs);
+        }
+
+
+        // $quiz = QuizCredit::orderBy('id','desc');
+        $quiz = QuizCredit::whereIn('user_id',$userIDs)->orderBy('id','desc');
+
+
         return Datatables::of($quiz)
         ->addColumn('user', function(QuizCredit $quiz){
             return '<div style="color:black">
@@ -1738,7 +1828,30 @@ function showAllContentTests($number = 25){
 public function ajaxQuizListUser($id = null){
 
     $userIDArray = array();
-    $userIDs = TestSubmission::all();
+
+    if(session()->has('user')) {
+        $us = session('user');
+        $userRole = session('user_role');
+     
+        if($userRole == 1) { // Super Admin
+            $usersList = EndUser::orderBy('id','desc')->get(); 
+        }
+        else{
+            $userCityID = session('user_city_id');
+            $usersList = EndUser::where('city_id',$userCityID)->orderBy('id','desc')->limit(10)->get(); 
+        }
+    }
+    $userIDsList = array();
+    if(!$usersList->isEmpty()){
+        foreach ($usersList as $key => $value) {
+            $userIDsList[] = $value->id;
+        }
+        $userIDsList = array_unique($userIDsList);
+    }
+
+
+    // $userIDs = TestSubmission::all();
+    $userIDs = TestSubmission::whereIn('user_id',$userIDsList)->get();
     if(!$userIDs->isEmpty()){
         foreach ($userIDs as $key => $value) {
             $userIDArray[] = $value->user_id;
