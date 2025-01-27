@@ -410,9 +410,9 @@ function viewUserCredit($credit_id = null){
     if(!$checkCreditTestAttempts->isEmpty()){
           $checkCount = TestCredit::where('credit_id',$credit_id)->get();
           $checkCountUpdated = $checkCount->count();
-        foreach ($checkCreditTestAttempts as $key => $test_credit) {
-            if($test_credit->is_complete){
-                if(!$test_credit->is_unfinished){
+        foreach ($checkCreditTestAttempts as $key => $test_credit_attempt) {
+            if($test_credit_attempt->is_complete){
+                if(!$test_credit_attempt->is_unfinished){
                     $isReportGenerated += 1;
                 }    
             }

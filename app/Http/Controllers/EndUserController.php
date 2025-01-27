@@ -10,6 +10,7 @@ use App\Models\TestAttempt;
 use App\Models\TestCredit;
 use App\Models\TestSubmission;
 use App\Models\QuizCredit;
+use App\Models\CompleteAttempt;
 use App\Models\QuizQuestion;
 use App\Imports\TestDataImport;
 use App\Models\QuestionOption;
@@ -5293,36 +5294,39 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->completed = 1;
                         $check_submit_quiz_credit->finished = 1;
                         $check_submit_quiz_credit->update();
+
+
+                        /////////////////////////////////////////////////
+                        $completeAttempt = new CompleteAttempt;
+                        $completeAttempt->user_id = $user_id;
+                        $completeAttempt->credit_id = $credit_id;
+                        $completeAttempt->status = 1;
+                        $completeAttempt->completed_at = Carbon::now();
+                        $completeAttempt->created_at = Carbon::now();
+                        $completeAttempt->save();
+                        /////////////////////////////////////////////////
+
                         ///////////////////////////////////
                     // $pdfReportData = generateReportData($credit_id);
                     $getUserID = QuizCredit::where('id',$credit_id)->first();
                     $userID = $getUserID->user_id;
-                    $getUserName = EndUser::where('id',$userID)->first();
-                    $userName = $getUserName->name;
-                    $userPhone = $getUserName->phone;
-                    $encryptedCreditId = Crypt::encrypt($credit_id);
-                    $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
+                    // $getUserName = EndUser::where('id',$userID)->first();
+                    // $userName = $getUserName->name;
+                    // $userPhone = $getUserName->phone;
+                    // $encryptedCreditId = Crypt::encrypt($credit_id);
+                    // $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
 
-                    // $pdf = new Dompdf();
-                    // $storePath = asset("assets/reports/report_user_$userID.pdf");
-                    // $storeFile = "report_user_$userID.pdf";
-                    // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
-                    // $pdf->set_option('chroot',public_path());
-                    // $pdf->set_option('isJavascriptEnabled',true);
-                    // $pdf->setPaper('A4', 'portrait');
-                    // $pdf->render();
-                    // file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
-                    $variables = [
-                        '1' => $userName,
-                        '2' => $customURL,
-                       ];
+                    // $variables = [
+                    //     '1' => $userName,
+                    //     '2' => $customURL,
+                    // ];
                  
-                        if(env('APP_ENV') == 'local'){
-                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
-                        }
-                        else{
-                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
-                        }
+                    // if(env('APP_ENV') == 'local'){
+                    //     $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                    // }
+                    // else{
+                    //     $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                    // }
                     ///////////////////////////////////
                     }
                     else{ //USER Has Not Fully Attempted ALL 9 Tests Whether Passed Or Fail
@@ -5331,6 +5335,20 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->finished = 0;
                         $check_submit_quiz_credit->update();
                         ///////////////////////////////////
+
+
+
+                          /////////////////////////////////////////////////
+                        //   $completeAttempt = new CompleteAttempt;
+                        //   $completeAttempt->user_id = $user_id;
+                        //   $completeAttempt->credit_id = $credit_id;
+                        //   $completeAttempt->status = 0;
+                        //   $completeAttempt->completed_at = Carbon::now();
+                        //   $completeAttempt->created_at = Carbon::now();
+                        //   $completeAttempt->save();
+                          /////////////////////////////////////////////////
+
+
                         $get_unfininished_test_attempts = TestCredit::where('credit_id',$credit_id)
                         ->where('finished',0)->get();
                         if(!$get_unfininished_test_attempts->isEmpty()){
@@ -5351,17 +5369,17 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                     $userName = $getUserName->name;
                     $userPhone = $getUserName->phone;
                 
-                       $variables = [
-                        '1' => $userName,
-                        '2' => settings('payment_number'),
-                        '3' => $unFinishedTestsString,
-                       ];
-                        if(env('APP_ENV') == 'local'){
-                            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
-                        }
-                        else{
-                            $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
-                        }
+                    $variables = [
+                     '1' => $userName,
+                     '2' => settings('payment_number'),
+                     '3' => $unFinishedTestsString,
+                    ];
+                     if(env('APP_ENV') == 'local'){
+                         $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+                     }
+                     else{
+                         $response_one = send_whatsapp_message_for_report($userPhone, "HX4ec81ba8221898774a63bf8ffc867bba", $variables);
+                     }
                     ///////////////////////////////////
                     }
                     
@@ -5488,36 +5506,53 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->completed = 1;
                         $check_submit_quiz_credit->finished = 1;
                         $check_submit_quiz_credit->update();
+
+
+
+                          /////////////////////////////////////////////////
+                          $checkOLD = CompleteAttempt::where('user_id',$user_id)->where('credit_id',$creditID)->first();
+                          if($checkOLD){
+                            $checkOLD->user_id = $user_id;
+                            $checkOLD->credit_id = $creditID;
+                            $checkOLD->status = 1;
+                            $checkOLD->completed_at = Carbon::now();
+                            $checkOLD->updated_at = Carbon::now();
+                            $checkOLD->update();
+                          }
+                          else{
+                            $completeAttempt = new CompleteAttempt;
+                            $completeAttempt->user_id = $user_id;
+                            $completeAttempt->credit_id = $creditID;
+                            $completeAttempt->status = 1;
+                            $completeAttempt->completed_at = Carbon::now();
+                            $completeAttempt->created_at = Carbon::now();
+                            $completeAttempt->save();
+                          }
+                       
+                          /////////////////////////////////////////////////
+
+                          
                             ///////////////////////////////////
                     // $pdfReportData = generateReportData($creditID);
                     $getUserID = QuizCredit::where('id',$creditID)->first();
                     $userID = $getUserID->user_id;
-                    $getUserName = EndUser::where('id',$userID)->first();
-                    $userName = $getUserName->name;
-                    $userPhone = $getUserName->phone;
-                    $encryptedCreditId = Crypt::encrypt($creditID);
-                    $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
+                    // $getUserName = EndUser::where('id',$userID)->first();
+                    // $userName = $getUserName->name;
+                    // $userPhone = $getUserName->phone;
+                    // $encryptedCreditId = Crypt::encrypt($creditID);
+                    // $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
                 
-                    // $pdf = new Dompdf();
-                    // $storePath = asset("assets/reports/report_user_$userID.pdf");
-                    // $storeFile = "report_user_$userID.pdf";
-                    // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
-                    // $pdf->set_option('chroot',public_path());
-                    // $pdf->set_option('isJavascriptEnabled',true);
-                    // $pdf->setPaper('A4', 'portrait');
-                    // $pdf->render();
-                    // file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
-                    $variables = [
-                        '1' => $userName,
-                        '2' => $customURL,
-                       ];
+                    // $variables = [
+                    //     '1' => $userName,
+                    //     '2' => $customURL,
+                    //    ];
                  
-                        if(env('APP_ENV') == 'local'){
-                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
-                        }
-                        else{
-                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
-                        }
+                    //     if(env('APP_ENV') == 'local'){
+                    //         $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                    //     }
+                    //     else{
+                    //         $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                    //     }
                     ///////////////////////////////////
                         }
                         else{
@@ -5526,6 +5561,29 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->finished = 0;
                         $check_submit_quiz_credit->update();
                         
+                          /////////////////////////////////////////////////
+                        //   $checkOLD = CompleteAttempt::where('user_id',$user_id)->where('credit_id',$creditID)->first();
+                        //   if($checkOLD){
+                        //     $checkOLD->user_id = $user_id;
+                        //     $checkOLD->credit_id = $creditID;
+                        //     $checkOLD->status = 0;
+                        //     $checkOLD->completed_at = Carbon::now();
+                        //     $checkOLD->updated_at = Carbon::now();
+                        //     $checkOLD->update();
+                        //   }
+                        //   else{
+                        //     $completeAttempt = new CompleteAttempt;
+                        //     $completeAttempt->user_id = $user_id;
+                        //     $completeAttempt->credit_id = $creditID;
+                        //     $completeAttempt->status = 0;
+                        //     $completeAttempt->completed_at = Carbon::now();
+                        //     $completeAttempt->created_at = Carbon::now();
+                        //     $completeAttempt->save();
+                        //   }
+                       
+                          /////////////////////////////////////////////////
+
+
                            $get_unfininished_test_attempts = TestCredit::where('credit_id',$creditID)
                         ->where('finished',0)->get();
                         if(!$get_unfininished_test_attempts->isEmpty()){
@@ -6116,36 +6174,53 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->completed = 1;
                         $check_submit_quiz_credit->finished = 1;
                         $check_submit_quiz_credit->update();
+
+
+                          /////////////////////////////////////////////////
+                          $checkOLD = CompleteAttempt::where('user_id',$user_id)->where('credit_id',$creditID)->first();
+                          if($checkOLD){
+                            $checkOLD->user_id = $user_id;
+                            $checkOLD->credit_id = $creditID;
+                            $checkOLD->status = 1;
+                            $checkOLD->completed_at = Carbon::now();
+                            $checkOLD->updated_at = Carbon::now();
+                            $checkOLD->update();
+                          }
+                          else{
+                            $completeAttempt = new CompleteAttempt;
+                            $completeAttempt->user_id = $user_id;
+                            $completeAttempt->credit_id = $creditID;
+                            $completeAttempt->status = 1;
+                            $completeAttempt->completed_at = Carbon::now();
+                            $completeAttempt->created_at = Carbon::now();
+                            $completeAttempt->save();
+                          }
+                       
+                          /////////////////////////////////////////////////
+
+
                             ///////////////////////////////////
                     // $pdfReportData = generateReportData($creditID);
                     $getUserID = QuizCredit::where('id',$creditID)->first();
                     $userID = $getUserID->user_id;
-                    $getUserName = EndUser::where('id',$userID)->first();
-                    $userName = $getUserName->name;
-                    $userPhone = $getUserName->phone;
-                    $encryptedCreditId = Crypt::encrypt($creditID);
-                    $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
+                    // $getUserName = EndUser::where('id',$userID)->first();
+                    // $userName = $getUserName->name;
+                    // $userPhone = $getUserName->phone;
+                    // $encryptedCreditId = Crypt::encrypt($creditID);
+                    // $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
                 
-                    // $pdf = new Dompdf();
-                    // $storePath = asset("assets/reports/report_user_$userID.pdf");
-                    // $storeFile = "report_user_$userID.pdf";
-                    // $pdf->loadHtml(view('admin.users.generateReport2',["data" => $pdfReportData]));
-                    // $pdf->set_option('chroot',public_path());
-                    // $pdf->set_option('isJavascriptEnabled',true);
-                    // $pdf->setPaper('A4', 'portrait');
-                    // $pdf->render();
-                    // file_put_contents("assets/reports/report_user_$userID.pdf",$pdf->output());
-                    $variables = [
-                        '1' => $userName,
-                        '2' => $customURL,
-                       ];
+
+                    // $variables = [
+                    //     '1' => $userName,
+                    //     '2' => $customURL,
+                    //    ];
                  
-                        if(env('APP_ENV') == 'local'){
-                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
-                        }
-                        else{
-                            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
-                        }
+                    //     if(env('APP_ENV') == 'local'){
+                    //         $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                    //     }
+                    //     else{
+                    //         $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+                    //     }
                     ///////////////////////////////////
                         }
                         else{
@@ -6153,6 +6228,32 @@ $response_three = send_whatsapp_message($request->phone,$messages_body_three, "H
                         $check_submit_quiz_credit->completed = 1;
                         $check_submit_quiz_credit->finished = 0;
                         $check_submit_quiz_credit->update();
+
+
+
+                          /////////////////////////////////////////////////
+                        //   $checkOLD = CompleteAttempt::where('user_id',$user_id)->where('credit_id',$creditID)->first();
+                        //   if($checkOLD){
+                        //     $checkOLD->user_id = $user_id;
+                        //     $checkOLD->credit_id = $creditID;
+                        //     $checkOLD->status = 0;
+                        //     $checkOLD->completed_at = Carbon::now();
+                        //     $checkOLD->updated_at = Carbon::now();
+                        //     $checkOLD->update();
+                        //   }
+                        //   else{
+                        //     $completeAttempt = new CompleteAttempt;
+                        //     $completeAttempt->user_id = $user_id;
+                        //     $completeAttempt->credit_id = $creditID;
+                        //     $completeAttempt->status = 0;
+                        //     $completeAttempt->completed_at = Carbon::now();
+                        //     $completeAttempt->created_at = Carbon::now();
+                        //     $completeAttempt->save();
+                        //   }
+                       
+                          /////////////////////////////////////////////////
+
+
                         
                            $get_unfininished_test_attempts = TestCredit::where('credit_id',$creditID)
                         ->where('finished',0)->get();

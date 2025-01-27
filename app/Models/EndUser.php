@@ -61,6 +61,11 @@ class EndUser extends Authenticatable
     }
 
 
+    public function complete_attempts()
+    {
+        return $this->hasMany(CompleteAttempt::class,'user_id');
+    }
+
 
 
 }

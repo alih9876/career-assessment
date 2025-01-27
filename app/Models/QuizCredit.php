@@ -53,6 +53,12 @@ class QuizCredit extends Model
         return $this->hasMany(TestSubmission::class,'credit_id');
     }
 
+    public function complete_attempts()
+    {
+        return $this->hasMany(CompleteAttempt::class,'credit_id');
+    }
+
+
     public function quiz()
     {
         return $this->belongsTo(Quiz::class, 'quiz_id');

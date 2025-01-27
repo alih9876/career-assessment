@@ -399,12 +399,15 @@ function send_whatsapp_message_for_report($to_phone, $sid = '', $variables = [])
                  
         );
         // return $message;
-        return $message->body;
+        // return $message->body;
+        return true;
      
     } catch(Twilio\Exceptions\RestException $ex){
+        return false;
         dd($ex);
         return $ex; }
         catch(Exception $e){
+            return false;
             dd($e);
             return $e; }
     

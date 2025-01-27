@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\ScheduleJobController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -19,6 +20,7 @@ Route::get('/', function () {
 });
 
 
+Route::get('/check_and_send_test_report',[ScheduleJobController::class,'check_and_send_test_report'])->name('check_and_send_test_report');
 
     Route::post('/loginn',[AdminDashboardController::class,'login'])->name('loginn');
     Route::post('/logout',[AdminDashboardController::class,'logout'])->name('logout');

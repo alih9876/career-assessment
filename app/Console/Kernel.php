@@ -10,15 +10,16 @@ class Kernel extends ConsoleKernel
     /**
      * Define the application's command schedule.
      */
-    protected function schedule(Schedule $schedule): void
+    protected function schedule(Schedule $schedule)
     {
+        $schedule->call('App\Http\Controllers\ScheduleJobController@check_and_send_test_report')->everyMinute();
         // $schedule->command('inspire')->hourly();
     }
 
     /**
      * Register the commands for the application.
      */
-    protected function commands(): void
+    protected function commands()
     {
         $this->load(__DIR__.'/Commands');
 
