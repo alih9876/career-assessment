@@ -34,6 +34,8 @@
                                                         <th>Id</th>
                                                         <th>User</th>
                                                         <th>Amount</th>
+                                                        <th>Month</th>
+                                                        <th>Created At</th>
                                                         <th>Created By</th>
                                                         <th>Action</th>
                                                     </tr>
@@ -174,6 +176,8 @@
                 { data: 'id', name: 'id' },
                 { data: 'user', name: 'user' },
                 { data: 'amount', name: 'amount' },
+                { data: 'month', name: 'month' },
+                { data: 'created_at', name: 'created_at' },
                 { data: 'created_by', name: 'created_by' },
                 { data: 'action', name: 'action' },
                 ],

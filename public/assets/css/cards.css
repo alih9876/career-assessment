@@ -1,0 +1,53 @@
+.stats-row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.stats-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.3s ease;
+    flex: 1;  /* This makes all cards take equal width */
+    min-width: 200px; /* Minimum width for each card */
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+}
+
+.stats-card-content {
+    display: flex;
+    justify-content: center;
+}
+
+.stats-card-text {
+    text-align: center;
+}
+
+.stats-card-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #6b46c1;
+    margin: 0;
+}
+
+.stats-card-label {
+    color: #6b7280;
+    font-size: 16px;
+    margin: 8px 0 0 0;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .stats-row {
+        flex-direction: column;
+    }
+    
+    .stats-card {
+        margin-bottom: 15px;
+    }
+}

@@ -1,6 +1,7 @@
 @extends('layouts.master')
 @section('page-css')
      <link rel="stylesheet" href="{{asset('assets/styles/vendor/datatables.min.css')}}">
+     <link rel="stylesheet" href="{{asset('assets/css/cards.css')}}">
 @endsection
 @section('main-content')
 @if(session('error'))
@@ -22,6 +23,69 @@
                 </ul>
             </div>
             <div class="separator-breadcrumb border-top"></div>
+
+
+            <div class="stats-row">
+                @if(session('user_role') == 1) <!-- sUPER aDMIN -->
+                <!-- First Card -->
+                <div class="stats-card">
+                    <div class="stats-card-content">
+                        <div class="stats-card-text">
+                            <h2 class="stats-card-value">{{ $totalSuperAdmins }}</h2>
+                            <h3 class="stats-card-label">{{ $totalSuperAdmins > 1 ? __('Super Admins') :  __('Super Admin') }}</h3>
+                        </div>
+                    </div>
+                </div>
+                @endif
+
+                @if(session('user_role') == 1) <!-- sUPER aDMIN -->
+                  <!-- Second Card -->
+                  <div class="stats-card">
+                    <div class="stats-card-content">
+                        <div class="stats-card-text">
+                            <h2 class="stats-card-value">{{ $totalAdmins }}</h2>
+                            <h3 class="stats-card-label">{{ $totalAdmins > 1 ? __('Admins') :  __('Admin') }}</h3>
+                        </div>
+                    </div>
+                </div>
+                @endif
+
+                  <!-- Third Card -->
+                <div class="stats-card">
+                    <div class="stats-card-content">
+                        <div class="stats-card-text">
+                            <h2 class="stats-card-value">{{ $totalActiveStudents }}</h2>
+                            <h3 class="stats-card-label">{{ $totalActiveStudents > 1 ? __('Active Students') :  __('Active Student') }}</h3>
+                        </div>
+                    </div>
+                </div>
+
+
+                    <!-- Four Card -->
+                    <div class="stats-card">
+                        <div class="stats-card-content">
+                            <div class="stats-card-text">
+                                <h2 class="stats-card-value">{{ $totalPendingStudents }}</h2>
+                                <h3 class="stats-card-label">{{ $totalActiveStudents > 1 ? __('Registered Pending Students') : __('Registered Pending Student') }}</h3>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                     <!-- Four Card -->
+                     <div class="stats-card">
+                        <div class="stats-card-content">
+                            <div class="stats-card-text">
+                                <h2 class="stats-card-value">{{ 'Rs. '.$totalAmount }}</h2>
+                                <h3 class="stats-card-label">{{ \Carbon\Carbon::create()->month($currentMonth)->format('F').__(' Total Payments') }}</h3>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+            </div>
 
 
 
@@ -116,6 +180,8 @@
                                             <th scope="col">#</th>
                                             <th scope="col">User</th>
                                             <th scope="col">Amount</th>
+                                            <th scope="col">Month</th>
+                                            <th scope="col">Created At</th>
                                             <th scope="col">Created By</th>
                                             <th scope="col">Action</th>
                                         </tr>
@@ -129,6 +195,8 @@
                                             <th scope="row">{{++$i}}</th>
                                             <td>{{$payment->user?->name}}</td>
                                             <td>{{$payment->total_amount}}</td>
+                                            <td>{{\Carbon\Carbon::parse($payment->created_at)->format('F')}}</td>
+                                            <td>{{\Carbon\Carbon::parse($payment->created_at)->format('d-m-Y')}}</td>
                                             <td>{{$payment->creator?->name}}</td>
                                             <td>
                                                 <a href="{{route('admin.payment.show',$payment->id)}}" class="text-success mr-2">

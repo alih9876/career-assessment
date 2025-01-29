@@ -138,9 +138,41 @@ class AdminDashboardController extends Controller
         $payments = Payment::whereIn('user_id',$userIDs)->orderBy('id','desc')->limit(10)->get();  
         $credits = QuizCredit::whereIn('user_id',$userIDs)->orderBy('id','desc')->limit(10)->get();  
         $settings = SiteConfig::orderBy('id','desc')->limit(10)->get(); 
+        $currentMonth = Carbon::now()->month;
+        if(session()->has('user')) {
+          
+      
+            $us = session('user');
+            $userRole = session('user_role');
+            if($userRole == 1) { // Super Admin
+                $totalSuperAdmins = User::where('role',1)->count();
+                $totalAdmins = User::where('role',2)->count();
+                $totalActiveStudents = EndUser::where('is_paid',1)->count();
+                $totalPendingStudents = EndUser::where('is_paid',0)->count();
+                $totalAmount = Payment::where('month', $currentMonth)->sum('total_amount');
+            }
+            else{       // Admin
+                $userIDsList = array();
 
+                $totalSuperAdmins = 0;
+                $totalAdmins = User::where('role',1)->count();
+
+                $userCityID = session('user_city_id');
+                $usersList = EndUser::where('city_id',$userCityID)->orderBy('id','desc')->get(); 
+                if(!$usersList->isEmpty()){
+                    foreach ($usersList as $key => $value) {
+                        $userIDsList[] = $value->id;
+                    }
+                    $userIDsList = array_unique($userIDsList);
+                }
+
+                $totalActiveStudents = EndUser::whereIn('id',$userIDsList)->where('is_paid',1)->count();
+                $totalPendingStudents = EndUser::whereIn('id',$userIDsList)->where('is_paid',0)->count();
+                $totalAmount = Payment::whereIn('id',$userIDsList)->where('month', $currentMonth)->sum('total_amount');
+            }
+        }
   
-        return view('admin.dashboard',compact('site_config_settings','users','settings','payments','credits'));
+        return view('admin.dashboard',compact('site_config_settings','currentMonth','totalAmount','totalPendingStudents','totalActiveStudents','users','totalSuperAdmins','totalAdmins','settings','payments','credits'));
     }
 
 
@@ -705,6 +737,20 @@ public function ajaxListSettings($id = null){
             <div>
             ';
         })
+        ->addColumn('month', function(Payment $payment){
+            // return '<div style="color:black">
+            // '.$payment->month.'
+            // <div>
+            // ';
+            return '<div style="color:black">'.\Carbon\Carbon::parse($payment->created_at)->format('F').'<div>'; // January
+        })
+        ->addColumn('created_at', function(Payment $payment){
+            // return '<div style="color:black">
+            // '.$payment->created_at.'
+            // <div>
+            // ';
+            return '<div style="color:black">'.\Carbon\Carbon::parse($payment->created_at)->format('d-m-Y').'<div>'; // 29-01-2025
+        })
         ->addColumn('created_by', function(Payment $payment){
             return '<div style="color:black">
             '.$payment->creator->name.'
@@ -719,7 +765,7 @@ public function ajaxListSettings($id = null){
         <div>';  
         })
     
-        ->rawColumns(['action','user','amount','created_by'])
+        ->rawColumns(['action','user','amount','month','created_at','created_by'])
     
         
         ->make(true);
@@ -1258,6 +1304,7 @@ public function storeCredit(Request $request){
         }
     
     }
+   
     $selected_quiz = $request->selected_quiz;
     if($selected_quiz == null || empty($selected_quiz)){
         return redirect('/admin/user/assign_credit/'.$end_user_id)->with('message', 'Please Select Quiz For Credit!');
@@ -1279,10 +1326,11 @@ public function storeCredit(Request $request){
     }
     $created_by = Auth::id();
  
+    
     $credit = QuizCredit::create([
         'user_id'  => $end_user_id,
         // 'used' => 0,
-        // 'free'  => $free_credit,
+        'free'  => $free_credit,
         'created_at'=>Carbon::now(),
         'created_by'=>$created_by,
     ]);
@@ -1316,6 +1364,7 @@ public function storeCredit(Request $request){
             'total_amount' => $updated_amount,
             'created_by'=>$created_by,
             'created_at'=>Carbon::now(),
+            'month'  => Carbon::now()->month, // Extracting month number
         ]);
     }
     $check_user = EndUser::where('id',$end_user_id)->first();

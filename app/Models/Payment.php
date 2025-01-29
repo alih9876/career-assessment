@@ -15,6 +15,7 @@ class Payment extends Model
         'receipt_file',
         'created_by',
         'created_at',
+        'month',
         'updated_at'
     ];
 
