@@ -72,7 +72,7 @@ $(document).ready(function () {
             }, {
                 name: 'Offline',
                 data: [45000, 82000, 35000, 93000, 71000, 89000, 49000, 91000, 80200, 86000, 35000, 40050],
-                label: { show: false, color: '#639' },
+                label: { show: false, color: '#167bb7' },
                 type: 'bar',
                 color: '#7569b3',
                 smooth: true,
@@ -179,7 +179,7 @@ $(document).ready(function () {
                 type: 'line',
                 showSymbol: true,
                 smooth: true,
-                color: '#639',
+                color: '#167bb7',
                 lineStyle: {
                     opacity: 1,
                     width: 2
@@ -1318,7 +1318,7 @@ $(document).ready(function () {
                 data: ['1 Dec', '2 Dec', '3 Dec', '4 Dec', '5 Dec', '6 Dec', '7 Dec', '8 Dec', '9 Dec', '10 Dec', '11 Dec', '12 Dec', '13 Dec', '14 Dec', '15 Dec', '16 Dec', '17 Dec', '18 Dec', '19 Dec', '20 Dec', '21 Dec', '22 Dec', '23 Dec', '24 Dec', '25 Dec', '26 Dec', '27 Dec', '28 Dec', '29 Dec', '30 Dec', '31 Dec'],
                 axisLabel: {
                     show: true,
-                    color: '#639',
+                    color: '#167bb7',
                     interval: 5,
                     inside: false,
                     align: 'center'
@@ -1360,17 +1360,17 @@ $(document).ready(function () {
                 smooth: true,
                 showSymbol: false,
                 itemStyle: {
-                    borderColor: '#639',
-                    color: ['#639']
+                    borderColor: '#167bb7',
+                    color: ['#167bb7']
                 },
                 lineStyle: {
                     opacity: 1,
                     width: 1,
-                    color: ['#639']
+                    color: ['#167bb7']
                 },
                 areaStyle: {
                     opacity: 1,
-                    color: ['#639']
+                    color: ['#167bb7']
                 }
             }]
         });
@@ -1463,7 +1463,7 @@ $(document).ready(function () {
                 bottom: '3%',
                 containLabel: true
             },
-            color: ['#639', '#63845', '#ebcb37', '#a1b968', '#0d94bc', '#135bba'],
+            color: ['#167bb7', '#63845', '#ebcb37', '#a1b968', '#0d94bc', '#135bba'],
 
             tooltip: {
                 trigger: 'item',

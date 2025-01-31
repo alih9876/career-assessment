@@ -124,7 +124,7 @@ $(document).ready(function () {
                 shade: 'light',
                 type: "horizontal",
                 shadeIntensity: 0.25,
-                gradientToColors: '#639',
+                gradientToColors: '#167bb7',
                 inverseColors: true,
                 opacityFrom: 1,
                 opacityTo: 1,

@@ -74,7 +74,7 @@ $(document).ready(function () {
             }, {
                 name: 'Offline',
                 data: [45000, 82000, 35000, 93000, 71000, 89000, 49000, 91000, 80200, 86000, 35000, 40050],
-                label: { show: false, color: '#639' },
+                label: { show: false, color: '#167bb7' },
                 type: 'bar',
                 color: '#7569b3',
                 smooth: true,

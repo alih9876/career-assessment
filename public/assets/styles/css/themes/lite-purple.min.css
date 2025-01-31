@@ -4557,7 +4557,7 @@
 :root {
     --blue: #003473;
     --indigo: #3f51b5;
-    --purple: #639;
+    --purple: #167bb7;
     --pink: #cb3066;
     --red: #f44336;
     --orange: #e97d23;
@@ -4568,7 +4568,7 @@
     --white: #fff;
     --gray: #70657b;
     --gray-dark: #52495a;
-    --primary: #639;
+    --primary: #167bb7;
     --secondary: #52495a;
     --success: #4caf50;
     --info: #003473;
@@ -4738,7 +4738,7 @@ sup {
 }
 
 a {
-    color: #639;
+    color: #167bb7;
     text-decoration: none;
     background-color: transparent;
     -webkit-text-decoration-skip: objects
@@ -7089,40 +7089,40 @@ fieldset:disabled a.btn {
 }
 .btn-primary {
     color: #fff;
-    background-color: #639;
-    border-color: #639
+    background-color: #167bb7;
+    border-color: #167bb7
 }
 
 .btn-primary:hover {
     color: #fff;
     background-color: #53297c;
-    border-color: #4d2673
+    border-color: #167bb7
 }
 
 .btn-primary.focus,
 .btn-primary:focus {
-    box-shadow: 0 0 0 .2rem rgba(102, 51, 153, .5)
+    box-shadow: 0 0 0 .2rem #167bb73b
 }
 
 .btn-primary.disabled,
 .btn-primary:disabled {
     color: #fff;
-    background-color: #639;
-    border-color: #639
+    background-color: #167bb7;
+    border-color: #167bb7
 }
 
 .btn-primary:not(:disabled):not(.disabled).active,
 .btn-primary:not(:disabled):not(.disabled):active,
 .show>.btn-primary.dropdown-toggle {
     color: #fff;
-    background-color: #4d2673;
-    border-color: #462369
+    background-color: #167bb7;
+    border-color: #167bb7
 }
 
 .btn-primary:not(:disabled):not(.disabled).active:focus,
 .btn-primary:not(:disabled):not(.disabled):active:focus,
 .show>.btn-primary.dropdown-toggle:focus {
-    box-shadow: 0 0 0 .2rem rgba(102, 51, 153, .5)
+    box-shadow: 0 0 0 .2rem #167bb73b
 }
 
 .btn-secondary {
@@ -7734,26 +7734,26 @@ fieldset:disabled a.btn {
 }
 
 .btn-outline-primary {
-    color: #639;
+    color: #167bb7;
     background-color: transparent;
     background-image: none;
-    border-color: #639
+    border-color: #167bb7
 }
 
 .btn-outline-primary:hover {
     color: #fff;
-    background-color: #639;
-    border-color: #639
+    background-color: #167bb7;
+    border-color: #167bb7
 }
 
 .btn-outline-primary.focus,
 .btn-outline-primary:focus {
-    box-shadow: 0 0 0 .2rem rgba(102, 51, 153, .5)
+    box-shadow: 0 0 0 .2rem #167bb73b
 }
 
 .btn-outline-primary.disabled,
 .btn-outline-primary:disabled {
-    color: #639;
+    color: #167bb7;
     background-color: transparent
 }
 
@@ -7761,14 +7761,14 @@ fieldset:disabled a.btn {
 .btn-outline-primary:not(:disabled):not(.disabled):active,
 .show>.btn-outline-primary.dropdown-toggle {
     color: #fff;
-    background-color: #639;
-    border-color: #639
+    background-color: #167bb7;
+    border-color: #167bb7
 }
 
 .btn-outline-primary:not(:disabled):not(.disabled).active:focus,
 .btn-outline-primary:not(:disabled):not(.disabled):active:focus,
 .show>.btn-outline-primary.dropdown-toggle:focus {
-    box-shadow: 0 0 0 .2rem rgba(102, 51, 153, .5)
+    box-shadow: 0 0 0 .2rem #167bb73b
 }
 
 .btn-outline-secondary {
@@ -8381,7 +8381,7 @@ fieldset:disabled a.btn {
 
 .btn-link {
     font-weight: 400;
-    color: #639;
+    color: #167bb7;
     background-color: transparent
 }
 
@@ -8640,7 +8640,7 @@ input[type=submit].btn-block {
 .dropdown-item:active {
     color: #fff;
     text-decoration: none;
-    background-color: #639
+    background-color: #167bb7
 }
 
 .dropdown-item.disabled,
@@ -8983,7 +8983,7 @@ input[type=submit].btn-block {
 
 .custom-control-input:checked~.custom-control-label:before {
     color: #fff;
-    background-color: #639
+    background-color: #167bb7
 }
 
 .custom-control-input:focus~.custom-control-label:before {
@@ -9039,7 +9039,7 @@ input[type=submit].btn-block {
 }
 
 .custom-checkbox .custom-control-input:checked~.custom-control-label:before {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .custom-checkbox .custom-control-input:checked~.custom-control-label:after {
@@ -9047,7 +9047,7 @@ input[type=submit].btn-block {
 }
 
 .custom-checkbox .custom-control-input:indeterminate~.custom-control-label:before {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .custom-checkbox .custom-control-input:indeterminate~.custom-control-label:after {
@@ -9067,7 +9067,7 @@ input[type=submit].btn-block {
 }
 
 .custom-radio .custom-control-input:checked~.custom-control-label:before {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .custom-radio .custom-control-input:checked~.custom-control-label:after {
@@ -9233,7 +9233,7 @@ input[type=submit].btn-block {
     width: 1rem;
     height: 1rem;
     margin-top: -.25rem;
-    background-color: #639;
+    background-color: #167bb7;
     border: 0;
     border-radius: 1rem;
     transition: background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
@@ -9264,7 +9264,7 @@ input[type=submit].btn-block {
 .custom-range::-moz-range-thumb {
     width: 1rem;
     height: 1rem;
-    background-color: #639;
+    background-color: #167bb7;
     border: 0;
     border-radius: 1rem;
     transition: background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
@@ -9298,7 +9298,7 @@ input[type=submit].btn-block {
     margin-top: 0;
     margin-right: .2rem;
     margin-left: .2rem;
-    background-color: #639;
+    background-color: #167bb7;
     border: 0;
     border-radius: 1rem;
     transition: background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
@@ -9417,7 +9417,7 @@ input[type=submit].btn-block {
 .nav-pills .nav-link.active,
 .nav-pills .show>.nav-link {
     color: #fff;
-    background-color: #639
+    background-color: #167bb7
 }
 
 .nav-fill .nav-item {
@@ -10129,7 +10129,7 @@ input[type=submit].btn-block {
     padding: .5rem .75rem;
     margin-left: -1px;
     line-height: 1.25;
-    color: #639;
+    color: #167bb7;
     background-color: #fff;
     border: 1px solid #dee2e6
 }
@@ -10166,8 +10166,8 @@ input[type=submit].btn-block {
 .page-item.active .page-link {
     z-index: 1;
     color: #fff;
-    background-color: #639;
-    border-color: #639
+    background-color: #167bb7;
+    border-color: #167bb7
 }
 
 .page-item.disabled .page-link {
@@ -10268,14 +10268,14 @@ div.dataTables_wrapper div.dataTables_filter input {
 
 .badge-primary {
     color: #fff;
-    background-color: #639
+    background-color: #167bb7
 }
 
 .badge-primary[href]:focus,
 .badge-primary[href]:hover {
     color: #fff;
     text-decoration: none;
-    background-color: #4d2673
+    background-color: #167bb7
 }
 
 .badge-secondary {
@@ -10791,7 +10791,7 @@ div.dataTables_wrapper div.dataTables_filter input {
     color: #fff;
     text-align: center;
     white-space: nowrap;
-    background-color: #639;
+    background-color: #167bb7;
     transition: width .6s ease
 }
 
@@ -10880,8 +10880,8 @@ div.dataTables_wrapper div.dataTables_filter input {
 .list-group-item.active {
     z-index: 2;
     color: #fff;
-    background-color: #639;
-    border-color: #639
+    background-color: #167bb7;
+    border-color: #167bb7
 }
 
 .list-group-flush .list-group-item {
@@ -12012,14 +12012,14 @@ button.close {
 }
 
 .bg-primary {
-    background-color: #639 !important
+    background-color: #167bb7 !important
 }
 
 a.bg-primary:focus,
 a.bg-primary:hover,
 button.bg-primary:focus,
 button.bg-primary:hover {
-    background-color: #4d2673 !important
+    background-color: #167bb7 !important
 }
 
 .bg-secondary {
@@ -12247,7 +12247,7 @@ button.bg-gray-900:hover {
 }
 
 .border-primary {
-    border-color: #639 !important
+    border-color: #167bb7 !important
 }
 
 .border-secondary {
@@ -15190,12 +15190,12 @@ button.bg-gray-900:hover {
 }
 
 .text-primary {
-    color: #639 !important
+    color: #167bb7 !important
 }
 
 a.text-primary:focus,
 a.text-primary:hover {
-    color: #4d2673 !important
+    color: #167bb7 !important
 }
 
 .text-secondary {
@@ -16347,17 +16347,17 @@ a.text-gray-900:hover {
 
 .gradient-purple-indigo,
 .sidebar-gradient-purple-indigo .sidebar-left {
-    background-color: #639;
-    background-image: -o-linear-gradient(-154deg, #639 0, #33214b 100%);
-    background: linear-gradient(-154deg, #639, #33214b);
+    background-color: #167bb7;
+    background-image: -o-linear-gradient(-154deg, #167bb7 0, #33214b 100%);
+    background: linear-gradient(-154deg, #167bb7, #33214b);
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="$from", endColorstr="$to", GradientType=1)
 }
 
 .btn.gradient-purple-indigo.active,
 .btn.gradient-purple-indigo:active {
-    background-color: #639;
-    background-image: -o-linear-gradient(-90deg, #639 0, #33214b 100%);
-    background: linear-gradient(-90deg, #639, #33214b);
+    background-color: #167bb7;
+    background-image: -o-linear-gradient(-90deg, #167bb7 0, #33214b 100%);
+    background: linear-gradient(-90deg, #167bb7, #33214b);
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="$from", endColorstr="$to", GradientType=1)
 }
 
@@ -16431,7 +16431,7 @@ a.text-gray-900:hover {
 
 .purple,
 .sidebar-purple .sidebar-left {
-    background: #639
+    background: #167bb7
 }
 
 .pink,
@@ -16680,7 +16680,7 @@ a.text-gray-900:hover {
 }
 
 .purple-500 {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .text-purple-500 {
@@ -16688,7 +16688,7 @@ a.text-gray-900:hover {
 }
 
 .purple-600 {
-    background-color: #4d2673
+    background-color: #167bb7
 }
 
 .text-purple-600 {
@@ -21911,7 +21911,7 @@ a.typo_link:after {
 }
 
 a.typo_link.text-primary:after {
-    background-color: #639
+    background-color: #167bb7
 }
 
 a.typo_link.text-secondary:after {
@@ -22385,7 +22385,7 @@ a.typo_link.text-gray-900:after {
 }
 
 .layout-sidebar-compact .sidebar-left-secondary .childNav li.nav-item a.open {
-    color: #639;
+    color: #167bb7;
     background: #eee
 }
 
@@ -22803,7 +22803,7 @@ a.typo_link.text-gray-900:after {
 
 .layout-sidebar-large .sidebar-left .navigation-left .nav-item.active,
 .layout-sidebar-large .sidebar-left .navigation-left .nav-item.active .nav-item-hold {
-    color: #639
+    color: #167bb7
 }
 
 .layout-sidebar-large .sidebar-left .navigation-left .nav-item .nav-item-hold {
@@ -22843,7 +22843,7 @@ a.typo_link.text-gray-900:after {
     height: 0;
     right: 0;
     bottom: 0;
-    border-color: transparent transparent #639;
+    border-color: transparent transparent #167bb7;
     border-style: solid;
     border-width: 0 0 30px 30px
 }
@@ -22891,7 +22891,7 @@ a.typo_link.text-gray-900:after {
 }
 
 .layout-sidebar-large .sidebar-left-secondary .childNav li.nav-item a.open {
-    color: #639
+    color: #167bb7
 }
 
 .layout-sidebar-large .sidebar-left-secondary .childNav li.nav-item a .nav-icon {
@@ -23783,7 +23783,7 @@ ul.metismenu {
 
 .Ul_li--hover:before {
     content: "";
-    background-color: #639;
+    background-color: #167bb7;
     position: absolute;
     height: 36px;
     width: 225px;
@@ -23869,7 +23869,7 @@ ul.metismenu {
 
 [dir=rtl] .Ul_li--hover:before {
     content: "";
-    background-color: #639;
+    background-color: #167bb7;
     position: absolute;
     height: 36px;
     width: 225px;
@@ -24033,7 +24033,7 @@ ul.metismenu {
 }
 
 .app-admin-wrap.sidebar-compact-onhover .sidebar-compact-switch {
-    background: #639
+    background: #167bb7
 }
 
 .app-admin-wrap.sidebar-compact-onhover .sidebar-compact-switch span {
@@ -24089,7 +24089,7 @@ ul.metismenu {
     padding: 0 12px 0 24px;
     border-radius: 0 35px 35px 0;
     margin-right: 16px;
-    background-color: #639;
+    background-color: #167bb7;
     color: #fff !important
 }
 
@@ -24133,7 +24133,7 @@ ul.metismenu {
 }
 
 .border-bottom-primary {
-    border-bottom: 1px solid #639
+    border-bottom: 1px solid #167bb7
 }
 
 .border-bottom-secondary {
@@ -24201,7 +24201,7 @@ ul.metismenu {
 }
 
 .border-bottom-dotted-primary {
-    border-bottom: 1px dotted #639
+    border-bottom: 1px dotted #167bb7
 }
 
 .border-bottom-dotted-secondary {
@@ -24334,7 +24334,7 @@ ul.metismenu {
 
 .card-icon .lead,
 .card-icon [class^=i-] {
-    color: #639
+    color: #167bb7
 }
 
 .card-icon-big .card-body {
@@ -24451,7 +24451,7 @@ ul.metismenu {
 .card-ecommerce-1 .card-body [class^=i-] {
     display: block;
     font-size: 78px;
-    color: #639
+    color: #167bb7
 }
 
 .card-ecommerce-2 .row {
@@ -24672,8 +24672,8 @@ html [type=button] {
 
 .btn.btn-outline-light.btn-svg.active,
 .btn.btn-outline-light.btn-svg:hover {
-    background: #639;
-    border-color: #639
+    background: #167bb7;
+    border-color: #167bb7
 }
 
 .btn.btn-outline-light.btn-svg.active svg,
@@ -24691,7 +24691,7 @@ html [type=button] {
 
 .btn-outline-primary,
 .btn-primary {
-    border-color: #639
+    border-color: #167bb7
 }
 
 .btn-outline-primary .btn-spinner,
@@ -24702,25 +24702,25 @@ html [type=button] {
 
 .btn-outline-primary:hover,
 .btn-primary:hover {
-    background: #639;
-    box-shadow: 0 8px 25px -8px #639;
-    border-color: #639
+    background: #167bb7;
+    box-shadow: 0 8px 25px -8px #167bb7;
+    border-color: #167bb7
 }
 
 .btn-outline-primary:focus,
 .btn-primary:focus {
     box-shadow: none;
-    box-shadow: 0 8px 25px -8px #639
+    box-shadow: 0 8px 25px -8px #167bb7
 }
 
 .btn-raised.btn-raised-primary {
-    background: #639;
+    background: #167bb7;
     box-shadow: 0 4px 6px rgba(102, 51, 153, .11), 0 1px 3px rgba(102, 51, 153, .08)
 }
 
 @-webkit-keyframes btn-glow-primary {
     0% {
-        box-shadow: 0 0 0 .4em #4d2673, 0 0 0 .1em #4d2673;
+        box-shadow: 0 0 0 .4em #167bb7, 0 0 0 .1em #167bb7;
         -webkit-transform: rotate(1turn);
         transform: rotate(1turn)
     }
@@ -24730,13 +24730,13 @@ html [type=button] {
     }
 
     to {
-        box-shadow: 0 0 0 .4em #4d2673, 0 0 0 3.6em transparent
+        box-shadow: 0 0 0 .4em #167bb7, 0 0 0 3.6em transparent
     }
 }
 
 @keyframes btn-glow-primary {
     0% {
-        box-shadow: 0 0 0 .4em #4d2673, 0 0 0 .1em #4d2673;
+        box-shadow: 0 0 0 .4em #167bb7, 0 0 0 .1em #167bb7;
         -webkit-transform: rotate(1turn);
         transform: rotate(1turn)
     }
@@ -24746,7 +24746,7 @@ html [type=button] {
     }
 
     to {
-        box-shadow: 0 0 0 .4em #4d2673, 0 0 0 3.6em transparent
+        box-shadow: 0 0 0 .4em #167bb7, 0 0 0 3.6em transparent
     }
 }
 
@@ -25855,7 +25855,7 @@ html [type=button] {
 }
 
 .nav-tabs .nav-item .nav-link.active {
-    border-bottom: 2px solid #639
+    border-bottom: 2px solid #167bb7
 }
 
 .nav-tabs .nav-item .dropdown-toggle:after {
@@ -25919,7 +25919,7 @@ ngb-tabset.p-0 .tab-content {
 }
 
 .menu-icon-grid>a:hover {
-    background: #639;
+    background: #167bb7;
     color: #fff
 }
 
@@ -25939,7 +25939,7 @@ ngb-tabset.p-0 .tab-content {
 }
 
 .mega-menu .dropdown-menu .bg-img {
-    background: linear-gradient(90deg, #639, #003473)
+    background: linear-gradient(90deg, #167bb7, #003473)
 }
 
 .mega-menu .dropdown-menu .bg-img,
@@ -25962,7 +25962,7 @@ ngb-tabset.p-0 .tab-content {
 }
 
 .mega-menu .dropdown-menu ul.links li a:hover {
-    color: #639
+    color: #167bb7
 }
 
 .widget_dropdown .dropdown-menu {
@@ -26071,7 +26071,7 @@ select.form-control {
 
 .checkbox input:checked~.checkmark,
 .radio input:checked~.checkmark {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .checkbox input:checked~.checkmark:after,
@@ -26114,7 +26114,7 @@ select.form-control {
 }
 
 .checkbox-primary input:checked~.checkmark {
-    background-color: #639 !important
+    background-color: #167bb7 !important
 }
 
 .checkbox-secondary input:checked~.checkmark {
@@ -26191,11 +26191,11 @@ select.form-control {
 
 .checkbox-outline-primary .checkmark {
     background: #fff;
-    border: 1px solid #639
+    border: 1px solid #167bb7
 }
 
 .checkbox-outline-primary .checkmark:after {
-    border-color: #639
+    border-color: #167bb7
 }
 
 .checkbox-outline-secondary:hover input~.checkmark {
@@ -26485,7 +26485,7 @@ select.form-control {
     background-color: #3DB4E7
 }
 .radio-primary input:checked~.checkmark {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .radio-secondary input:checked~.checkmark {
@@ -26562,12 +26562,12 @@ select.form-control {
 
 .radio-outline-primary .checkmark {
     background: #fff;
-    border: 1px solid #639
+    border: 1px solid #167bb7
 }
 
 .radio-outline-primary .checkmark:after {
     border: 0;
-    background: #639
+    background: #167bb7
 }
 
 .radio-outline-secondary:hover input~.checkmark {
@@ -26904,11 +26904,11 @@ select.form-control {
 }
 
 .switch input:checked+.slider {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .switch input:focus+.slider {
-    box-shadow: 0 0 1px #639
+    box-shadow: 0 0 1px #167bb7
 }
 
 .switch input:checked+.slider:before {
@@ -26917,11 +26917,11 @@ select.form-control {
 }
 
 .switch-primary input:checked+.slider {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .switch-primary input:focus+.slider {
-    box-shadow: 0 0 1px #639
+    box-shadow: 0 0 1px #167bb7
 }
 
 .switch-secondary input:checked+.slider {
@@ -27810,12 +27810,12 @@ select.form-control {
 }
 
 .spinner-primary {
-    background: #639;
-    background: linear-gradient(90deg, #639 10%, rgba(67, 236, 76, 0) 42%)
+    background: #167bb7;
+    background: linear-gradient(90deg, #167bb7 10%, rgba(67, 236, 76, 0) 42%)
 }
 
 .spinner-primary:before {
-    background: #639
+    background: #167bb7
 }
 
 .spinner-secondary {
@@ -28002,7 +28002,7 @@ select.form-control {
 }
 
 .spinner-bubble-primary {
-    color: #639
+    color: #167bb7
 }
 
 .spinner-bubble-secondary {
@@ -28166,7 +28166,7 @@ select.form-control {
 }
 
 .loader-bubble-primary {
-    color: #639
+    color: #167bb7
 }
 
 .loader-bubble-secondary {
@@ -28318,12 +28318,12 @@ select.form-control {
 }
 
 .swal2-container .swal2-styled:not(.swal2-cancel) {
-    background: #639 !important;
+    background: #167bb7 !important;
     outline: none
 }
 
 .swal2-container .swal2-styled:not(.swal2-cancel):focus {
-    box-shadow: 0 0 0 .2rem rgba(102, 51, 153, .5)
+    box-shadow: 0 0 0 .2rem #167bb73b
 }
 
 .sidebar-container {
@@ -28383,8 +28383,8 @@ img-cropper input[type=file] {
 
 .badge-outline-primary {
     background: unset;
-    border: 1px solid #639;
-    color: #639
+    border: 1px solid #167bb7;
+    color: #167bb7
 }
 
 .badge-outline-secondary {
@@ -28495,7 +28495,7 @@ img-cropper input[type=file] {
 }
 
 .ul-badge-pill-primary {
-    background: #639
+    background: #167bb7
 }
 
 .ul-badge-pill-primary,
@@ -28653,7 +28653,7 @@ img-cropper input[type=file] {
 }
 
 .badge-round-primary {
-    background: #639;
+    background: #167bb7;
     height: 25px;
     justify-content: center
 }
@@ -29312,7 +29312,7 @@ img-cropper input[type=file] {
 }
 
 .badge-dot-primary {
-    background-color: #639
+    background-color: #167bb7
 }
 
 .badge-dot-primary,
@@ -29458,8 +29458,8 @@ img-cropper input[type=file] {
 
 .outline-round-primary {
     border-radius: 50%;
-    border: 1px solid #639;
-    color: #639
+    border: 1px solid #167bb7;
+    color: #167bb7
 }
 
 .outline-round-primary,
@@ -29636,7 +29636,7 @@ img-cropper input[type=file] {
 }
 
 .badge-square-primary {
-    background: #639;
+    background: #167bb7;
     border-radius: 20%;
     width: 25px;
     height: 25px;
@@ -30070,7 +30070,7 @@ img-cropper input[type=file] {
 
 .badge-round.badge-round-opacity-primary {
     background: #ccb3e6;
-    color: #639
+    color: #167bb7
 }
 
 .badge-round.badge-round-opacity-secondary {
@@ -30163,7 +30163,7 @@ img-cropper input[type=file] {
 
 .badge-square.badge-square-opacity-primary {
     background: #ccb3e6;
-    color: #639
+    color: #167bb7
 }
 
 .badge-square.badge-square-opacity-secondary {
@@ -30277,7 +30277,7 @@ ngb-rating .half {
 }
 
 .rating-primary {
-    color: #639
+    color: #167bb7
 }
 
 .rating-primary .star {
@@ -30286,7 +30286,7 @@ ngb-rating .half {
 
 .rating-primary .full,
 .rating-primary .half {
-    color: #639
+    color: #167bb7
 }
 
 .rating-secondary {
@@ -30575,7 +30575,7 @@ ngb-rating .half {
 }
 
 .tag {
-    background: none repeat scroll 0 0 #639;
+    background: none repeat scroll 0 0 #167bb7;
     border-radius: 2px;
     color: #fff;
     cursor: default;
@@ -30652,7 +30652,7 @@ ngb-rating .half {
 
 .customizer .handle,
 .customizer .handle:hover {
-    background: #639;
+    background: #167bb7;
     color: #fff
 }
 
@@ -30698,12 +30698,12 @@ ngb-rating .half {
     line-height: 24px;
     width: 32px;
     color: #fff;
-    background: #639;
+    background: #167bb7;
     border-radius: 0 0 0 6px
 }
 
 .customizer .customizer-body .layouts .layout-box.active {
-    border: 1px solid #639
+    border: 1px solid #167bb7
 }
 
 .customizer .customizer-body .layouts .layout-box.active i {
@@ -30727,7 +30727,7 @@ ngb-rating .half {
 }
 
 .customizer .customizer-body .colors .color.purple {
-    background: #639
+    background: #167bb7
 }
 
 .customizer .customizer-body .colors .color.blue {
@@ -30791,7 +30791,7 @@ ngb-rating .half {
     left: -5px !important;
     top: -5px !important;
     border-radius: 50%;
-    border: 5px solid #639;
+    border: 5px solid #167bb7;
     box-shadow: none;
     cursor: pointer
 }
@@ -30813,7 +30813,7 @@ ngb-rating .half {
 }
 
 .slider-default .noUi-connect {
-    background: #639;
+    background: #167bb7;
     border-radius: 15px !important;
     box-shadow: inset 0 0 3px rgba(51, 51, 51, .45);
     transition: background .45s
@@ -30830,7 +30830,7 @@ ngb-rating .half {
 .square-default .noUi-handle {
     width: 20px !important;
     height: 20px !important;
-    border: 5px solid #639;
+    border: 5px solid #167bb7;
     box-shadow: none;
     cursor: pointer
 }
@@ -30852,18 +30852,18 @@ ngb-rating .half {
 }
 
 .square-default .noUi-connect {
-    background: #639;
+    background: #167bb7;
     border-radius: 15px !important;
     box-shadow: inset 0 0 3px rgba(51, 51, 51, .45);
     transition: background .45s
 }
 
 .slider-primary .noUi-connect {
-    background: #639
+    background: #167bb7
 }
 
 .slider-primary .noUi-handle {
-    border: 5px solid #639
+    border: 5px solid #167bb7
 }
 
 .slider-secondary .noUi-connect {
@@ -31039,7 +31039,7 @@ ngb-rating .half {
 }
 
 .circle-filled.slider-primary .noUi-handle {
-    background: #639
+    background: #167bb7
 }
 
 .circle-filled.slider-secondary .noUi-handle {
@@ -31107,7 +31107,7 @@ ngb-rating .half {
 }
 
 .square-default.slider-primary .noUi-handle {
-    background: #639
+    background: #167bb7
 }
 
 .square-default.slider-secondary .noUi-handle {
@@ -31189,7 +31189,7 @@ ngb-rating .half {
 }
 
 .toast-primary {
-    background-color: #639 !important
+    background-color: #167bb7 !important
 }
 
 .toast-secondary {
@@ -31264,13 +31264,13 @@ ngb-rating .half {
 }
 
 .nav-tabs {
-    border-bottom: 1px solid #639
+    border-bottom: 1px solid #167bb7
 }
 
 .nav-tabs .nav-item .nav-link.active {
     background: rgba(102, 51, 153, .1);
     border: 1px solid;
-    border-color: #639 #639 #fff
+    border-color: #167bb7 #167bb7 #fff
 }
 
 .dropdown-toggle:after {
@@ -31319,11 +31319,11 @@ ngb-rating .half {
     font-size: .85em;
     line-height: 1.3;
     border-radius: 3px;
-    border: 0 solid #639 !important
+    border: 0 solid #167bb7 !important
 }
 
 a.fc-day-grid-event {
-    background: #639;
+    background: #167bb7;
     padding: 5px
 }
 
@@ -32871,7 +32871,7 @@ div.tab-border {
 
 .inbox-main-sidebar-container .inbox-main-sidebar .inbox-main-nav li a.active,
 .inbox-main-sidebar-container .inbox-main-sidebar .inbox-main-nav li a:hover {
-    color: #639
+    color: #167bb7
 }
 
 .inbox-main-sidebar-container .inbox-main-sidebar .inbox-main-nav li a i {
@@ -33793,7 +33793,7 @@ div.tab-border {
     }
 
     #task-manager button.task-manager-button.navbar-toggler.text-white {
-        background: #639
+        background: #167bb7
     }
 }
 
@@ -35346,7 +35346,7 @@ span.ul-contact-detail__followers {
 }
 
 .ul-widget-app__icons a i:hover {
-    color: #639
+    color: #167bb7
 }
 
 .ul-widget-app__comment {
@@ -35411,7 +35411,7 @@ span.ul-widget-app__find-font {
     position: absolute;
     top: 4px;
     right: 10px;
-    color: #639;
+    color: #167bb7;
     bottom: 0;
     font-size: 20px
 }
@@ -35680,7 +35680,7 @@ blockquote {
     width: 280px;
     margin: 0 auto 20px;
     text-align: center;
-    background: #639;
+    background: #167bb7;
     display: flex;
     align-items: center;
     justify-content: center
@@ -35865,7 +35865,7 @@ blockquote {
 }
 
 .dark-theme .sidebar-left-secondary .childNav li.nav-item a.open {
-    color: #639;
+    color: #167bb7;
     background: #262c49
 }
 
@@ -35875,7 +35875,7 @@ blockquote {
 
 .dark-theme .sidebar-left-secondary .childNav li.nav-item a.router-link-active,
 .dark-theme .sidebar-left-secondary .childNav li.nav-item a.router-link-active .nav-icon {
-    color: #639
+    color: #167bb7
 }
 
 .dark-theme .sidebar-left-secondary .childNav li.nav-item a .nav-icon {

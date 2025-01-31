@@ -95,7 +95,7 @@ $(document).ready(function() {
         yaxis: {
             min: 0
         },
-        colors: ['#639'],
+        colors: ['#167bb7'],
         // title: {
         //     text: '$235,312',
         //     offsetX: 0,

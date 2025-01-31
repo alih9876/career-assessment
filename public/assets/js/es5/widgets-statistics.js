@@ -24,7 +24,7 @@ $(document).ready(function () {
     //     yaxis: {
     //         min: 0
     //     },
-    //     colors: ['#639'],
+    //     colors: ['#167bb7'],
 
 
     // }
@@ -228,7 +228,7 @@ $(document).ready(function () {
             name: 'approve 1',
             data: [31, 40, 28, 51, 42, 109, 100]
         }],
-        colors: ['#639', '#e97d23']
+        colors: ['#167bb7', '#e97d23']
 
     };
 

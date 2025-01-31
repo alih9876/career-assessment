@@ -1,7 +1,7 @@
 <!-- start sidebar -->
 <div class="sidebar-panel">
     <div class="gull-brand pr-3 text-center mt-4 mb-2 d-flex justify-content-center align-items-center">
-        <img class="pl-4" style="height:80px;width: 180px;" src="{{asset(settings('logo_image'))}}" alt="">
+        <img class="pl-4" style="height:80px;width: 160px;" src="{{asset(settings('logo_image'))}}" alt="">
         <!-- <span class=" item-name text-20 text-primary font-weight-700">GULL</span> -->
         <div class="sidebar-compact-switch ml-auto"><span></span></div>
 

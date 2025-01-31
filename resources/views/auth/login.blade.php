@@ -20,7 +20,7 @@
                         <div class="col-md-6">
                             <div class="p-4">
                                 <div class="auth-logo text-center mb-4">
-                                    <img style="height:55px;width:195px" src="{{asset(settings('logo_image'))}}" alt="">
+                                    <img style="height:100px;width:195px" src="{{asset(settings('logo_image'))}}" alt="">
                                 </div>
                                 <h1 class="mb-3 text-18 text-center"><b>Sign In</b></h1>
                                 <form method="POST" action="{{ route('loginn') }}">

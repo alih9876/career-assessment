@@ -182,7 +182,7 @@ $(document).ready(function () {
         datasets: [{
             label: "My First dataset",
             backgroundColor: "rgba(102, 51, 153, 0.5)",
-            borderColor: "#639",
+            borderColor: "#167bb7",
 
             pointBorderColor: "#825da7",
             pointBackgroundColor: "#825da7",
@@ -192,8 +192,8 @@ $(document).ready(function () {
         }, {
             label: "My Second dataset",
             backgroundColor: "rgba(177, 125, 230, 0.7)",
-            borderColor: "#639",
-            pointColor: "#639",
+            borderColor: "#167bb7",
+            pointColor: "#167bb7",
             pointStrokeColor: "#fff",
             pointHighlightFill: "#fff",
             pointHighlightStroke: "rgba(151,187,205,1)",
