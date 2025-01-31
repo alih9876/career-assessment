@@ -1,21 +1,21 @@
-.profile-detail .user-img{
+.profile-detail .user-img {
     width: 50px;
     height: 50px;
     border-radius: 50%;
 }
-.profile-detail .license-img{
+.profile-detail .license-img {
     width: 150px;
     height: 100px;
     border-radius: 10px;
 }
-.profile-detail .checkbox .checkmark{
+.profile-detail .checkbox .checkmark {
     border-radius: 0 !important;
 }
-.profile-detail .checkbox .checkmark{
+.profile-detail .checkbox .checkmark {
     border-radius: 0 !important;
 }
-.profile-detail .bookings-head{
-    background-color: #3DB4E7;
+.profile-detail .bookings-head {
+    background-color: #167bb7 !important;
     color: #fff;
     padding: 10px 0px;
     text-align: center;
@@ -24,10 +24,10 @@
     margin: 10px 0px;
 }
 
-.profile-detail .bookings-row{
+.profile-detail .bookings-row {
     padding: 1.25rem;
 }
-.profile-detail .bookings-row .bookings-card{
+.profile-detail .bookings-row .bookings-card {
     background: white;
     padding: 1.5rem;
     box-shadow: 0 0.5rem 1rem rgba(0 0 0 / 0.15);
@@ -36,8 +36,8 @@
     flex-direction: column;
     width: 250px;
 }
-.profile-detail .bookings-row .bookings-card .icon-bg{
-    background: #3DB4E7;
+.profile-detail .bookings-row .bookings-card .icon-bg {
+    background: #167bb7 !important;
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -46,9 +46,9 @@
     justify-content: center;
     align-items: center;
 }
-.profile-detail .bookings-row .bookings-card .icon-bg i{
+.profile-detail .bookings-row .bookings-card .icon-bg i {
     color: #fff;
 }
-.flex-col{
+.flex-col {
     flex-direction: column;
 }

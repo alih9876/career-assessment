@@ -3589,7 +3589,7 @@ a {
     -webkit-text-decoration-skip: objects;
 }
 a:hover {
-    color: #402060;
+    color: #167bb7;
     text-decoration: underline;
 }
 a:not([href]):not([tabindex]),
@@ -6214,7 +6214,7 @@ fieldset:disabled a.btn {
     background-color: transparent;
 }
 .btn-link:hover {
-    color: #402060;
+    color: #167bb7;
     background-color: transparent;
 }
 .btn-link.focus,
@@ -7700,7 +7700,7 @@ input[type="submit"].btn-block {
 }
 .page-link:hover {
     z-index: 2;
-    color: #402060;
+    color: #167bb7;
     text-decoration: none;
     background-color: #403946;
     border-color: #4d4554;
