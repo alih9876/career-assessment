@@ -164,9 +164,13 @@
                 font-size: 16px;
             }
 
-            .header-img{
+            /* .header-img{
                 width: 100vw;
                 height: 70pt;
+            } */
+            .header-img{
+                width: 30vw;
+                height: 50pt;
             }
 
             footer {
@@ -304,8 +308,10 @@
     <tr>
         <th>
             <div class="header-space">
+               
                 <header>
-                    <img style="page-break-after: always;" class="header-img" src="{{ asset('images/header.png') }}" alt="Image" >
+                    {{-- <img style="page-break-after: always;" class="header-img" src="{{ asset('images/header.png') }}" alt="Image" > --}}
+                    <img style="page-break-after: always;" class="header-img" src="{{ asset('images/IAED-01.png') }}" alt="Image" >
                 </header>
             </div>
         </th>
