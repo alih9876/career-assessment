@@ -146,10 +146,6 @@
             top: 0;
             font-size: 12pt;
             width: 100%;
-            display: flex;
-            justify-content: end;
-            align-items: center;
-            padding: 4pt;
             filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.1));
         }
 
@@ -157,8 +153,6 @@
             height: 74pt;
             top: 0;
             font-size: 12pt;
-            display: flex;
-            justify-content: center;
             position: relative;
         }
 
@@ -167,8 +161,8 @@
         }
 
         .header-img{
-            width: 18vw;
-            height: 50pt;
+            width: 100vw;
+            height: 70pt;
         }
 
         footer {
@@ -374,10 +368,7 @@
                 top: 0;
                 font-size: 12pt;
                 position: fixed;
-                width: 100%;
-                display: flex;
-                justify-content: end;
-                align-items: center;
+                width: 98% !important;
                 filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.1));
             }
 
@@ -388,9 +379,8 @@
             .header-space {
                 height: 74pt;
                 top: 0;
+                width: 100%;
                 font-size: 12pt;
-                display: flex;
-                justify-content: center;
                 position: relative;
             }
 
@@ -398,14 +388,9 @@
                 font-size: 16px;
             }
 
-            /* .header-img{
-                width: 100vw;
-                height: 70pt;
-            } */
-
             .header-img{
-                width: 12vw !important;
-                height: 50pt;
+                width: 100% !important;
+                height: 70pt !important;
             }
 
             footer {
@@ -547,8 +532,8 @@
             <th>
                 <div class="header-space">
                     <header>
-                        <!-- <img style="page-break-after: always;" class="header-img" src="{{ asset('images/header.png') }}" alt="Image" > -->
-                        <img style="page-break-after: always;" class="header-img" src="{{ asset('images/IAED-01.png') }}" alt="Image" >
+                        <img style="page-break-after: always;" class="header-img" src="{{ asset('images/header.png') }}" alt="Image" >
+                        <!-- <img style="page-break-after: always;" class="header-img" src="{{ asset('images/IAED-01.png') }}" alt="Image" > -->
                     </header>
                 </div>
             </th>
@@ -634,7 +619,7 @@
                             <li>Management Plan for Personality</li>
                         </ol>
                     </div>
-                <?php } ?>
+                <?php        } ?>
 
                 <?php if ($data['isEmotional'] && !$data['isEmotionalUnFinished']) { ?>
                     <div align="left">
@@ -651,7 +636,7 @@
                             </li>
                         </ul>
                     </div>
-                <?php } ?>
+                <?php        } ?>
 
                 <div align="left">
                     <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient Report</h2>
@@ -693,7 +678,7 @@
                                 </li>
                             </ul>
                     </div> --}}
-                <?php } ?>
+                <?php        } ?>
 
                 {{-- <div align="center">--}}
                 {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
@@ -709,47 +694,48 @@
                 <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']) { ?>
                     <div align="center">
                         <h1 style="color:#35b4ad; padding-top: 10pt">Professions According To Personality</h1><br>
-                        <?php if (!empty($data['personalityTestProfessions'])) { ?>
+                        <?php    if (!empty($data['personalityTestProfessions'])) { ?>
                             <div class="container2">
                                     <?php        
                                     foreach ($data['personalityTestProfessions'] as $key => $value) {
-                                        if ($key > 2) {
-                                            break;
-                                            }
+            if ($key > 2) {
+                break;
+                }
                                     ?>
                                     <div class="string" style="width: 50%">
                                         <img class="iconimg" src="{{asset(settings($value))}}" alt="{{settings($value)}}">
-                                        <span style="word-break: break-all;font-size: 14pt;"><?php echo $value; ?></span>
+                                        <span style="word-break: break-all;font-size: 14pt;"><?php            echo $value; ?></span>
                                     </div>
-                                    <?php }?>
+                                    <?php                }?>
                             </div>
-                        <?php } ?>
+                        <?php            } ?>
                     </div>
-                <?php } ?>
+                <?php        } ?>
                     
                 <input type="hidden" name="isEmotional" id="isEmotional" value={{$data['isEmotional']}}>
                 <?php 
                     if ($data['isEmotional']) {
-                    if ($data['isEmotional'] && !$data['isEmotionalUnFinished']) { ?>
+    if ($data['isEmotional'] && !$data['isEmotionalUnFinished']) { ?>
                     <div align="left">
                         <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Quotient - EQ</h2><br>
                     </div>
                     <div style="margin-left:1px;page-break-after: always;" align="center" id="container1"></div>
-                <?php } }  ?>
+                <?php            }
+    }  ?>
 
                 <?php if ($data['isNumerical'] || $data['isFigure'] || $data['isVisual'] || $data['isSpatial'] || $data['isThree']) { ?>
                     <div align="left">
                         <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient - IQ</h2><br>
                     </div>
                     <div style="margin-left:1px" align="center" id="container2"></div>
-                <?php } ?>
+                <?php        } ?>
 
                 <?php if ($data['isCarrier']) { ?>
                     {{-- <div align="center">
                         <h2>Professions According To Career Development and Interest</h2><br>
                     </div>
                     <hr> --}}
-                <?php } ?>
+                <?php        } ?>
 
                 {{-- <div align="center">--}}
                 {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
@@ -760,14 +746,14 @@
                         <h1 style="color:#35b4ad">1. Personality Analysis</h1>
                         <h2 align="left" style="color:#35b4ad; padding: 0 20pt">Personality Type Report</h2>
                         <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                            <?php echo nl2br($data['personalityTestContent']); ?>
+                            <?php    echo nl2br($data['personalityTestContent']); ?>
                         </div>
                     </div>
 
                     {{-- <div align="center">--}}
                     {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
                     {{-- </div>--}}
-                <?php } ?>
+                <?php        } ?>
 
                 <?php if ($data['isEmotional'] && !$data['isEmotionalUnFinished']) { ?>
                     <div style="page-break-before: always" align="center">
@@ -776,15 +762,16 @@
                     <div style="margin-left:1px" align="center" id="container3"></div>
                     <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Emotional Intelligence</h2>
                     <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                        <?php if (!empty($data['emotionalTestContent'])) {
-                            foreach ($data['emotionalTestContent'] as $key => $value) {  ?>
-                                <?php echo $key + 1 . '. ' . nl2br($value) ?>
-                        <?php } } ?>
+                        <?php    if (!empty($data['emotionalTestContent'])) {
+        foreach ($data['emotionalTestContent'] as $key => $value) {  ?>
+                                <?php            echo $key + 1 . '. ' . nl2br($value) ?>
+                        <?php                }
+        } ?>
                     </div>
                     {{-- <div align="center">--}}
                     {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
                     {{-- </div>--}}
-                <?php } ?>
+                <?php        } ?>
 
                 <?php if ($data['isNumerical'] && !$data['isNumericalUnFinished']) { ?>
                     <div style="page-break-before: always" align="center">
@@ -793,15 +780,16 @@
                     <div style="margin-left:1px" align="center" id="container4"></div>
                     <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Numerical Reasoning Ability</h2>
                     <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                        <?php if (!empty($data['numericalTestContent'])) {
-                            foreach ($data['numericalTestContent'] as $key => $value) {  ?>
-                            <?php echo $key + 1 . '. ' . nl2br($value) ?>
-                        <?php } } ?>
+                        <?php    if (!empty($data['numericalTestContent'])) {
+        foreach ($data['numericalTestContent'] as $key => $value) {  ?>
+                            <?php            echo $key + 1 . '. ' . nl2br($value) ?>
+                        <?php                }
+        } ?>
                     </div>
                     {{-- <div align="center">--}}
                     {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
                     {{-- </div>--}}
-                <?php } ?>
+                <?php        } ?>
 
                 <?php if ($data['isFigure'] && !$data['isFigureUnFinished']) { ?>
                     <div style="page-break-before: always" align="center">
@@ -810,15 +798,16 @@
                     <div style="margin-left:1px" align="center" id="container5"></div>
                     <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Figure Work Ability</h2>
                     <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                        <?php if (!empty($data['figureTestContent'])) {
-                            foreach ($data['figureTestContent'] as $key => $value) {  ?>
-                                <?php echo $key + 1 . '. ' . nl2br($value) ?>
-                        <?php } } ?>
+                        <?php    if (!empty($data['figureTestContent'])) {
+        foreach ($data['figureTestContent'] as $key => $value) {  ?>
+                                <?php            echo $key + 1 . '. ' . nl2br($value) ?>
+                        <?php                }
+        } ?>
                     </div>
                     {{-- <div align="center">--}}
                     {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
                     {{-- </div>--}}
-                <?php } ?>
+                <?php        } ?>
 
                 <?php if ($data['isVisual'] && !$data['isVisualUnFinished']) { ?>
                     <div style="page-break-before: always" align="center">
@@ -827,12 +816,13 @@
                     <div style="margin-left:1px" align="center" id="container6"></div>
                     <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Visual Reasoning Ability</h2>
                     <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                        <?php if (!empty($data['visualTestContent'])) {
-                            foreach ($data['visualTestContent'] as $key => $value) {  ?>
-                            <?php echo $key + 1 . '. ' . nl2br($value) ?>
-                        <?php } } ?>
+                        <?php    if (!empty($data['visualTestContent'])) {
+        foreach ($data['visualTestContent'] as $key => $value) {  ?>
+                            <?php            echo $key + 1 . '. ' . nl2br($value) ?>
+                        <?php                }
+        } ?>
                     </div>
-                <?php } ?>
+                <?php        } ?>
 
                 <?php if ($data['isSpatial'] && !$data['isSpatialUnFinished']) { ?>
                     <div style="page-break-before: always" align="center">
@@ -841,15 +831,16 @@
                     <div style="margin-left:1px" align="center" id="container7"></div>
                     <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Spatial Recognition Ability</h2>
                     <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                            <?php if (!empty($data['spatialTestContent'])) {
-                                foreach ($data['spatialTestContent'] as $key => $value) {  ?>
-                                <?php echo $key . '. ' . nl2br($value); ?>
-                            <?php } } ?>
+                            <?php    if (!empty($data['spatialTestContent'])) {
+        foreach ($data['spatialTestContent'] as $key => $value) {  ?>
+                                <?php            echo $key . '. ' . nl2br($value); ?>
+                            <?php                }
+        } ?>
                     </div>
                     {{-- <div align="center">--}}
                     {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
                     {{-- </div>--}}
-                <?php } ?>
+                <?php        } ?>
 
                 <?php if ($data['isThree'] && !$data['isThreeUnFinished']) { ?>
                     <div style="page-break-before: always" align="center">
@@ -859,12 +850,12 @@
                     <h2 align="left" style="color:#35b4ad; padding: 0 20pt;"><?php    echo "Management Plan for Three Dimensional/Dimensions (3-D) Ability" ?></h2>
                     <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
                         <h4>Definition of Pareidolia</h4>
-                            <?php echo nl2br($data['threeTestContent']) ?>
+                            <?php    echo nl2br($data['threeTestContent']) ?>
                     </div>
                     {{-- <div align="center">--}}
                     {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
                     {{-- </div>--}}
-                <?php } ?>
+                <?php        } ?>
             </td>
         </tr>
     </tbody>
