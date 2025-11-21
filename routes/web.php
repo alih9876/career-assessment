@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\EndUserController;
 use App\Http\Controllers\ScheduleJobController;
 /*
 |--------------------------------------------------------------------------
@@ -20,6 +21,7 @@ Route::get('/', function () {
 });
 
 
+Route::get('test_report_send', [EndUserController::class, 'testReportSend'])->name('test_report_send');
 Route::get('/check_and_send_test_report',[ScheduleJobController::class,'check_and_send_test_report'])->name('check_and_send_test_report');
 
     Route::post('/loginn',[AdminDashboardController::class,'login'])->name('loginn');

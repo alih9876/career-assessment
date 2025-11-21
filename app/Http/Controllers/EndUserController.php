@@ -36,6 +36,29 @@ class EndUserController extends Controller
         $this->excel=$excel;
     }
 
+    public function testReportSend(Request $request )
+    {
+        $encryptedCreditId = Crypt::encrypt(45);
+        $customURL = route('generate-report',['credit_id' => $encryptedCreditId]);
+     
+        $variables = [
+            '1' => 'Ali Hassan Shah',
+            '2' => $customURL,
+           ];
+           $userPhone = '+923125577435'; 
+        if(env('APP_ENV') == 'local'){
+            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+        }
+        else{
+            $response_one = send_whatsapp_message_for_report($userPhone, "HX158dd803d65de15fd4764e346edb9288", $variables);
+        }
+        if($response_one){ //Report Sent
+            echo "Report Message Sent Successfully";
+        }
+        else{
+            echo "Report Message Not Sent";
+        }
+    }
     public function testTwilio(Request $request )
     {
       
