@@ -11,7 +11,7 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     padding: 20px;
     transition: transform 0.3s ease;
-    flex: 1;  /* This makes all cards take equal width */
+    flex: 1; /* This makes all cards take equal width */
     min-width: 200px; /* Minimum width for each card */
 }
 
@@ -31,7 +31,7 @@
 .stats-card-value {
     font-size: 28px;
     font-weight: bold;
-    color: #6b46c1;
+    color: #167bb7;
     margin: 0;
 }
 
@@ -46,7 +46,7 @@
     .stats-row {
         flex-direction: column;
     }
-    
+
     .stats-card {
         margin-bottom: 15px;
     }

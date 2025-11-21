@@ -141,22 +141,246 @@
             list-style-type: decimal;
         }
 
+        header {
+            height: 74pt;
+            top: 0;
+            font-size: 12pt;
+            width: 100%;
+            filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.1));
+        }
+
+        .header-space {
+            height: 74pt;
+            top: 0;
+            font-size: 12pt;
+            position: relative;
+        }
+
+        .small_text {
+            font-size: 16px;
+        }
+
+        .header-img{
+            width: 100vw;
+            height: 70pt;
+        }
+
+        footer {
+            height: 26pt;
+            display: flex;
+            justify-content: center;
+            bottom: 0;
+            font-size: 14pt;
+            position: fixed;
+            background: #35b4ad;
+            width: 100%;
+            color: white;
+            padding-top: 4pt;
+        }
+
+        .footer-space {
+            height: 60pt;
+            bottom: 0;
+            font-size: 12pt;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .blue-div {
+            position: fixed;
+            height: 50pt;
+            width: 300pt;
+            background: #88cffc;
+            transform: skew(-23deg);
+            right: 60pt;
+            top: 0;
+        }
+
+        .dark-div {
+            position: fixed;
+            height: 24pt;
+            width: 100pt;
+            background: #5b95b9;
+            transform: skew(25deg);
+            right: 277pt;
+            top: 26pt;
+        }
+
+        .line-div {
+            position: fixed;
+            width: 36%;
+            color: white;
+            padding-top: 5.4pt;
+            padding-left: 8pt;
+            text-align: start;
+            background: #35b4ad;
+            top: 32pt;
+            height: 14pt;
+            left: 0;
+        }
+
+        .white-div {
+            position: absolute;
+            height: 15pt;
+            width: 16pt;
+            background: white;
+            right: -7pt;
+            top: -0.4pt;
+            transform: skew(25deg);
+        }
+
+        .header-text {
+            position: fixed;
+            height: 50pt;
+            width: 300pt;
+            right: 60pt;
+            top: 15pt;
+            color: white;
+            font-size: 14pt;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.29);
+        }
+
+        .main-img {
+            width: 100vw;
+            height: 100vh;
+            margin: -90pt 0 -10pt -5pt;
+            position: relative;
+            z-index: 999999;
+        }
+
+        .report-img {
+            width: 46vw;
+            object-fit: contain;
+            margin-top: -20pt;
+        }
+
+        .container2 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            width: 96%;
+            margin: 10pt auto;
+            word-break: break-all;
+            
+        }
+
+        .string {
+            border: 1px solid #ccc;
+            padding: 10px; /* Add padding back if needed */
+            margin: 0; /* Remove margin */
+            white-space: nowrap; /* Prevent wrapping */
+            font-size: 21px
+        }
+
+        .iconimg {
+            display: block;
+            margin: auto; /* Center the image horizontally */
+            margin-bottom: 5px; /* Add space between image and text */
+            width: 50px; /* Set image width */
+            height: 50px; /* Set image height */
+        }
+
+        @media (min-width: 300px) and (max-width: 530px){
+            h1 {
+                font-size: 20pt !important;
+            }
+
+            h2 {
+                font-size: 14pt !important;
+            }
+
+            li,strong,p, div  {
+                font-size: 12pt !important;
+            }
+
+            .container2 {
+                flex-direction: column;
+            }
+
+            .string {
+                width: 100% !important;
+            }
+
+            .string span{
+                font-size: 10pt !important;
+            }
+
+            svg.highcharts-root {
+                width: 94vw !important;
+            }
+
+            header {
+                background: white !important;
+                z-index: 9999 !important;
+                height: 36pt;
+            }
+
+            .header-img {
+                width: 18vw !important;
+                height: 30pt !important;
+            }
+        }
+
+        @media (min-width: 531px) and (max-width: 767px){
+            header {
+                background: white !important;
+                height: 50pt;
+                z-index: 9999 !important;
+            }
+
+            .header-img {
+                width: 18vw !important;
+                height: 40pt !important;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 992px){
+            header {
+                background: white !important;
+                height: 60pt;
+                z-index: 9999 !important;
+            }
+
+            .header-img {
+                width: 18vw !important;
+                height: 50pt !important;
+            }
+        }
+
+        @media (min-width: 993px) and (max-width: 1199px){
+            header {
+                background: white !important;
+                height: 70pt;
+                z-index: 9999 !important;
+            }
+
+            .header-img {
+                width: 18vw !important;
+                height: 60pt !important;
+            }
+        }
+
         @media print {
             header {
+                background: transparent !important;
                 height: 74pt;
                 top: 0;
                 font-size: 12pt;
                 position: fixed;
-                width: 100%;
+                width: 98% !important;
                 filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.1));
+            }
+
+            .string span{
+                font-size: 12pt !important;
             }
 
             .header-space {
                 height: 74pt;
                 top: 0;
+                width: 100%;
                 font-size: 12pt;
-                display: flex;
-                justify-content: center;
                 position: relative;
             }
 
@@ -164,13 +388,9 @@
                 font-size: 16px;
             }
 
-            /* .header-img{
-                width: 100vw;
-                height: 70pt;
-            } */
             .header-img{
-                width: 30vw;
-                height: 50pt;
+                width: 100% !important;
+                height: 70pt !important;
             }
 
             footer {
@@ -185,7 +405,6 @@
                 color: white;
                 padding-top: 4pt;
             }
-
 
             .footer-space {
                 height: 60pt;
@@ -265,28 +484,31 @@
             }
 
             .container2 {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        width: 96%;
-        margin: 10pt auto;
-        word-break: break-all;
-        
-    }
-    .string {
-        border: 1px solid #ccc;
-        padding: 10px; /* Add padding back if needed */
-        margin: 0; /* Remove margin */
-        white-space: nowrap; /* Prevent wrapping */
-        font-size: 21px
-    }
-    .iconimg {
-        display: block;
-        margin: auto; /* Center the image horizontally */
-        margin-bottom: 5px; /* Add space between image and text */
-        width: 50px; /* Set image width */
-        height: 50px; /* Set image height */
-    }
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                width: 96%;
+                margin: 10pt auto;
+                word-break: break-all;
+                
+            }
+
+            .string {
+                border: 1px solid #ccc;
+                padding: 10px; /* Add padding back if needed */
+                margin: 0; /* Remove margin */
+                white-space: nowrap; /* Prevent wrapping */
+                font-size: 21px
+            }
+
+            .iconimg {
+                display: block;
+                margin: auto; /* Center the image horizontally */
+                margin-bottom: 5px; /* Add space between image and text */
+                width: 50px; /* Set image width */
+                height: 50px; /* Set image height */
+            }
+
             @page {
                 margin: 0 0 20pt 0 !important;
                 padding: 0 0 20pt 0 !important;
@@ -299,364 +521,345 @@
             }
 
         }
+
     </style>
 
 </head>
 <body>
 <table>
     <thead>
-    <tr>
-        <th>
-            <div class="header-space">
-               
-                <header>
-                    {{-- <img style="page-break-after: always;" class="header-img" src="{{ asset('images/header.png') }}" alt="Image" > --}}
-                    <img style="page-break-after: always;" class="header-img" src="{{ asset('images/IAED-01.png') }}" alt="Image" >
-                </header>
-            </div>
-        </th>
-    </tr>
-
+        <tr>
+            <th>
+                <div class="header-space">
+                    <header>
+                        <img style="page-break-after: always;" class="header-img" src="{{ asset('images/header.png') }}" alt="Image" >
+                        <!-- <img style="page-break-after: always;" class="header-img" src="{{ asset('images/IAED-01.png') }}" alt="Image" > -->
+                    </header>
+                </div>
+            </th>
+        </tr>
     </thead>
 
-
     <tbody>
-    <tr>
-        <td>
-            <img style="page-break-after: always;" class="main-img" src="{{ asset('images/first.png') }}" alt="Image"
-                 height="600px" width="600px">
-            <div style="padding-top:20pt;" align="center">
-                <h2 class="small_text">Report Prepared For <br>
-                    <span style="color:orange"><?php echo $data['userName']; ?></span><br>
-                    <?php echo $data['reportDate']; ?><br>
-                    By <br>
-                    <span style="color:green">Educational Services Pakistan</span>
-                </h2>
-                <br>
-                <img class="report-img" src="{{ asset('images/second.png') }}" alt="Image">
-            </div>
+        <tr>
+            <td>
+                <img style="page-break-after: always;" class="main-img" src="{{ asset('images/first.png') }}" alt="Image" height="600px" width="600px">
+                <div style="padding-top:20pt;" align="center">
+                    <h2 class="small_text">Report Prepared For <br>
+                        <span style="color:orange"><?php echo $data['userName']; ?></span><br>
+                        <?php echo $data['reportDate']; ?><br>
+                        By <br>
+                        <span style="color:green">Educational Services Pakistan</span>
+                    </h2>
+                    <br>
+                    <img class="report-img" src="{{ asset('images/second.png') }}" alt="Image">
+                </div>
 
-            <div style="padding-top:20pt;" align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">INTRODUCTION</h2>
-                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">
-                    <?php echo nl2br(settings('test_report_introduction')); ?>
-                </p>
-            </div>
+                <div style="padding-top:30pt;" align="left">
+                    <h2 style="color:#35b4ad; padding: 0 20pt;">INTRODUCTION</h2>
+                    <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">
+                        <?php echo nl2br(settings('test_report_introduction')); ?>
+                    </p>
+                </div>
 
-            {{-- <div align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">INTRODUCTION TO EDUCATIONAL SERVICES PAKISTAN (ESP)</h2>
-                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">Educational Services Pakistan (ESP) is working to set
-                    new educational standards by utilizing the invaluable experience of seasoned educationaists in the
-                    fields of school development, curriculum, character building, project based learning, creative
-                    writings and training. ESP provide consultancy in the light of latest educational and management
-                    research and helps schools develop modern management systems.</p>
-                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;"> We are a community of innovative professionals
-                    dedicated to improving education. We exist to improve learner’s achievement and institutional
-                    performance. Our programs and services will meet both needs and enable all to succeed. We are
-                    committed to reach, inspire, support and educate learners, educators and educational leadership
-                    through our services and innovative technology. We seek to understand the context and practices of
-                    institutions, educators, learners and communities through evidence-based processes. We serve our
-                    partners best by collaborating and learning with them. We identify effective practices across and
-                    interpret and apply them in holistic education landscape.
-                </p>
-                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;"> Our success depends upon high-performing people,
-                    working together towards achieving organizational goals. We value teamwork, integrity, effort and
-                    commitment. We expect superior performance and accept responsibility for our actions and results.
-                    Each of us will carry out our duties in a manner that enables all of us to succeed. To work with the
-                    high-esteemed hallmark of honesty, courage, fair play and initiative-taking along with the teamwork
-                    of our people and our ability to respond effectively to the positive and productive changes taking
-                    place in all aspects of life including communication, skills, technology and environment. We believe
-                    accountability for results is an essential component of every successful organization.
-                </p>
-            </div> --}}
+                {{-- <div align="left">
+                    <h2 style="color:#35b4ad; padding: 0 20pt;">INTRODUCTION TO EDUCATIONAL SERVICES PAKISTAN (ESP)</h2>
+                    <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">Educational Services Pakistan (ESP) is working to set
+                        new educational standards by utilizing the invaluable experience of seasoned educationaists in the
+                        fields of school development, curriculum, character building, project based learning, creative
+                        writings and training. ESP provide consultancy in the light of latest educational and management
+                        research and helps schools develop modern management systems.</p>
+                    <p style="font-size: 16px; text-align: justify; padding: 0 20pt;"> We are a community of innovative professionals
+                        dedicated to improving education. We exist to improve learner’s achievement and institutional
+                        performance. Our programs and services will meet both needs and enable all to succeed. We are
+                        committed to reach, inspire, support and educate learners, educators and educational leadership
+                        through our services and innovative technology. We seek to understand the context and practices of
+                        institutions, educators, learners and communities through evidence-based processes. We serve our
+                        partners best by collaborating and learning with them. We identify effective practices across and
+                        interpret and apply them in holistic education landscape.
+                    </p>
+                    <p style="font-size: 16px; text-align: justify; padding: 0 20pt;"> Our success depends upon high-performing people,
+                        working together towards achieving organizational goals. We value teamwork, integrity, effort and
+                        commitment. We expect superior performance and accept responsibility for our actions and results.
+                        Each of us will carry out our duties in a manner that enables all of us to succeed. To work with the
+                        high-esteemed hallmark of honesty, courage, fair play and initiative-taking along with the teamwork
+                        of our people and our ability to respond effectively to the positive and productive changes taking
+                        place in all aspects of life including communication, skills, technology and environment. We believe
+                        accountability for results is an essential component of every successful organization.
+                    </p>
+                </div> --}}
 
-            {{-- <div style="page-break-after: always;" align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">ESP CAREER EXPLORATION SERVICE</h2>
-                <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">ESP - ECC (Explore Career Compatibility) service is
-                    committed in holistic development of learners exclusively in personality, intelligence, emotional
-                    intelligence, and career development. Educational and professional development is the sole purpose
-                    of this service. After standardized psychometric assessment of learners, we are providing result
-                    oriented management plan to build up a sound and good Muslim professional across Pakistan. Dignity,
-                    quality services and confidentiality are hallmark of ESP - ECC service. ESP - ECC service deliver
-                    training workshops, advocacy seminars, and awareness sessions to its various stakeholders
-                    exclusively for learners, educationists and parents.</p><br>
-            </div> --}}
+                {{-- <div style="page-break-after: always;" align="left">
+                    <h2 style="color:#35b4ad; padding: 0 20pt;">ESP CAREER EXPLORATION SERVICE</h2>
+                    <p style="font-size: 16px; text-align: justify; padding: 0 20pt;">ESP - ECC (Explore Career Compatibility) service is
+                        committed in holistic development of learners exclusively in personality, intelligence, emotional
+                        intelligence, and career development. Educational and professional development is the sole purpose
+                        of this service. After standardized psychometric assessment of learners, we are providing result
+                        oriented management plan to build up a sound and good Muslim professional across Pakistan. Dignity,
+                        quality services and confidentiality are hallmark of ESP - ECC service. ESP - ECC service deliver
+                        training workshops, advocacy seminars, and awareness sessions to its various stakeholders
+                        exclusively for learners, educationists and parents.</p><br>
+                </div> --}}
 
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="130px" width="700px">--}}
-            {{--            </div>--}}
+                {{--            <div align="center">--}}
+                {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="130px" width="700px">--}}
+                {{--            </div>--}}
 
-            <div align="center">
-                <h1 style="color:#35b4ad">Content</h1>
-            </div>
-
-            <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']){ ?>
-            <div align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">Personality Type Report</h2>
-                <ol style="font-size: 14.6pt; padding: 0 40pt;">
-                    <li>Professions of Interest w.r.t. Your Personality</li>
-                    <li>Your Personality Strengths</li>
-                    <li>Your Personality Improvement Areas</li>
-                    <li>Management Plan for Personality</li>
-                </ol>
-            </div>
-            <?php } ?>
-
-            <?php if ($data['isEmotional']&& !$data['isEmotionalUnFinished']){ ?>
-            <div align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Intelligence Report</h2>
-                <ul style="font-size: 14.6pt; padding: 0 40pt;">
-                    <li>Definition of Emotional Intelligence
-                    <li>Self-Awareness</li>
-                    <li>Self-Confidence</li>
-                    <li>Self-Control</li>
-                    <li>Empathy</li>
-                    <li>Motivation</li>
-                    <li>Social Competency</li>
-                    <li>Management Plan for Emotional Intelligence</li>
-                    </li>
-                </ul>
-            </div>
-            <?php } ?>
-
-            <div align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient Report</h2>
-                <ul style="font-size: 14.6pt; padding: 0 40pt;">
-                    <li>Definition of Intelligence
-                    <?php if ($data['isNumerical'] && !$data['isNumericalUnFinished']){ ?>
-                    <li>Numerical Reasoning Ability</li>
-                    <li>Management Plan for Numerical Reasoning Ability</li>
-                    <?php } ?>
-                    <?php if ($data['isFigure'] && !$data['isFigureUnFinished']){ ?>
-                    <li>Figurative Work Ability</li>
-                    <li>Management Plan for Figurative Work Ability</li>
-                    <?php } ?>
-                    <?php if ($data['isVisual'] && !$data['isVisualUnFinished']){ ?>
-                    <li>Visual Reasoning Ability</li>
-                    <li>Management Plan for Visual Reasoning Ability</li>
-                    <?php } ?>
-                    <?php if ($data['isSpatial'] && !$data['isSpatialUnFinished']){ ?>
-                    <li>Spatial Recognition Ability</li>
-                    <li>Management Plan for Spatial Recognition Ability</li>
-                    <?php } ?>
-                    <?php if ($data['isThree'] && !$data['isThreeUnFinished']){ ?>
-                    <li>Three Dimensional (3-D) Ability</li>
-                    <li>Management Plan for Three Dimensional/Dimensions (3-D) Ability</li>
-                    <?php } ?>
-                    </li>
-                </ul>
-            </div>
-
-
-            <?php if ($data['isCarrier'] ){ ?>
-            {{-- <div align="left">
-                <h4><u><i>Carrier Interest Report</u></i></h4>
-                <ul>
-                    <li>Definition of Career Development
-                        <ol>
-                            <li>Top Professions of Your Interest w.r.t Intelligence Quotient</li>
-                            <li>Management Plan for Career Development</li>
-
-                            </ol>
-                    </li>
-
-                </ul>
-            </div> --}}
-            <?php } ?>
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-            {{--            </div>--}}
-<?php
-
-?>
-
-          
-            <div align="center" style="page-break-before: always;">
-                <h1 style="color:#35b4ad">Executive Summary</h1>
-            </div>
-            <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']){ ?>
                 <div align="center">
-                    <h1 style="color:#35b4ad; padding-top: 10pt">Professions According To Personality</h1><br>
-                       
-                            <?php if (!empty($data['personalityTestProfessions'])){ ?>
-                                <div class="container2">
-
-                                        <?php foreach ($data['personalityTestProfessions'] as $key => $value) {
-                                            if($key > 2){
-                                                break;
-                                   }
-                                            ?>
-                                          <div class="string" style="width: 50%">
-                                         
-                                                <img class="iconimg" src="{{asset(settings($value))}}" alt="{{settings($value)}}">
-                                           
-                                            <span style="word-break: break-all;font-size: 14pt;"><?php echo $value; ?></span>
-                                        </div>
-                                     
-                
-                                    <?php }?>
-
-
-                                   
-
-
-                                </div>
-                      
-                                                </ol>
-                        <?php  } ?>
-    
+                    <h1 style="color:#35b4ad">Content</h1>
                 </div>
-    
-                <?php } ?>
-                <input type="hidden" name="isEmotional" id="isEmotional" value={{$data['isEmotional']}}>
-            <?php 
-             if ($data['isEmotional']){
-            if ($data['isEmotional'] && !$data['isEmotionalUnFinished']){ ?>
-            <div align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Quotient - EQ</h2><br>
-            </div>
-            <div style="margin-left:1px;page-break-after: always;" align="center" id="container1"></div>
-            <?php }}  ?>
-            <?php if ($data['isNumerical'] || $data['isFigure'] || $data['isVisual'] || $data['isSpatial'] || $data['isThree']){ ?>
-            <div align="left">
-                <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient - IQ</h2><br>
-            </div>
-            <div style="margin-left:1px" align="center" id="container2"></div>
-            <?php } ?>
-       
-            <?php if ($data['isCarrier']){ ?>
-            {{-- <div align="center">
-                <h2>Professions According To Career Development and Interest</h2><br>
-            </div>
-            <hr> --}}
-            <?php } ?>
-{{--            <div align="center">--}}
-{{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-{{--            </div>--}}
 
+                <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']) { ?>
+                    <div align="left">
+                        <h2 style="color:#35b4ad; padding: 0 20pt;">Personality Type Report</h2>
+                        <ol style="font-size: 14.6pt; padding: 0 40pt;">
+                            <li>Professions of Interest w.r.t. Your Personality</li>
+                            <li>Your Personality Strengths</li>
+                            <li>Your Personality Improvement Areas</li>
+                            <li>Management Plan for Personality</li>
+                        </ol>
+                    </div>
+                <?php        } ?>
 
-            <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']){ ?>
-            <div style="page-break-before: always" align="center">
-                <h1 style="color:#35b4ad">1. Personality Analysis</h1>
-                <h2 align="left" style="color:#35b4ad; padding: 0 20pt">Personality Type Report</h2>
-                <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                <?php if ($data['isEmotional'] && !$data['isEmotionalUnFinished']) { ?>
+                    <div align="left">
+                        <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Intelligence Report</h2>
+                        <ul style="font-size: 14.6pt; padding: 0 40pt;">
+                            <li>Definition of Emotional Intelligence
+                            <li>Self-Awareness</li>
+                            <li>Self-Confidence</li>
+                            <li>Self-Control</li>
+                            <li>Empathy</li>
+                            <li>Motivation</li>
+                            <li>Social Competency</li>
+                            <li>Management Plan for Emotional Intelligence</li>
+                            </li>
+                        </ul>
+                    </div>
+                <?php        } ?>
+
+                <div align="left">
+                    <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient Report</h2>
+                    <ul style="font-size: 14.6pt; padding: 0 40pt;">
+                        <li>Definition of Intelligence
+                        <?php if ($data['isNumerical'] && !$data['isNumericalUnFinished']) { ?>
+                        <li>Numerical Reasoning Ability</li>
+                        <li>Management Plan for Numerical Reasoning Ability</li>
+                        <?php        } ?>
+                        <?php if ($data['isFigure'] && !$data['isFigureUnFinished']) { ?>
+                        <li>Figurative Work Ability</li>
+                        <li>Management Plan for Figurative Work Ability</li>
+                        <?php        } ?>
+                        <?php if ($data['isVisual'] && !$data['isVisualUnFinished']) { ?>
+                        <li>Visual Reasoning Ability</li>
+                        <li>Management Plan for Visual Reasoning Ability</li>
+                        <?php        } ?>
+                        <?php if ($data['isSpatial'] && !$data['isSpatialUnFinished']) { ?>
+                        <li>Spatial Recognition Ability</li>
+                        <li>Management Plan for Spatial Recognition Ability</li>
+                        <?php        } ?>
+                        <?php if ($data['isThree'] && !$data['isThreeUnFinished']) { ?>
+                        <li>Three Dimensional (3-D) Ability</li>
+                        <li>Management Plan for Three Dimensional/Dimensions (3-D) Ability</li>
+                        <?php        } ?>
+                        </li>
+                    </ul>
+                </div>
+
+                <?php if ($data['isCarrier']) { ?>
+                    {{-- <div align="left">
+                        <h4><u><i>Carrier Interest Report</u></i></h4>
+                            <ul>
+                                <li>Definition of Career Development
+                                    <ol>
+                                        <li>Top Professions of Your Interest w.r.t Intelligence Quotient</li>
+                                        <li>Management Plan for Career Development</li>
+                                    </ol>
+                                </li>
+                            </ul>
+                    </div> --}}
+                <?php        } ?>
+
+                {{-- <div align="center">--}}
+                {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
+                {{-- </div>--}}
+
+                <?php
+                ?>
+
+                <div align="center" style="page-break-before: always;">
+                    <h1 style="color:#35b4ad">Executive Summary</h1>
+                </div>
+
+                <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']) { ?>
+                    <div align="center">
+                        <h1 style="color:#35b4ad; padding-top: 10pt">Professions According To Personality</h1><br>
+                        <?php    if (!empty($data['personalityTestProfessions'])) { ?>
+                            <div class="container2">
+                                    <?php        
+                                    foreach ($data['personalityTestProfessions'] as $key => $value) {
+            if ($key > 2) {
+                break;
+                }
+                                    ?>
+                                    <div class="string" style="width: 50%">
+                                        <img class="iconimg" src="{{asset(settings($value))}}" alt="{{settings($value)}}">
+                                        <span style="word-break: break-all;font-size: 14pt;"><?php            echo $value; ?></span>
+                                    </div>
+                                    <?php                }?>
+                            </div>
+                        <?php            } ?>
+                    </div>
+                <?php        } ?>
                     
-                        <?php
-                             echo nl2br($data['personalityTestContent']); 
-                             ?>
-                </div>
-            </div>
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-            {{--            </div>--}}
+                <input type="hidden" name="isEmotional" id="isEmotional" value={{$data['isEmotional']}}>
+                <?php 
+                    if ($data['isEmotional']) {
+    if ($data['isEmotional'] && !$data['isEmotionalUnFinished']) { ?>
+                    <div align="left">
+                        <h2 style="color:#35b4ad; padding: 0 20pt;">Emotional Quotient - EQ</h2><br>
+                    </div>
+                    <div style="margin-left:1px;page-break-after: always;" align="center" id="container1"></div>
+                <?php            }
+    }  ?>
 
-            <?php } ?>
+                <?php if ($data['isNumerical'] || $data['isFigure'] || $data['isVisual'] || $data['isSpatial'] || $data['isThree']) { ?>
+                    <div align="left">
+                        <h2 style="color:#35b4ad; padding: 0 20pt;">Intelligence Quotient - IQ</h2><br>
+                    </div>
+                    <div style="margin-left:1px" align="center" id="container2"></div>
+                <?php        } ?>
 
-            <?php if ($data['isEmotional'] && !$data['isEmotionalUnFinished']){ ?>
-            <div style="page-break-before: always" align="center">
-                <h1 style="color:#35b4ad">2. Emotional Analysis</h1>
-            </div>
-            <div style="margin-left:1px" align="center" id="container3"></div>
-            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Emotional Intelligence</h2>
-            <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                <?php if(!empty($data['emotionalTestContent'])){
-                    foreach ($data['emotionalTestContent'] as $key => $value) {  ?>
-                        <?php echo $key+1 .'. '.nl2br($value) ?>
-                <?php } } ?>
-                   
-            </div>
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-            {{--            </div>--}}
-            <?php } ?>
+                <?php if ($data['isCarrier']) { ?>
+                    {{-- <div align="center">
+                        <h2>Professions According To Career Development and Interest</h2><br>
+                    </div>
+                    <hr> --}}
+                <?php        } ?>
 
-            <?php if ($data['isNumerical'] && !$data['isNumericalUnFinished']){ ?>
-            <div style="page-break-before: always" align="center">
-                <h1 style="color:#35b4ad">3. Numerical Rationality Test</h1>
-            </div>
-            <div style="margin-left:1px" align="center" id="container4"></div>
-            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Numerical Reasoning Ability</h2>
-            <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                <?php if(!empty($data['numericalTestContent'])){
-                    foreach ($data['numericalTestContent'] as $key => $value) {  ?>
-                        <?php echo $key+1 .'. '.nl2br($value) ?>
-                <?php } } ?>
-                  
-            </div>
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-            {{--            </div>--}}
-            <?php } ?>
+                {{-- <div align="center">--}}
+                {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
+                {{-- </div>--}}
 
-            <?php if ($data['isFigure'] && !$data['isFigureUnFinished']){ ?>
-            <div style="page-break-before: always" align="center">
-                <h1 style="color:#35b4ad">4. Figurative Rationality Test</h1>
-            </div>
-            <div style="margin-left:1px" align="center" id="container5"></div>
+                <?php if ($data['isPersonality'] && !$data['isPersonalityUnFinished']) { ?>
+                    <div style="page-break-before: always" align="center">
+                        <h1 style="color:#35b4ad">1. Personality Analysis</h1>
+                        <h2 align="left" style="color:#35b4ad; padding: 0 20pt">Personality Type Report</h2>
+                        <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                            <?php    echo nl2br($data['personalityTestContent']); ?>
+                        </div>
+                    </div>
 
-            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Figure Work Ability</h2>
-            <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                <?php if(!empty($data['figureTestContent'])){
-                    foreach ($data['figureTestContent'] as $key => $value) {  ?>
-                        <?php echo $key+1 .'. '.nl2br($value) ?>
-                <?php } } ?>
-            </div>
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-            {{--            </div>--}}
-            <?php } ?>
+                    {{-- <div align="center">--}}
+                    {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
+                    {{-- </div>--}}
+                <?php        } ?>
 
-            <?php if ($data['isVisual'] && !$data['isVisualUnFinished']){ ?>
-            <div style="page-break-before: always" align="center">
-                <h1 style="color:#35b4ad">5. Visual Rationality Test</h1>
-            </div>
-            <div style="margin-left:1px" align="center" id="container6"></div>
-            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Visual Reasoning Ability</h2>
-            <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                    <?php if(!empty($data['visualTestContent'])){
-                        foreach ($data['visualTestContent'] as $key => $value) {  ?>
-                            <?php echo $key+1 .'. '.nl2br($value) ?>
-                    <?php } } ?>
-            </div>
-        
-            <?php } ?>
+                <?php if ($data['isEmotional'] && !$data['isEmotionalUnFinished']) { ?>
+                    <div style="page-break-before: always" align="center">
+                        <h1 style="color:#35b4ad">2. Emotional Analysis</h1>
+                    </div>
+                    <div style="margin-left:1px" align="center" id="container3"></div>
+                    <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Emotional Intelligence</h2>
+                    <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                        <?php    if (!empty($data['emotionalTestContent'])) {
+        foreach ($data['emotionalTestContent'] as $key => $value) {  ?>
+                                <?php            echo $key + 1 . '. ' . nl2br($value) ?>
+                        <?php                }
+        } ?>
+                    </div>
+                    {{-- <div align="center">--}}
+                    {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
+                    {{-- </div>--}}
+                <?php        } ?>
 
-            <?php if ($data['isSpatial'] && !$data['isSpatialUnFinished']){ ?>
-            <div style="page-break-before: always" align="center">
-                <h1 style="color:#35b4ad">6. Spatial Rationality Test</h1>
-            </div>
-            <div style="margin-left:1px" align="center" id="container7"></div>
-            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Spatial Recognition Ability</h2>
-            <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                    <?php if(!empty($data['spatialTestContent'])){
-                        foreach ($data['spatialTestContent'] as $key => $value) {  ?>
-                           <?php echo  $key .'. '.nl2br($value); ?>
-                         
-                    <?php } } ?>
-            </div>
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-            {{--            </div>--}}
-            <?php } ?>
+                <?php if ($data['isNumerical'] && !$data['isNumericalUnFinished']) { ?>
+                    <div style="page-break-before: always" align="center">
+                        <h1 style="color:#35b4ad">3. Numerical Rationality Test</h1>
+                    </div>
+                    <div style="margin-left:1px" align="center" id="container4"></div>
+                    <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Numerical Reasoning Ability</h2>
+                    <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                        <?php    if (!empty($data['numericalTestContent'])) {
+        foreach ($data['numericalTestContent'] as $key => $value) {  ?>
+                            <?php            echo $key + 1 . '. ' . nl2br($value) ?>
+                        <?php                }
+        } ?>
+                    </div>
+                    {{-- <div align="center">--}}
+                    {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
+                    {{-- </div>--}}
+                <?php        } ?>
 
-            <?php if ($data['isThree'] && !$data['isThreeUnFinished']){ ?>
-            <div style="page-break-before: always" align="center">
-                <h1 style="color:#35b4ad">7. 3-D Rationality Test</h1>
-            </div>
-            <div style="margin-left:1px" align="center" id="container8"></div>
-            <h2 align="left" style="color:#35b4ad; padding: 0 20pt;"><?php echo "Management Plan for Three Dimensional/Dimensions (3-D) Ability" ?></h2>
-            <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
-                <h4>Definition of Pareidolia</h4>
-                    <?php echo nl2br($data['threeTestContent']) ?>
-            </div>
-            {{--            <div align="center">--}}
-            {{--                <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
-            {{--            </div>--}}
-            <?php } ?>
-        </td>
+                <?php if ($data['isFigure'] && !$data['isFigureUnFinished']) { ?>
+                    <div style="page-break-before: always" align="center">
+                        <h1 style="color:#35b4ad">4. Figurative Rationality Test</h1>
+                    </div>
+                    <div style="margin-left:1px" align="center" id="container5"></div>
+                    <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Figure Work Ability</h2>
+                    <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                        <?php    if (!empty($data['figureTestContent'])) {
+        foreach ($data['figureTestContent'] as $key => $value) {  ?>
+                                <?php            echo $key + 1 . '. ' . nl2br($value) ?>
+                        <?php                }
+        } ?>
+                    </div>
+                    {{-- <div align="center">--}}
+                    {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
+                    {{-- </div>--}}
+                <?php        } ?>
 
-    </tr>
+                <?php if ($data['isVisual'] && !$data['isVisualUnFinished']) { ?>
+                    <div style="page-break-before: always" align="center">
+                        <h1 style="color:#35b4ad">5. Visual Rationality Test</h1>
+                    </div>
+                    <div style="margin-left:1px" align="center" id="container6"></div>
+                    <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Visual Reasoning Ability</h2>
+                    <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                        <?php    if (!empty($data['visualTestContent'])) {
+        foreach ($data['visualTestContent'] as $key => $value) {  ?>
+                            <?php            echo $key + 1 . '. ' . nl2br($value) ?>
+                        <?php                }
+        } ?>
+                    </div>
+                <?php        } ?>
+
+                <?php if ($data['isSpatial'] && !$data['isSpatialUnFinished']) { ?>
+                    <div style="page-break-before: always" align="center">
+                        <h1 style="color:#35b4ad">6. Spatial Rationality Test</h1>
+                    </div>
+                    <div style="margin-left:1px" align="center" id="container7"></div>
+                    <h2 align="left" style="color:#35b4ad; padding: 0 20pt;">Management Plan for Spatial Recognition Ability</h2>
+                    <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                            <?php    if (!empty($data['spatialTestContent'])) {
+        foreach ($data['spatialTestContent'] as $key => $value) {  ?>
+                                <?php            echo $key . '. ' . nl2br($value); ?>
+                            <?php                }
+        } ?>
+                    </div>
+                    {{-- <div align="center">--}}
+                    {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
+                    {{-- </div>--}}
+                <?php        } ?>
+
+                <?php if ($data['isThree'] && !$data['isThreeUnFinished']) { ?>
+                    <div style="page-break-before: always" align="center">
+                        <h1 style="color:#35b4ad">7. 3-D Rationality Test</h1>
+                    </div>
+                    <div style="margin-left:1px" align="center" id="container8"></div>
+                    <h2 align="left" style="color:#35b4ad; padding: 0 20pt;"><?php    echo "Management Plan for Three Dimensional/Dimensions (3-D) Ability" ?></h2>
+                    <div align="left" style="font-size: 14.6pt; line-height: 18pt; text-align: justify; padding: 0 20pt;">
+                        <h4>Definition of Pareidolia</h4>
+                            <?php    echo nl2br($data['threeTestContent']) ?>
+                    </div>
+                    {{-- <div align="center">--}}
+                    {{-- <img src="{{ asset('assets/report_3.jpg') }}" alt="Image" height="80px" width="700px">--}}
+                    {{-- </div>--}}
+                <?php        } ?>
+            </td>
+        </tr>
     </tbody>
+
     {{--    <tfoot>--}}
     {{--    <tr>--}}
     {{--        <td>--}}
@@ -666,10 +869,7 @@
     {{--        </td>--}}
     {{--    </tr>--}}
     {{--    </tfoot>--}}
-
 </table>
-
-
 </body>
 
 <script src="https://code.highcharts.com/highcharts.js"></script>
@@ -677,8 +877,8 @@
 <script src="https://code.highcharts.com/modules/offline-exporting.js"></script>
 <script src="https://code.highcharts.com/modules/export-data.js"></script>
 <script src="https://code.highcharts.com/modules/accessibility.js"></script>
-<script>
 
+<script>
     Highcharts.chart('container1', {
         chart: {
             type: 'column',
@@ -751,7 +951,6 @@
         }]
     });
 
-
     Highcharts.chart('container2', {
         chart: {
             type: 'column',
@@ -822,7 +1021,6 @@
             }
         }]
     });
-
 
     Highcharts.chart('container3', {
         chart: {
@@ -895,10 +1093,6 @@
             }
         }]
     });
-
-
-
-
 
 //     Highcharts.chart('container44', {
 //     chart: {
@@ -979,14 +1173,6 @@
 //     }]
 // });
 
-
-
-
-
-
-
-
-
     Highcharts.chart('container4', {
         chart: {
             type: 'column',
@@ -1052,7 +1238,6 @@
             }
         }]
     });
-
 
     Highcharts.chart('container5', {
         chart: {
@@ -1120,7 +1305,6 @@
         }]
     });
 
-
     Highcharts.chart('container6', {
         chart: {
             type: 'column',
@@ -1186,7 +1370,6 @@
             }
         }]
     });
-
 
     Highcharts.chart('container7', {
         chart: {
@@ -1254,7 +1437,6 @@
         }]
     });
 
-
     Highcharts.chart('container8', {
         chart: {
             type: 'column',
@@ -1320,9 +1502,5 @@
             }
         }]
     });
-
-
 </script>
-
-
 </html>
